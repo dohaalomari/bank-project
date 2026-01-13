@@ -25,7 +25,8 @@ SECRET_KEY = 'django-insecure-5zf##2=7*m!a8xt#g@4w)vcffft$kfs1bq(nf_^@e2at4n3hg%
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ["bank-project-1-06cj.onrender.com"]
+
 
 
 # Application definition
@@ -126,3 +127,4 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 LOGIN_URL = '/login/'                # أي شخص غير مسجل دخول يتحول على login_page
 LOGIN_REDIRECT_URL = '/home/'        # بعد تسجيل الدخول ينتقل على home
 LOGOUT_REDIRECT_URL = '/login/'      # بعد تسجيل الخروج يرجع على login_page
+
