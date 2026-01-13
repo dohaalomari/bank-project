@@ -1,0 +1,1275 @@
+{% extends 'musabapp/base.html' %}
+{% load static %}
+
+{% block title %}Deposit Funds - Musab Bank{% endblock %}
+
+{% block content %}
+<style>
+    body {
+        background: linear-gradient(135deg, #f5f9ff 0%, #e8f0ff 100%);
+        font-family: 'Segoe UI', 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
+        min-height: 100vh;
+        padding: 20px;
+        margin: 0;
+    }
+
+    .deposit-wrapper {
+        max-width: 540px;
+        margin: 40px auto;
+        background: #ffffff;
+        border-radius: 24px;
+        box-shadow: 
+            0 20px 60px rgba(0, 82, 204, 0.15),
+            0 5px 20px rgba(0, 82, 204, 0.1);
+        overflow: hidden;
+        position: relative;
+    }
+
+    /* Header like Chase Bank */
+    .deposit-header {
+        background: linear-gradient(135deg, #0052CC 0%, #0066FF 100%);
+        padding: 30px 40px;
+        color: white;
+        text-align: center;
+        position: relative;
+    }
+
+    .deposit-header::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 5px;
+        background: linear-gradient(90deg, #28a745 0%, #5cc85c 50%, #28a745 100%);
+    }
+
+    .bank-logo {
+        font-size: 28px;
+        font-weight: 700;
+        letter-spacing: -0.5px;
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .bank-logo i {
+        font-size: 32px;
+        color: #5cc85c;
+    }
+
+    .deposit-header h1 {
+        font-size: 24px;
+        font-weight: 600;
+        margin: 15px 0 5px;
+        letter-spacing: 0.3px;
+    }
+
+    .deposit-header .subtitle {
+        font-size: 15px;
+        opacity: 0.9;
+        font-weight: 400;
+    }
+
+    /* Balance Card */
+    .balance-card {
+        background: linear-gradient(135deg, #f8faff 0%, #f0f5ff 100%);
+        margin: -20px 30px 30px;
+        padding: 25px;
+        border-radius: 20px;
+        border: 1px solid rgba(0, 82, 204, 0.1);
+        box-shadow: 0 8px 25px rgba(0, 82, 204, 0.08);
+        text-align: center;
+        position: relative;
+        z-index: 2;
+    }
+
+    .balance-label {
+        font-size: 14px;
+        color: #666;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 8px;
+        font-weight: 600;
+    }
+
+    .balance-amount {
+        font-size: 42px;
+        font-weight: 700;
+        color: #0052CC;
+        line-height: 1;
+        margin: 10px 0;
+        font-family: 'Arial', sans-serif;
+    }
+
+    .balance-subtext {
+        font-size: 14px;
+        color: #666;
+        margin-top: 5px;
+    }
+
+    /* Deposit Methods Tabs */
+    .methods-tabs {
+        display: flex;
+        background: #f8faff;
+        margin: 0 40px;
+        border-radius: 12px;
+        padding: 6px;
+        border: 1px solid #e0e7ff;
+    }
+
+    .method-tab {
+        flex: 1;
+        padding: 15px;
+        border: none;
+        background: transparent;
+        font-weight: 600;
+        color: #666;
+        cursor: pointer;
+        border-radius: 10px;
+        transition: all 0.3s ease;
+        font-size: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+    }
+
+    .method-tab:hover {
+        background: rgba(0, 82, 204, 0.1);
+    }
+
+    .method-tab.active {
+        background: #0052CC;
+        color: white;
+        box-shadow: 0 4px 15px rgba(0, 82, 204, 0.2);
+    }
+
+    /* Form Container */
+    .form-container {
+        padding: 0 40px 40px;
+    }
+
+    .form-group {
+        margin-bottom: 25px;
+        animation: slideUp 0.5s ease-out;
+    }
+
+    @keyframes slideUp {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .form-label {
+        display: block;
+        margin-bottom: 10px;
+        font-weight: 600;
+        color: #333;
+        font-size: 15px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .form-label i {
+        color: #0052CC;
+        font-size: 16px;
+    }
+
+    .form-input {
+        width: 100%;
+        padding: 16px 20px;
+        border: 2px solid #e0e7ff;
+        border-radius: 12px;
+        font-size: 16px;
+        font-weight: 500;
+        color: #333;
+        background: #f8faff;
+        transition: all 0.3s ease;
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    .form-input:focus {
+        outline: none;
+        border-color: #0052CC;
+        background: #ffffff;
+        box-shadow: 0 0 0 4px rgba(0, 82, 204, 0.1);
+    }
+
+    .form-input::placeholder {
+        color: #999;
+        font-weight: 400;
+    }
+
+    /* Quick Amounts */
+    .quick-amounts {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        margin: 25px 0;
+    }
+
+    .amount-btn {
+        padding: 14px;
+        border: 2px solid #e0e7ff;
+        border-radius: 12px;
+        background: #f8faff;
+        font-weight: 600;
+        color: #0052CC;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        font-size: 15px;
+    }
+
+    .amount-btn:hover {
+        background: #e8f0ff;
+        border-color: #0052CC;
+        transform: translateY(-2px);
+    }
+
+    .amount-btn.active {
+        background: #28a745;
+        color: white;
+        border-color: #28a745;
+    }
+
+    /* Deposit Method Details */
+    .method-details {
+        background: #f8faff;
+        border-radius: 12px;
+        padding: 25px;
+        margin-bottom: 25px;
+        border: 1px solid #e0e7ff;
+        display: none;
+    }
+
+    .method-details.active {
+        display: block;
+        animation: slideUp 0.5s ease-out;
+    }
+
+    .method-icon {
+        width: 60px;
+        height: 60px;
+        background: linear-gradient(135deg, #28a745, #5cc85c);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 24px;
+        margin-bottom: 20px;
+    }
+
+    .method-info h3 {
+        color: #333;
+        margin-bottom: 15px;
+        font-size: 18px;
+    }
+
+    .method-info p {
+        color: #666;
+        line-height: 1.6;
+        margin-bottom: 15px;
+    }
+
+    .method-steps {
+        list-style: none;
+        padding: 0;
+        margin: 20px 0;
+    }
+
+    .method-steps li {
+        padding: 10px 0 10px 30px;
+        position: relative;
+        color: #666;
+    }
+
+    .method-steps li:before {
+        content: '✓';
+        position: absolute;
+        left: 0;
+        color: #28a745;
+        font-weight: bold;
+    }
+
+    /* Card Details */
+    .card-details {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+    }
+
+    .card-input-group {
+        position: relative;
+    }
+
+    .card-icon {
+        position: absolute;
+        right: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #666;
+        font-size: 20px;
+    }
+
+    /* Mobile Check Deposit */
+    .check-upload {
+        border: 2px dashed #e0e7ff;
+        border-radius: 12px;
+        padding: 40px 20px;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        background: #f8faff;
+    }
+
+    .check-upload:hover {
+        border-color: #28a745;
+        background: #f0fff4;
+    }
+
+    .check-upload i {
+        font-size: 48px;
+        color: #28a745;
+        margin-bottom: 15px;
+    }
+
+    .check-upload p {
+        color: #666;
+        margin: 10px 0;
+    }
+
+    .upload-btn {
+        display: inline-block;
+        padding: 10px 25px;
+        background: #28a745;
+        color: white;
+        border-radius: 8px;
+        font-weight: 600;
+        cursor: pointer;
+        margin-top: 10px;
+    }
+
+    /* Bank Transfer Details */
+    .bank-info-card {
+        background: white;
+        border-radius: 12px;
+        padding: 20px;
+        border: 1px solid #e0e7ff;
+        margin-bottom: 20px;
+    }
+
+    .info-row {
+        display: flex;
+        justify-content: space-between;
+        padding: 12px 0;
+        border-bottom: 1px solid #f0f0f0;
+    }
+
+    .info-row:last-child {
+        border-bottom: none;
+    }
+
+    .info-label {
+        color: #666;
+        font-weight: 500;
+    }
+
+    .info-value {
+        color: #333;
+        font-weight: 600;
+        font-family: monospace;
+        font-size: 15px;
+    }
+
+    .copy-btn {
+        background: #0052CC;
+        color: white;
+        border: none;
+        padding: 6px 12px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 12px;
+        margin-left: 10px;
+    }
+
+    /* Submit Button */
+    .submit-btn {
+        width: 100%;
+        padding: 18px;
+        background: linear-gradient(135deg, #28a745 0%, #5cc85c 100%);
+        border: none;
+        border-radius: 12px;
+        color: white;
+        font-size: 17px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        letter-spacing: 0.3px;
+        margin-top: 30px;
+    }
+
+    .submit-btn:hover {
+        background: linear-gradient(135deg, #1e7e34 0%, #4caf50 100%);
+        transform: translateY(-3px);
+        box-shadow: 0 10px 25px rgba(40, 167, 69, 0.3);
+    }
+
+    .submit-btn:active {
+        transform: translateY(-1px);
+    }
+
+    .submit-btn:disabled {
+        background: #cccccc;
+        cursor: not-allowed;
+        transform: none;
+        box-shadow: none;
+    }
+
+    /* Deposit Summary */
+    .deposit-summary {
+        background: #f8faff;
+        border-radius: 12px;
+        padding: 25px;
+        margin-top: 25px;
+        border: 1px solid #e0e7ff;
+        display: none;
+    }
+
+    .summary-item {
+        display: flex;
+        justify-content: space-between;
+        padding: 12px 0;
+        border-bottom: 1px solid #e0e7ff;
+    }
+
+    .summary-item:last-child {
+        border-bottom: none;
+        font-weight: 600;
+        color: #28a745;
+        font-size: 18px;
+    }
+
+    .summary-label {
+        color: #666;
+    }
+
+    .summary-value {
+        font-weight: 600;
+        color: #333;
+    }
+
+    /* Status Message */
+    .status-message {
+        padding: 15px 20px;
+        border-radius: 12px;
+        margin: 20px 0;
+        font-weight: 500;
+        display: none;
+        animation: slideUp 0.5s ease-out;
+    }
+
+    .status-message.success {
+        background: #e7f7ef;
+        color: #1a7f3c;
+        border: 1px solid #a3e9c2;
+        display: block;
+    }
+
+    .status-message.error {
+        background: #fee;
+        color: #c00;
+        border: 1px solid #fcc;
+        display: block;
+    }
+
+    .status-message.info {
+        background: #e7f0ff;
+        color: #0052CC;
+        border: 1px solid #b3d1ff;
+        display: block;
+    }
+
+    /* Processing Indicator */
+    .processing-indicator {
+        text-align: center;
+        padding: 20px;
+        display: none;
+    }
+
+    .spinner {
+        width: 50px;
+        height: 50px;
+        border: 4px solid #f0f0f0;
+        border-top: 4px solid #28a745;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+        margin: 0 auto 15px;
+    }
+
+    @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+    }
+
+    /* Security Badge */
+    .security-badge {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 30px;
+        padding: 15px;
+        background: #f8faff;
+        border-radius: 12px;
+        color: #666;
+        font-size: 14px;
+        border: 1px solid #e0e7ff;
+    }
+
+    .security-badge i {
+        color: #28a745;
+        font-size: 18px;
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .deposit-wrapper {
+        animation: fadeIn 0.6s ease-out;
+    }
+
+    /* Responsive */
+    @media (max-width: 580px) {
+        .deposit-wrapper {
+            margin: 20px auto;
+            border-radius: 20px;
+        }
+        
+        .deposit-header,
+        .form-container,
+        .methods-tabs {
+            padding: 25px;
+            margin: 0 20px;
+        }
+        
+        .methods-tabs {
+            margin: 0 20px 25px;
+        }
+        
+        .balance-card {
+            margin: -15px 20px 25px;
+            padding: 20px;
+        }
+        
+        .balance-amount {
+            font-size: 36px;
+        }
+        
+        .quick-amounts {
+            grid-template-columns: repeat(2, 1fr);
+        }
+        
+        .card-details {
+            grid-template-columns: 1fr;
+        }
+        
+        .method-tab {
+            padding: 12px 8px;
+            font-size: 13px;
+            flex-direction: column;
+            gap: 4px;
+        }
+    }
+
+    @media (max-width: 400px) {
+        .quick-amounts {
+            grid-template-columns: 1fr;
+        }
+        
+        .method-tab span {
+            display: none;
+        }
+        
+        .method-tab i {
+            font-size: 18px;
+        }
+    }
+</style>
+
+<div class="deposit-wrapper">
+    <!-- Header Section -->
+    <div class="deposit-header">
+        <div class="bank-logo">
+            <i class="fas fa-piggy-bank"></i>
+            Musab Bank
+        </div>
+        <h1>Deposit Funds</h1>
+        <div class="subtitle">Add money to your account securely</div>
+    </div>
+
+    <!-- Balance Card -->
+    <div class="balance-card">
+        <div class="balance-label">Current Balance</div>
+        <div class="balance-amount">${{ account.balance|floatformat:2 }}</div>
+        <div class="balance-subtext">
+            <i class="fas fa-clock"></i>
+            Deposits typically clear within 1-2 business days
+        </div>
+    </div>
+
+    <!-- Deposit Methods Tabs -->
+    <div class="methods-tabs">
+        <button class="method-tab active" data-method="bank">
+            <i class="fas fa-university"></i>
+            <span>Bank Transfer</span>
+        </button>
+        <button class="method-tab" data-method="card">
+            <i class="fas fa-credit-card"></i>
+            <span>Debit Card</span>
+        </button>
+        <button class="method-tab" data-method="mobile">
+            <i class="fas fa-mobile-alt"></i>
+            <span>Mobile Check</span>
+        </button>
+        <button class="method-tab" data-method="branch">
+            <i class="fas fa-building"></i>
+            <span>Branch</span>
+        </button>
+    </div>
+
+    <!-- Deposit Form -->
+    <div class="form-container">
+        <form method="post" id="depositForm">
+            {% csrf_token %}
+            
+            <!-- To Account -->
+            <div class="form-group">
+                <label class="form-label">
+                    <i class="fas fa-wallet"></i>
+                    To Account
+                </label>
+                <select name="to_account" class="form-input" required>
+                    <option value="{{ account.id }}" selected>
+                        Primary Savings ••••{{ account.account_number|slice:"-4:" }}
+                    </option>
+                    {% if other_accounts %}
+                        {% for acc in other_accounts %}
+                            <option value="{{ acc.id }}">
+                                {{ acc.account_type }} ••••{{ acc.account_number|slice:"-4:" }}
+                            </option>
+                        {% endfor %}
+                    {% endif %}
+                </select>
+            </div>
+
+            <!-- Amount Input -->
+            <div class="form-group">
+                <label class="form-label">
+                    <i class="fas fa-money-bill-wave"></i>
+                    Deposit Amount
+                </label>
+                <div class="input-with-currency">
+                    <div style="position: relative;">
+                        <div style="position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: #666; font-weight: 600;">$</div>
+                        <input type="number" 
+                               name="amount" 
+                               class="form-input" 
+                               placeholder="0.00" 
+                               min="10" 
+                               max="50000"
+                               step="0.01"
+                               required
+                               id="amountInput"
+                               style="padding-left: 35px;">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Amount Selector -->
+            <div class="form-group">
+                <label class="form-label">
+                    <i class="fas fa-bolt"></i>
+                    Quick Amounts
+                </label>
+                <div class="quick-amounts">
+                    <button type="button" class="amount-btn" data-amount="100">$100</button>
+                    <button type="button" class="amount-btn" data-amount="250">$250</button>
+                    <button type="button" class="amount-btn" data-amount="500">$500</button>
+                    <button type="button" class="amount-btn" data-amount="1000">$1,000</button>
+                    <button type="button" class="amount-btn" data-amount="2500">$2,500</button>
+                    <button type="button" class="amount-btn" data-amount="5000">$5,000</button>
+                </div>
+            </div>
+
+            <!-- Bank Transfer Details -->
+            <div class="method-details active" id="bankDetails">
+                <div class="method-icon">
+                    <i class="fas fa-university"></i>
+                </div>
+                <div class="method-info">
+                    <h3>Bank Transfer Details</h3>
+                    <p>Use these details to transfer funds from another bank account:</p>
+                    
+                    <div class="bank-info-card">
+                        <div class="info-row">
+                            <span class="info-label">Bank Name:</span>
+                            <span class="info-value">Musab Bank International</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Routing Number:</span>
+                            <span class="info-value">021000021</span>
+                            <button type="button" class="copy-btn" data-copy="021000021">
+                                <i class="fas fa-copy"></i>
+                            </button>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Account Number:</span>
+                            <span class="info-value">{{ account.account_number }}</span>
+                            <button type="button" class="copy-btn" data-copy="{{ account.account_number }}">
+                                <i class="fas fa-copy"></i>
+                            </button>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Account Type:</span>
+                            <span class="info-value">Checking/Savings</span>
+                        </div>
+                    </div>
+                    
+                    <div class="method-steps">
+                        <li>Log into your external bank account</li>
+                        <li>Add Musab Bank as a payee using details above</li>
+                        <li>Initiate transfer with your reference number</li>
+                        <li>Funds will appear in 1-2 business days</li>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Debit Card Details -->
+            <div class="method-details" id="cardDetails">
+                <div class="method-icon">
+                    <i class="fas fa-credit-card"></i>
+                </div>
+                <div class="method-info">
+                    <h3>Debit Card Deposit</h3>
+                    <p>Enter your debit card details for instant deposit:</p>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Card Number</label>
+                        <div class="card-input-group">
+                            <input type="text" class="form-input" placeholder="1234 5678 9012 3456" maxlength="19">
+                            <div class="card-icon">
+                                <i class="fab fa-cc-visa"></i>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card-details">
+                        <div class="form-group">
+                            <label class="form-label">Expiry Date</label>
+                            <input type="text" class="form-input" placeholder="MM/YY">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">CVV</label>
+                            <input type="text" class="form-input" placeholder="123" maxlength="3">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Name on Card</label>
+                        <input type="text" class="form-input" placeholder="As shown on card">
+                    </div>
+                    
+                    <div class="method-steps">
+                        <li>No fee for deposits over $100</li>
+                        <li>Instant availability of funds</li>
+                        <li>Secure 256-bit encryption</li>
+                        <li>Daily limit: $5,000</li>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mobile Check Deposit -->
+            <div class="method-details" id="mobileDetails">
+                <div class="method-icon">
+                    <i class="fas fa-mobile-alt"></i>
+                </div>
+                <div class="method-info">
+                    <h3>Mobile Check Deposit</h3>
+                    <p>Take photos of your check front and back:</p>
+                    
+                    <div class="check-upload" id="checkUpload">
+                        <i class="fas fa-camera"></i>
+                        <p><strong>Upload Check Images</strong></p>
+                        <p>Front and back of endorsed check</p>
+                        <div class="upload-btn">
+                            <i class="fas fa-upload"></i> Choose Files
+                        </div>
+                        <input type="file" id="checkFiles" accept="image/*" multiple style="display: none;">
+                    </div>
+                    
+                    <div id="uploadPreview" style="display: none; margin-top: 20px;">
+                        <div style="display: flex; gap: 10px; justify-content: center;">
+                            <div style="text-align: center;">
+                                <div style="width: 100px; height: 60px; background: #e0e7ff; border-radius: 8px; margin: 0 auto 5px;"></div>
+                                <small>Front</small>
+                            </div>
+                            <div style="text-align: center;">
+                                <div style="width: 100px; height: 60px; background: #e0e7ff; border-radius: 8px; margin: 0 auto 5px;"></div>
+                                <small>Back</small>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="method-steps">
+                        <li>Endorse check with "For mobile deposit only"</li>
+                        <li>Place check on dark, flat surface</li>
+                        <li>Take clear photos with good lighting</li>
+                        <li>Hold check funds for 5 business days</li>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Branch Deposit -->
+            <div class="method-details" id="branchDetails">
+                <div class="method-icon">
+                    <i class="fas fa-building"></i>
+                </div>
+                <div class="method-info">
+                    <h3>Branch Deposit</h3>
+                    <p>Visit any Musab Bank branch with your deposit:</p>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Select Branch</label>
+                        <select class="form-input">
+                            <option>Main Financial District Branch</option>
+                            <option>Downtown Business Center</option>
+                            <option>Northside Community Branch</option>
+                            <option>Westside Plaza Branch</option>
+                        </select>
+                    </div>
+                    
+                    <div class="method-steps">
+                        <li>Bring valid photo ID</li>
+                        <li>Fill out deposit slip with account details</li>
+                        <li>Present cash or checks to teller</li>
+                        <li>Receive immediate deposit confirmation</li>
+                    </div>
+                    
+                    <div class="status-message info">
+                        <i class="fas fa-info-circle"></i>
+                        Branch hours: Mon-Fri 9AM-6PM, Sat 10AM-2PM
+                    </div>
+                </div>
+            </div>
+
+            <!-- Deposit Summary -->
+            <div class="deposit-summary" id="depositSummary">
+                <h3 style="margin-bottom: 20px; color: #28a745;">
+                    <i class="fas fa-file-invoice-dollar"></i> Deposit Summary
+                </h3>
+                
+                <div class="summary-item">
+                    <span class="summary-label">Amount:</span>
+                    <span class="summary-value" id="summaryAmount">$0.00</span>
+                </div>
+                
+                <div class="summary-item">
+                    <span class="summary-label">Processing Fee:</span>
+                    <span class="summary-value" id="summaryFee">$0.00</span>
+                </div>
+                
+                <div class="summary-item">
+                    <span class="summary-label">Available Date:</span>
+                    <span class="summary-value" id="summaryDate">Today</span>
+                </div>
+                
+                <div class="summary-item">
+                    <span class="summary-label">Deposit Method:</span>
+                    <span class="summary-value" id="summaryMethod">Bank Transfer</span>
+                </div>
+                
+                <div class="summary-item">
+                    <span class="summary-label">Total Credit:</span>
+                    <span class="summary-value" id="summaryTotal">$0.00</span>
+                </div>
+            </div>
+
+            <!-- Processing Indicator -->
+            <div class="processing-indicator" id="processingIndicator">
+                <div class="spinner"></div>
+                <p>Processing your deposit...</p>
+                <small>Please do not close this window</small>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" class="submit-btn" id="submitBtn">
+                <i class="fas fa-hand-holding-usd"></i>
+                Confirm Deposit
+            </button>
+        </form>
+
+        <!-- Security Badge -->
+        <div class="security-badge">
+            <i class="fas fa-shield-alt"></i>
+            <span>FDIC Insured up to $250,000 • 256-bit Encryption • Fraud Protection</span>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Elements
+    const amountInput = document.getElementById('amountInput');
+    const amountButtons = document.querySelectorAll('.amount-btn[data-amount]');
+    const methodTabs = document.querySelectorAll('.method-tab');
+    const methodDetails = document.querySelectorAll('.method-details');
+    const depositForm = document.getElementById('depositForm');
+    const depositSummary = document.getElementById('depositSummary');
+    const submitBtn = document.getElementById('submitBtn');
+    const processingIndicator = document.getElementById('processingIndicator');
+    const maxDailyDeposit = 50000;
+    const minDeposit = 10;
+
+    // Current active method
+    let activeMethod = 'bank';
+
+    // Quick amount buttons
+    amountButtons.forEach(button => {
+        button.addEventListener('click', function() {
+            // Remove active class from all buttons
+            amountButtons.forEach(btn => btn.classList.remove('active'));
+            
+            // Add active class to clicked button
+            this.classList.add('active');
+            
+            // Set the input value
+            amountInput.value = this.getAttribute('data-amount');
+            
+            // Update summary
+            updateDepositSummary();
+            
+            // Focus on the input
+            amountInput.focus();
+        });
+    });
+
+    // Method tabs switching
+    methodTabs.forEach(tab => {
+        tab.addEventListener('click', function() {
+            const method = this.getAttribute('data-method');
+            
+            // Remove active class from all tabs
+            methodTabs.forEach(t => t.classList.remove('active'));
+            
+            // Add active class to clicked tab
+            this.classList.add('active');
+            
+            // Hide all method details
+            methodDetails.forEach(detail => detail.classList.remove('active'));
+            
+            // Show selected method details
+            document.getElementById(`${method}Details`).classList.add('active');
+            
+            // Update active method
+            activeMethod = method;
+            
+            // Update summary
+            updateDepositSummary();
+            
+            // Update submit button text
+            updateSubmitButton(method);
+        });
+    });
+
+    // Amount input validation
+    amountInput.addEventListener('input', function() {
+        // Remove active class from quick amount buttons if custom amount
+        const value = parseFloat(this.value) || 0;
+        if (value && ![100, 250, 500, 1000, 2500, 5000].includes(value)) {
+            amountButtons.forEach(btn => btn.classList.remove('active'));
+        }
+        
+        // Update summary
+        updateDepositSummary();
+        
+        // Validate against limits
+        validateAmount(value);
+    });
+
+    // Form submission
+    depositForm.addEventListener('submit', function(e) {
+        const amount = parseFloat(amountInput.value) || 0;
+        
+        // Validate
+        const validation = validateAmount(amount);
+        if (!validation.valid) {
+            e.preventDefault();
+            showMessage(validation.message, 'error');
+            return;
+        }
+        
+        // Show processing indicator
+        e.preventDefault();
+        submitBtn.style.display = 'none';
+        processingIndicator.style.display = 'block';
+        
+        // Simulate processing
+        setTimeout(() => {
+            processingIndicator.style.display = 'none';
+            
+            // Show success message
+            const methodNames = {
+                'bank': 'Bank Transfer',
+                'card': 'Debit Card',
+                'mobile': 'Mobile Check',
+                'branch': 'Branch Deposit'
+            };
+            
+            showMessage(
+                `Deposit of $${amount.toFixed(2)} via ${methodNames[activeMethod]} has been initiated successfully! ` +
+                `Funds will be available ${getAvailabilityDate(activeMethod)}.`,
+                'success'
+            );
+            
+            // Reset form after success
+            setTimeout(() => {
+                amountInput.value = '';
+                amountButtons.forEach(btn => btn.classList.remove('active'));
+                depositSummary.style.display = 'none';
+                submitBtn.style.display = 'flex';
+            }, 3000);
+        }, 2000);
+        
+        // In real application, remove preventDefault() and let form submit
+        // setTimeout(() => depositForm.submit(), 2000);
+    });
+
+    // Copy button functionality
+    document.querySelectorAll('.copy-btn').forEach(button => {
+        button.addEventListener('click', function() {
+            const text = this.getAttribute('data-copy');
+            navigator.clipboard.writeText(text)
+                .then(() => {
+                    const originalHTML = this.innerHTML;
+                    this.innerHTML = '<i class="fas fa-check"></i>';
+                    this.style.background = '#28a745';
+                    
+                    setTimeout(() => {
+                        this.innerHTML = originalHTML;
+                        this.style.background = '';
+                    }, 2000);
+                })
+                .catch(err => {
+                    console.error('Failed to copy:', err);
+                });
+        });
+    });
+
+    // Check upload functionality
+    const checkUpload = document.getElementById('checkUpload');
+    const checkFiles = document.getElementById('checkFiles');
+    const uploadPreview = document.getElementById('uploadPreview');
+    
+    checkUpload.addEventListener('click', () => checkFiles.click());
+    
+    checkFiles.addEventListener('change', function() {
+        if (this.files.length > 0) {
+            uploadPreview.style.display = 'block';
+            showMessage(`${this.files.length} check image(s) uploaded successfully`, 'success');
+        }
+    });
+
+    // Validation function
+    function validateAmount(amount) {
+        if (!amount || amount < minDeposit) {
+            return {
+                valid: false,
+                message: `Minimum deposit amount is $${minDeposit}.`
+            };
+        }
+        
+        if (amount > maxDailyDeposit) {
+            return {
+                valid: false,
+                message: `Maximum daily deposit limit is $${maxDailyDeposit.toLocaleString()}.`
+            };
+        }
+        
+        // Method-specific validations
+        if (activeMethod === 'card' && amount > 5000) {
+            return {
+                valid: false,
+                message: 'Debit card deposits are limited to $5,000 per transaction.'
+            };
+        }
+        
+        return { valid: true };
+    }
+
+    // Update deposit summary
+    function updateDepositSummary() {
+        const amount = parseFloat(amountInput.value) || 0;
+        
+        if (amount > 0) {
+            // Calculate fee based on method
+            let fee = 0;
+            let availability = 'Today';
+            
+            switch(activeMethod) {
+                case 'bank':
+                    fee = 0; // No fee for bank transfers
+                    availability = '1-2 business days';
+                    break;
+                case 'card':
+                    fee = amount < 100 ? 2.50 : 0; // $2.50 fee for deposits under $100
+                    availability = 'Instantly';
+                    break;
+                case 'mobile':
+                    fee = 0;
+                    availability = '5 business days';
+                    break;
+                case 'branch':
+                    fee = 0;
+                    availability = 'Immediately';
+                    break;
+            }
+            
+            // Update summary elements
+            document.getElementById('summaryAmount').textContent = `$${amount.toFixed(2)}`;
+            document.getElementById('summaryFee').textContent = fee > 0 ? `$${fee.toFixed(2)}` : 'Free';
+            document.getElementById('summaryDate').textContent = availability;
+            document.getElementById('summaryMethod').textContent = getMethodName(activeMethod);
+            document.getElementById('summaryTotal').textContent = `$${(amount - fee).toFixed(2)}`;
+            
+            // Show summary
+            depositSummary.style.display = 'block';
+            depositSummary.style.animation = 'slideUp 0.5s ease-out';
+        } else {
+            depositSummary.style.display = 'none';
+        }
+    }
+
+    // Update submit button based on method
+    function updateSubmitButton(method) {
+        const texts = {
+            'bank': 'Initiate Bank Transfer',
+            'card': 'Process Card Deposit',
+            'mobile': 'Submit Check Deposit',
+            'branch': 'Generate Deposit Slip'
+        };
+        
+        const icons = {
+            'bank': 'fa-university',
+            'card': 'fa-credit-card',
+            'mobile': 'fa-camera',
+            'branch': 'fa-print'
+        };
+        
+        submitBtn.innerHTML = `
+            <i class="fas ${icons[method]}"></i>
+            ${texts[method]}
+        `;
+    }
+
+    // Get method display name
+    function getMethodName(method) {
+        const names = {
+            'bank': 'Bank Transfer',
+            'card': 'Debit Card',
+            'mobile': 'Mobile Check',
+            'branch': 'Branch Deposit'
+        };
+        return names[method] || method;
+    }
+
+    // Get availability date description
+    function getAvailabilityDate(method) {
+        const dates = {
+            'bank': 'within 1-2 business days',
+            'card': 'instantly',
+            'mobile': 'after 5 business days',
+            'branch': 'immediately'
+        };
+        return dates[method] || 'soon';
+    }
+
+    // Message display function
+    function showMessage(text, type) {
+        // Remove existing messages
+        const existingMsg = document.querySelector('.status-message');
+        if (existingMsg) existingMsg.remove();
+        
+        // Create new message
+        const message = document.createElement('div');
+        message.className = `status-message ${type}`;
+        message.innerHTML = `
+            <i class="fas fa-${type === 'success' ? 'check-circle' : 
+                               type === 'error' ? 'exclamation-triangle' : 
+                               'info-circle'}"></i>
+            ${text}
+        `;
+        
+        // Insert before submit button
+        const submitBtn = document.querySelector('.submit-btn');
+        submitBtn.parentNode.insertBefore(message, submitBtn);
+        
+        // Auto remove after 5 seconds
+        setTimeout(() => {
+            if (message.parentNode) {
+                message.style.opacity = '0';
+                message.style.transform = 'translateY(-10px)';
+                setTimeout(() => message.remove(), 300);
+            }
+        }, 5000);
+    }
+
+    // Format input as currency
+    amountInput.addEventListener('blur', function() {
+        if (this.value) {
+            const num = parseFloat(this.value);
+            if (!isNaN(num)) {
+                this.value = num.toFixed(2);
+                updateDepositSummary();
+            }
+        }
+    });
+
+    // Format card number input
+    const cardInput = document.querySelector('input[placeholder*="1234"]');
+    if (cardInput) {
+        cardInput.addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\s+/g, '').replace(/[^0-9]/gi, '');
+            let matches = value.match(/\d{4,16}/g);
+            let match = matches && matches[0] || '';
+            let parts = [];
+            
+            for (let i = 0, len = match.length; i < len; i += 4) {
+                parts.push(match.substring(i, i + 4));
+            }
+            
+            if (parts.length) {
+                e.target.value = parts.join(' ');
+            } else {
+                e.target.value = value;
+            }
+        });
+    }
+
+    // Initialize summary
+    updateDepositSummary();
+    updateSubmitButton(activeMethod);
+});
+</script>
+{% endblock %}

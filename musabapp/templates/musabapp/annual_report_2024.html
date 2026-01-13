@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Annual Report 2024 - Musab Bank</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- FontAwesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+:root {
+    --primary-blue: #007bff;
+    --dark-blue: #0056b3;
+    --light-blue: #e6f2ff;
+    --gradient-blue: linear-gradient(135deg, #007bff, #00c6ff);
+    --gradient-dark: linear-gradient(135deg, #0056b3, #0088cc);
+    --success: #28a745;
+    --warning: #ffc107;
+    --danger: #dc3545;
+    --gray-100: #f8f9fa;
+    --gray-200: #e9ecef;
+    --gray-300: #dee2e6;
+    --gray-600: #6c757d;
+    --gray-800: #343a40;
+    --shadow: 0 5px 15px rgba(0,0,0,0.08);
+    --shadow-lg: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: #f5f9ff;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* Header */
+.report-header {
+    background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80');
+    background-size: cover;
+    background-position: center;
+    color: white;
+    padding: 100px 20px 60px;
+    text-align: center;
+    margin-bottom: 60px;
+    position: relative;
+}
+
+.report-header h1 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 3.5rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+}
+
+.report-header .subtitle {
+    font-size: 1.8rem;
+    opacity: 0.9;
+    margin-bottom: 30px;
+}
+
+.report-year {
+    background: var(--primary-blue);
+    color: white;
+    padding: 8px 30px;
+    border-radius: 30px;
+    font-weight: 700;
+    font-size: 1.2rem;
+    display: inline-block;
+    margin-bottom: 30px;
+}
+
+/* Back Button */
+.back-btn {
+    position: absolute;
+    top: 30px;
+    left: 30px;
+    padding: 12px 25px;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 8px;
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.back-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: translateX(-5px);
+}
+
+/* Report Actions */
+.report-actions {
+    position: absolute;
+    top: 30px;
+    right: 30px;
+    display: flex;
+    gap: 15px;
+}
+
+.action-btn {
+    padding: 10px 20px;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 8px;
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9rem;
+}
+
+.action-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: translateY(-3px);
+}
+
+/* Main Container */
+.report-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px 80px;
+}
+
+/* Executive Summary */
+.executive-summary {
+    background: white;
+    border-radius: 20px;
+    padding: 50px;
+    box-shadow: var(--shadow);
+    margin-bottom: 60px;
+    position: relative;
+    overflow: hidden;
+}
+
+.executive-summary::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background: var(--gradient-blue);
+}
+
+.summary-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+}
+
+.summary-header h2 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 2.2rem;
+    color: var(--dark-blue);
+}
+
+.ceo-signature {
+    text-align: right;
+}
+
+.ceo-signature p {
+    font-weight: 600;
+    color: var(--gray-800);
+}
+
+.summary-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+}
+
+.summary-text p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: var(--gray-800);
+    margin-bottom: 25px;
+}
+
+.highlight-box {
+    background: var(--light-blue);
+    border-radius: 15px;
+    padding: 30px;
+    margin-top: 30px;
+}
+
+.highlight-box h3 {
+    color: var(--dark-blue);
+    margin-bottom: 20px;
+    font-size: 1.4rem;
+}
+
+.highlight-box ul {
+    list-style: none;
+}
+
+.highlight-box li {
+    margin-bottom: 15px;
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+}
+
+.highlight-box i {
+    color: var(--success);
+    margin-top: 5px;
+}
+
+/* Financial Highlights */
+.financial-highlights {
+    margin-bottom: 60px;
+}
+
+.financial-highlights h2 {
+    text-align: center;
+    font-family: 'Poppins', sans-serif;
+    font-size: 2.5rem;
+    color: var(--dark-blue);
+    margin-bottom: 50px;
+}
+
+.highlights-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    margin-bottom: 50px;
+}
+
+.highlight-card {
+    background: white;
+    border-radius: 15px;
+    padding: 30px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    transition: all 0.3s ease;
+    border-top: 5px solid var(--primary-blue);
+}
+
+.highlight-card:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--shadow-lg);
+}
+
+.highlight-value {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--dark-blue);
+    margin: 15px 0;
+    font-family: 'Poppins', sans-serif;
+}
+
+.highlight-value.positive {
+    color: var(--success);
+}
+
+.highlight-value.negative {
+    color: var(--danger);
+}
+
+.highlight-label {
+    color: var(--gray-600);
+    font-size: 1.1rem;
+}
+
+.highlight-change {
+    margin-top: 10px;
+    font-weight: 600;
+}
+
+.change-positive {
+    color: var(--success);
+}
+
+.change-negative {
+    color: var(--danger);
+}
+
+/* Charts Section */
+.charts-section {
+    margin-bottom: 60px;
+}
+
+.charts-section h2 {
+    text-align: center;
+    font-family: 'Poppins', sans-serif;
+    font-size: 2.5rem;
+    color: var(--dark-blue);
+    margin-bottom: 50px;
+}
+
+.charts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+    gap: 40px;
+}
+
+.chart-container {
+    background: white;
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: var(--shadow);
+}
+
+.chart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.chart-header h3 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.5rem;
+    color: var(--dark-blue);
+}
+
+.chart-legend {
+    display: flex;
+    gap: 20px;
+    font-size: 0.9rem;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.legend-color {
+    width: 15px;
+    height: 15px;
+    border-radius: 3px;
+}
+
+/* Key Initiatives */
+.key-initiatives {
+    background: linear-gradient(135deg, var(--light-blue), white);
+    border-radius: 20px;
+    padding: 60px;
+    margin-bottom: 60px;
+}
+
+.key-initiatives h2 {
+    text-align: center;
+    font-family: 'Poppins', sans-serif;
+    font-size: 2.5rem;
+    color: var(--dark-blue);
+    margin-bottom: 50px;
+}
+
+.initiatives-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.initiative-card {
+    background: white;
+    border-radius: 15px;
+    padding: 35px;
+    box-shadow: var(--shadow);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.initiative-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background: var(--gradient-blue);
+}
+
+.initiative-card:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--shadow-lg);
+}
+
+.initiative-icon {
+    width: 70px;
+    height: 70px;
+    background: var(--light-blue);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 25px;
+}
+
+.initiative-icon i {
+    font-size: 2rem;
+    color: var(--primary-blue);
+}
+
+.initiative-card h3 {
+    font-size: 1.4rem;
+    color: var(--dark-blue);
+    margin-bottom: 15px;
+    font-family: 'Poppins', sans-serif;
+}
+
+.initiative-card p {
+    color: var(--gray-600);
+    line-height: 1.7;
+}
+
+.initiative-status {
+    display: inline-block;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-top: 20px;
+}
+
+.status-completed {
+    background: rgba(40, 167, 69, 0.1);
+    color: var(--success);
+}
+
+.status-ongoing {
+    background: rgba(0, 123, 255, 0.1);
+    color: var(--primary-blue);
+}
+
+/* Download Section */
+.download-section {
+    text-align: center;
+    padding: 60px;
+    background: white;
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+}
+
+.download-section h2 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 2.5rem;
+    color: var(--dark-blue);
+    margin-bottom: 30px;
+}
+
+.download-section p {
+    font-size: 1.2rem;
+    color: var(--gray-600);
+    max-width: 700px;
+    margin: 0 auto 40px;
+}
+
+.download-buttons {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.download-btn {
+    padding: 18px 40px;
+    border-radius: 12px;
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.1rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+}
+
+.download-btn-primary {
+    background: var(--gradient-blue);
+    color: white;
+}
+
+.download-btn-primary:hover {
+    background: var(--gradient-dark);
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+}
+
+.download-btn-outline {
+    background: transparent;
+    color: var(--primary-blue);
+    border: 2px solid var(--primary-blue);
+}
+
+.download-btn-outline:hover {
+    background: var(--primary-blue);
+    color: white;
+    transform: translateY(-5px);
+}
+
+/* Footer */
+.report-footer {
+    background: var(--gray-800);
+    color: white;
+    text-align: center;
+    padding: 40px 20px;
+    margin-top: 60px;
+}
+
+.disclaimer {
+    font-size: 0.9rem;
+    opacity: 0.7;
+    margin-top: 20px;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+    .summary-content {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+    
+    .charts-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .key-initiatives {
+        padding: 40px 30px;
+    }
+}
+
+@media (max-width: 768px) {
+    .report-header h1 {
+        font-size: 2.8rem;
+    }
+    
+    .report-header .subtitle {
+        font-size: 1.4rem;
+    }
+    
+    .summary-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+    }
+    
+    .ceo-signature {
+        text-align: left;
+    }
+    
+    .executive-summary {
+        padding: 30px;
+    }
+    
+    .highlights-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .initiatives-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .download-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .download-btn {
+        width: 100%;
+        max-width: 300px;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 576px) {
+    .report-header {
+        padding: 80px 20px 40px;
+    }
+    
+    .back-btn {
+        top: 20px;
+        left: 20px;
+        padding: 10px 15px;
+        font-size: 0.9rem;
+    }
+    
+    .report-actions {
+        top: 80px;
+        right: 20px;
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .highlights-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .highlight-value {
+        font-size: 2rem;
+    }
+}
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header class="report-header">
+    <a href="{% url 'about' %}" class="back-btn">
+    <i class="fas fa-arrow-left"></i> Back to About
+</a>
+
+    
+    <div class="report-actions">
+        <a href="#" class="action-btn">
+            <i class="fas fa-print"></i> Print
+        </a>
+        <a href="#download" class="action-btn">
+            <i class="fas fa-download"></i> Download
+        </a>
+    </div>
+    
+    <div class="report-year">2024</div>
+    <h1>Annual Report</h1>
+    <div class="subtitle">Performance & Progress</div>
+    <p style="max-width: 700px; margin: 0 auto; opacity: 0.9; font-size: 1.1rem;">
+        Comprehensive review of our achievements, financial performance, and strategic direction
+    </p>
+</header>
+
+<!-- Main Content -->
+<main class="report-container">
+    <!-- Executive Summary -->
+    <section class="executive-summary">
+        <div class="summary-header">
+            <h2>Executive Summary</h2>
+            <div class="ceo-signature">
+                <p>Doha Alomari</p>
+                <p style="color: var(--gray-600); font-weight: normal;">Chief Executive Officer</p>
+            </div>
+        </div>
+        
+        <div class="summary-content">
+            <div class="summary-text">
+                <p>2024 has been a transformative year for Musab Bank, marked by exceptional growth, technological innovation, and strengthened customer relationships. Despite global economic challenges, we achieved record-breaking results across all key performance indicators.</p>
+                
+                <p>Our strategic focus on digital transformation yielded significant returns, with digital banking adoption increasing by 45% year-over-year. We successfully launched our AI-powered financial assistant, which now serves over 1.2 million customers with personalized financial guidance.</p>
+                
+                <p>Sustainability remained at the core of our operations, with 85% of our energy now sourced from renewable resources. We're proud to announce that Musab Bank has become the first major financial institution in the region to achieve carbon-neutral operations.</p>
+            </div>
+            
+            <div class="highlight-box">
+                <h3>2024 Highlights</h3>
+                <ul>
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        <div>
+                            <strong>Record Revenue:</strong> $4.2B, up 18% from 2023
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        <div>
+                            <strong>Customer Growth:</strong> +350,000 new customers
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        <div>
+                            <strong>Digital Adoption:</strong> 82% of transactions now digital
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        <div>
+                            <strong>Global Expansion:</strong> Entered 5 new markets
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        <div>
+                            <strong>Awards Won:</strong> 7 industry awards for innovation
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Financial Highlights -->
+    <section class="financial-highlights">
+        <h2>Financial Performance</h2>
+        
+        <div class="highlights-grid">
+            <div class="highlight-card">
+                <div class="highlight-label">Total Revenue</div>
+                <div class="highlight-value positive">$4.2B</div>
+                <div class="highlight-change change-positive">+18% vs 2023</div>
+            </div>
+            
+            <div class="highlight-card">
+                <div class="highlight-label">Net Profit</div>
+                <div class="highlight-value positive">$850M</div>
+                <div class="highlight-change change-positive">+22% vs 2023</div>
+            </div>
+            
+            <div class="highlight-card">
+                <div class="highlight-label">Total Assets</div>
+                <div class="highlight-value">$68.5B</div>
+                <div class="highlight-change change-positive">+12% vs 2023</div>
+            </div>
+            
+            <div class="highlight-card">
+                <div class="highlight-label">ROE (Return on Equity)</div>
+                <div class="highlight-value positive">15.8%</div>
+                <div class="highlight-change change-positive">+2.4% vs 2023</div>
+            </div>
+        </div>
+        
+        <!-- Charts -->
+        <div class="charts-section">
+            <h2>Performance Analysis</h2>
+            
+            <div class="charts-grid">
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <h3>Revenue Growth (2020-2024)</h3>
+                        <div class="chart-legend">
+                            <div class="legend-item">
+                                <div class="legend-color" style="background-color: #007bff;"></div>
+                                <span>Revenue</span>
+                            </div>
+                        </div>
+                    </div>
+                    <canvas id="revenueChart" height="250"></canvas>
+                </div>
+                
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <h3>Customer Satisfaction</h3>
+                        <div class="chart-legend">
+                            <div class="legend-item">
+                                <div class="legend-color" style="background-color: #28a745;"></div>
+                                <span>Satisfaction</span>
+                            </div>
+                        </div>
+                    </div>
+                    <canvas id="satisfactionChart" height="250"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Key Initiatives -->
+    <section class="key-initiatives">
+        <h2>Strategic Initiatives</h2>
+        
+        <div class="initiatives-grid">
+            <div class="initiative-card">
+                <div class="initiative-icon">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <h3>AI Banking Revolution</h3>
+                <p>Launched our AI-powered banking assistant, providing personalized financial advice to over 1.2 million customers and reducing service costs by 30%.</p>
+                <div class="initiative-status status-completed">Completed</div>
+            </div>
+            
+            <div class="initiative-card">
+                <div class="initiative-icon">
+                    <i class="fas fa-leaf"></i>
+                </div>
+                <h3>Sustainability Program</h3>
+                <p>Achieved carbon-neutral operations through renewable energy investments and green banking products. Reduced paper usage by 75%.</p>
+                <div class="initiative-status status-completed">Completed</div>
+            </div>
+            
+            <div class="initiative-card">
+                <div class="initiative-icon">
+                    <i class="fas fa-mobile-alt"></i>
+                </div>
+                <h3>Digital Transformation</h3>
+                <p>Complete overhaul of digital banking platform with enhanced security features, faster transactions, and improved user experience.</p>
+                <div class="initiative-status status-ongoing">Phase 3 in Progress</div>
+            </div>
+            
+            <div class="initiative-card">
+                <div class="initiative-icon">
+                    <i class="fas fa-globe-americas"></i>
+                </div>
+                <h3>Global Market Expansion</h3>
+                <p>Successfully entered 5 new international markets with localized banking solutions. On track to open 25 new branches by end of 2025.</p>
+                <div class="initiative-status status-ongoing">Expanding</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Download Section -->
+    <section class="download-section" id="download">
+        <h2>Download Full Report</h2>
+        <p>Access the complete 2024 Annual Report including detailed financial statements, governance reports, and comprehensive analysis.</p>
+        
+        <div class="download-buttons">
+            <a href="#" class="download-btn download-btn-primary">
+                <i class="fas fa-file-pdf"></i> Download PDF Report (85 pages)
+            </a>
+            <a href="#" class="download-btn download-btn-outline">
+                <i class="fas fa-chart-bar"></i> Financial Data (Excel)
+            </a>
+            <a href="#" class="download-btn download-btn-outline">
+                <i class="fas fa-video"></i> CEO Presentation
+            </a>
+        </div>
+        
+        <div style="margin-top: 40px; font-size: 0.9rem; color: var(--gray-600);">
+            <p><i class="fas fa-info-circle"></i> Report generated: December 15, 2024 | Audit completed by: Deloitte & Touche</p>
+        </div>
+    </section>
+</main>
+
+<!-- Footer -->
+<footer class="report-footer">
+    <p>© 2024 Musab Bank. All Rights Reserved.</p>
+    <div class="disclaimer">
+        <p>This annual report contains forward-looking statements based on current expectations. Actual results may differ materially. Financial information is presented in US dollars and has been audited in accordance with International Financial Reporting Standards.</p>
+    </div>
+</footer>
+
+<script>
+// Revenue Chart
+const revenueCtx = document.getElementById('revenueChart').getContext('2d');
+const revenueChart = new Chart(revenueCtx, {
+    type: 'line',
+    data: {
+        labels: ['2020', '2021', '2022', '2023', '2024'],
+        datasets: [{
+            label: 'Revenue (in billions)',
+            data: [2.8, 3.1, 3.5, 3.8, 4.2],
+            borderColor: '#007bff',
+            backgroundColor: 'rgba(0, 123, 255, 0.1)',
+            borderWidth: 3,
+            fill: true,
+            tension: 0.4
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: {
+            legend: {
+                display: false
+            },
+            tooltip: {
+                callbacks: {
+                    label: function(context) {
+                        return `$${context.parsed.y}B`;
+                    }
+                }
+            }
+        },
+        scales: {
+            y: {
+                beginAtZero: false,
+                min: 2,
+                ticks: {
+                    callback: function(value) {
+                        return `$${value}B`;
+                    }
+                }
+            }
+        }
+    }
+});
+
+// Satisfaction Chart
+const satisfactionCtx = document.getElementById('satisfactionChart').getContext('2d');
+const satisfactionChart = new Chart(satisfactionCtx, {
+    type: 'bar',
+    data: {
+        labels: ['Q1', 'Q2', 'Q3', 'Q4'],
+        datasets: [{
+            label: 'Customer Satisfaction %',
+            data: [88, 91, 93, 95],
+            backgroundColor: [
+                'rgba(40, 167, 69, 0.7)',
+                'rgba(40, 167, 69, 0.8)',
+                'rgba(40, 167, 69, 0.9)',
+                'rgba(40, 167, 69, 1)'
+            ],
+            borderColor: [
+                'rgba(40, 167, 69, 1)',
+                'rgba(40, 167, 69, 1)',
+                'rgba(40, 167, 69, 1)',
+                'rgba(40, 167, 69, 1)'
+            ],
+            borderWidth: 1
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: {
+            legend: {
+                display: false
+            },
+            tooltip: {
+                callbacks: {
+                    label: function(context) {
+                        return `${context.parsed.y}% Satisfaction`;
+                    }
+                }
+            }
+        },
+        scales: {
+            y: {
+                beginAtZero: true,
+                max: 100,
+                ticks: {
+                    callback: function(value) {
+                        return `${value}%`;
+                    }
+                }
+            }
+        }
+    }
+});
+
+// Animate numbers in financial highlights
+function animateNumbers() {
+    const numbers = document.querySelectorAll('.highlight-value');
+    
+    numbers.forEach(numberElement => {
+        const text = numberElement.textContent;
+        if (text.includes('$')) {
+            const value = parseFloat(text.replace(/[$,%B]/g, ''));
+            const isPositive = numberElement.classList.contains('positive');
+            const isNegative = numberElement.classList.contains('negative');
+            
+            // Animate from 0 to final value
+            let start = 0;
+            const duration = 2000;
+            const increment = value / (duration / 16);
+            let current = start;
+            
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= value) {
+                    numberElement.textContent = text;
+                    clearInterval(timer);
+                } else {
+                    const displayValue = isPositive || isNegative ? 
+                        `$${(current / (text.includes('B') ? 1 : 1)).toFixed(1)}${text.includes('B') ? 'B' : ''}` : 
+                        `${Math.floor(current)}%`;
+                    numberElement.textContent = displayValue;
+                }
+            }, 16);
+        }
+    });
+}
+
+// Initialize animations when in view
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            animateNumbers();
+            
+            // Animate highlight cards
+            const cards = document.querySelectorAll('.highlight-card, .initiative-card');
+            cards.forEach((card, index) => {
+                setTimeout(() => {
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, index * 100);
+            });
+            
+            observer.disconnect();
+        }
+    });
+}, { threshold: 0.3 });
+
+// Observe financial highlights section
+const financialSection = document.querySelector('.financial-highlights');
+if (financialSection) {
+    observer.observe(financialSection);
+}
+
+// Set initial states for animation
+document.querySelectorAll('.highlight-card, .initiative-card').forEach(card => {
+    card.style.opacity = '0';
+    card.style.transform = 'translateY(20px)';
+    card.style.transition = 'all 0.5s ease';
+});
+
+// Download button functionality
+document.querySelectorAll('.download-btn').forEach(btn => {
+    btn.addEventListener('click', function(e) {
+        e.preventDefault();
+        const type = this.querySelector('i').className.includes('file-pdf') ? 
+            'PDF Report' : 
+            this.querySelector('i').className.includes('chart-bar') ? 
+            'Financial Data' : 'CEO Presentation';
+        
+        // Show download confirmation
+        alert(`Thank you for downloading the ${type}. The download will begin shortly.`);
+    });
+});
+
+// Print functionality
+document.querySelector('.action-btn').addEventListener('click', function(e) {
+    e.preventDefault();
+    window.print();
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,149 @@
+{% extends 'musabapp/base.html' %}
+{% load static %}
+{% block title %}Transactions | Musab Bank{% endblock %}
+
+{% block content %}
+
+
+<style>
+/* ===== COLORS ===== */
+:root {
+    --primary:#0a2540;
+    --secondary:#1f6ae1;
+    --bg:#f4f7fb;
+    --card:#ffffff;
+    --muted:#6c757d;
+}
+
+/* ===== BASE ===== */
+body {
+    background: var(--bg);
+}
+
+/* ===== HERO ===== */
+.hero {
+    background:
+      linear-gradient(120deg, rgba(10,37,64,.95), rgba(31,106,225,.85)),
+      url('{% static "images/hero.png" %}') center/cover;
+    padding: 70px 20px;
+    color: white;
+}
+.hero h1 {
+    margin: 0;
+    font-size: 38px;
+}
+.hero p {
+    margin-top: 8px;
+    opacity: .9;
+}
+
+/* ===== CONTAINER ===== */
+.container {
+    max-width: 1100px;
+    margin: -40px auto 40px;
+    padding: 0 20px;
+}
+
+/* ===== CARD ===== */
+.card {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 25px;
+    box-shadow: 0 15px 40px rgba(0,0,0,.08);
+}
+
+/* ===== TABLE ===== */
+.table-wrapper {
+    overflow-x: auto;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+th, td {
+    padding: 14px;
+    text-align: left;
+}
+th {
+    background: #f1f3f5;
+    font-weight: 600;
+}
+tr {
+    border-bottom: 1px solid #eee;
+}
+.amount {
+    font-weight: bold;
+}
+.deposit { color: #28a745; }
+.withdraw { color: #dc3545; }
+.transfer { color: #17a2b8; }
+
+/* ===== BACK BUTTON ===== */
+.back-btn {
+    display: inline-block;
+    margin-bottom: 15px;
+    padding: 10px 20px;
+    background-color: #4da3ff; /* أزرق كلاسيكي */
+    color: white;
+    font-weight: 600;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: background 0.3s, transform 0.2s;
+}
+
+.back-btn:hover {
+    background-color: #1f6ae1;
+    transform: translateY(-2px);
+    text-decoration: none; /* إزالة underline */
+}
+
+
+/* ===== EMPTY ===== */
+.empty {
+    text-align: center;
+    color: var(--muted);
+    padding: 40px 0;
+}
+</style>
+
+<!-- HERO -->
+<div class="hero">
+    <h1>All Transactions</h1>
+    <p>Your complete transaction history</p>
+</div>
+
+<div class="container">
+
+    <a href="{% url 'home' %}" class="back-btn">← Back to Dashboard</a>
+
+    <div class="card">
+        <div class="table-wrapper">
+            <table>
+                <tr>
+                    <th>Date</th>
+                    <th>Type</th>
+                    <th>Amount</th>
+                </tr>
+
+                {% for tx in transactions %}
+                <tr>
+                    <td>{{ tx.timestamp|date:"M d, Y H:i" }}</td>
+                    <td>{{ tx.get_tx_type_display }}</td>
+                    <td class="amount
+                        {% if tx.tx_type == 'deposit' %}deposit
+                        {% elif tx.tx_type == 'withdraw' %}withdraw
+                        {% else %}transfer{% endif %}">
+                        ${{ tx.amount }}
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="3" class="empty">No transactions found</td>
+                </tr>
+                {% endfor %}
+            </table>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

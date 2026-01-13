@@ -1,0 +1,990 @@
+{% extends 'musabapp/base.html' %}
+{% load static %}
+{% block title %}High-Yield Savings | Musab Bank{% endblock %}
+
+{% block content %}
+
+<style>
+:root {
+    /* Chase Bank Professional Color Scheme */
+    --chase-blue: #005EB8;
+    --chase-blue-dark: #004A93;
+    --chase-blue-light: #117ACA;
+    --chase-black: #141414;
+    --chase-gray-dark: #211E1E;
+    --chase-gray: #333333;
+    --chase-gray-light: #F5F7FA;
+    --chase-white: #FFFFFF;
+    --chase-accent: #F0B429;
+    --chase-accent-dark: #D19B22;
+    --shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    --shadow-hover: 0 12px 35px rgba(0, 0, 0, 0.12);
+    --border-radius: 20px;
+    --transition: all 0.3s ease;
+}
+
+body {
+    font-family: 'Montserrat', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--chase-gray-light);
+    color: var(--chase-black);
+    line-height: 1.6;
+}
+
+/* ====== SAVINGS HERO ====== */
+.savings-hero {
+    background: linear-gradient(135deg, rgba(0, 94, 184, 0.93) 0%, rgba(17, 122, 202, 0.95) 100%), 
+                url('{% static "images/savings-hero.jpg" %}') center/cover;
+    padding: 140px 20px;
+    text-align: center;
+    color: var(--chase-white);
+    position: relative;
+    overflow: hidden;
+}
+
+.savings-hero h1 {
+    font-size: 3.5rem;
+    font-weight: 800;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 15px rgba(0, 0, 0, 0.2);
+}
+
+.savings-hero p {
+    font-size: 1.4rem;
+    color: rgba(255, 255, 255, 0.95);
+    max-width: 700px;
+    margin: 0 auto 40px;
+    font-weight: 500;
+}
+
+.hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+    flex-wrap: wrap;
+    margin-top: 60px;
+}
+
+.stat-item {
+    text-align: center;
+}
+
+.stat-number {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--chase-accent);
+    display: block;
+    margin-bottom: 10px;
+}
+
+.stat-label {
+    font-size: 1.1rem;
+    color: rgba(255, 255, 255, 0.85);
+    font-weight: 500;
+}
+
+/* ====== SAVINGS CONTAINER ====== */
+.savings-container {
+    max-width: 1300px;
+    margin: 80px auto;
+    padding: 0 25px;
+}
+
+/* ====== SECTION HEADER ====== */
+.section-header {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.section-header h2 {
+    font-size: 2.8rem;
+    color: var(--chase-black);
+    margin-bottom: 20px;
+    font-weight: 800;
+}
+
+.section-header p {
+    color: var(--chase-gray);
+    font-size: 1.2rem;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+/* ====== ACCOUNT TYPES ====== */
+.account-types {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 40px;
+    margin-bottom: 80px;
+}
+
+.account-card {
+    background: var(--chase-white);
+    border-radius: var(--border-radius);
+    padding: 50px 40px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    border: 1px solid #eee;
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+}
+
+.account-card:hover {
+    transform: translateY(-12px);
+    box-shadow: var(--shadow-hover);
+    border-color: var(--chase-blue-light);
+}
+
+.account-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background: linear-gradient(90deg, var(--chase-blue), var(--chase-accent));
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+}
+
+.account-card:hover::before {
+    transform: scaleX(1);
+}
+
+.account-icon {
+    width: 100px;
+    height: 100px;
+    background: var(--chase-gray-light);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 30px;
+    color: var(--chase-blue);
+    font-size: 2.5rem;
+    transition: var(--transition);
+}
+
+.account-card:hover .account-icon {
+    background: var(--chase-blue);
+    color: var(--chase-white);
+    transform: scale(1.1);
+}
+
+.account-card h3 {
+    font-size: 1.8rem;
+    color: var(--chase-black);
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+
+.account-card .interest-rate {
+    font-size: 2.8rem;
+    color: var(--chase-blue);
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+.account-card .rate-type {
+    font-size: 1rem;
+    color: var(--chase-gray);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+}
+
+.account-features {
+    list-style: none;
+    margin-bottom: 40px;
+    text-align: left;
+}
+
+.account-features li {
+    padding: 12px 0;
+    border-bottom: 1px solid #f0f0f0;
+    color: var(--chase-gray);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.account-features li i {
+    color: var(--chase-blue);
+    font-size: 1rem;
+}
+
+.account-card .minimum-deposit {
+    color: var(--chase-gray);
+    font-size: 0.95rem;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+}
+
+.account-card .deposit-highlight {
+    color: var(--chase-accent);
+    font-weight: 700;
+}
+
+/* ====== INTEREST COMPARISON ====== */
+.comparison-section {
+    background: linear-gradient(135deg, #f8fafc 0%, #ffffff 100%);
+    border-radius: var(--border-radius);
+    padding: 80px 40px;
+    margin-bottom: 80px;
+}
+
+.comparison-chart {
+    max-width: 800px;
+    margin: 50px auto 0;
+    padding: 30px;
+    background: var(--chase-white);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+}
+
+.chart-container {
+    position: relative;
+    height: 300px;
+    margin-bottom: 40px;
+}
+
+.chart-bar {
+    position: absolute;
+    bottom: 0;
+    width: 60px;
+    border-radius: 8px 8px 0 0;
+    transition: var(--transition);
+    cursor: pointer;
+}
+
+.chart-bar:hover {
+    opacity: 0.9;
+    transform: scaleY(1.05);
+}
+
+.chart-label {
+    position: absolute;
+    bottom: -35px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--chase-gray);
+    font-weight: 600;
+}
+
+.chart-value {
+    position: absolute;
+    top: -30px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--chase-black);
+}
+
+.chart-legend {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    margin-top: 50px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.legend-color {
+    width: 20px;
+    height: 20px;
+    border-radius: 4px;
+}
+
+.legend-text {
+    color: var(--chase-gray);
+    font-size: 0.95rem;
+}
+
+/* ====== COMPOUNDING CALCULATOR ====== */
+.calculator-section {
+    background: linear-gradient(135deg, var(--chase-blue) 0%, var(--chase-blue-dark) 100%);
+    border-radius: var(--border-radius);
+    padding: 80px 40px;
+    text-align: center;
+    color: var(--chase-white);
+    margin-bottom: 80px;
+}
+
+.calculator-section h2 {
+    font-size: 2.8rem;
+    margin-bottom: 20px;
+    font-weight: 800;
+}
+
+.calculator-section p {
+    font-size: 1.2rem;
+    opacity: 0.9;
+    max-width: 700px;
+    margin: 0 auto 40px;
+}
+
+.calculator-container {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: var(--border-radius);
+    padding: 50px 40px;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.calculator-inputs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    margin-bottom: 40px;
+}
+
+.calc-group {
+    text-align: left;
+}
+
+.calc-group label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: 600;
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.calc-group input {
+    width: 100%;
+    padding: 16px 20px;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--chase-white);
+    font-size: 1.1rem;
+    font-family: 'Montserrat', sans-serif;
+    transition: var(--transition);
+}
+
+.calc-group input:focus {
+    outline: none;
+    border-color: var(--chase-accent);
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.calc-group input::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.calc-result {
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: var(--border-radius);
+    padding: 40px;
+    margin-top: 40px;
+    text-align: center;
+}
+
+.calc-result h4 {
+    font-size: 1.3rem;
+    margin-bottom: 25px;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.result-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.result-label {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 1rem;
+}
+
+.result-value {
+    color: var(--chase-accent);
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+/* ====== SAVINGS STRATEGIES ====== */
+.strategies-section {
+    margin-bottom: 80px;
+}
+
+.strategies-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+    margin-top: 50px;
+}
+
+.strategy-card {
+    background: var(--chase-white);
+    border-radius: var(--border-radius);
+    padding: 40px 35px;
+    box-shadow: var(--shadow);
+    border: 1px solid #eee;
+    transition: var(--transition);
+}
+
+.strategy-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-hover);
+}
+
+.strategy-icon {
+    width: 70px;
+    height: 70px;
+    background: var(--chase-blue);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 25px;
+    color: var(--chase-white);
+    font-size: 1.8rem;
+}
+
+.strategy-card h3 {
+    font-size: 1.4rem;
+    color: var(--chase-black);
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+.strategy-card p {
+    color: var(--chase-gray);
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.strategy-steps {
+    list-style: none;
+    margin-top: 20px;
+}
+
+.strategy-steps li {
+    padding: 8px 0;
+    color: var(--chase-gray);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.95rem;
+}
+
+.strategy-steps li i {
+    color: var(--chase-blue);
+    font-size: 0.9rem;
+}
+
+/* ====== FAQ SECTION ====== */
+.faq-section {
+    margin-bottom: 80px;
+}
+
+.faq-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 30px;
+    margin-top: 50px;
+}
+
+.faq-item {
+    background: var(--chase-white);
+    border-radius: var(--border-radius);
+    padding: 35px 30px;
+    box-shadow: var(--shadow);
+    border: 1px solid #eee;
+    transition: var(--transition);
+}
+
+.faq-item:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-hover);
+}
+
+.faq-item h4 {
+    font-size: 1.3rem;
+    color: var(--chase-black);
+    margin-bottom: 15px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.faq-item h4 i {
+    color: var(--chase-blue);
+    font-size: 1.2rem;
+}
+
+.faq-item p {
+    color: var(--chase-gray);
+    line-height: 1.7;
+}
+
+/* ====== INFO SECTION ====== */
+.info-section {
+    background: linear-gradient(135deg, #f0f7ff 0%, #ffffff 100%);
+    border-radius: var(--border-radius);
+    padding: 80px 40px;
+    text-align: center;
+}
+
+.info-section h3 {
+    font-size: 1.8rem;
+    color: var(--chase-black);
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+
+.info-section p {
+    color: var(--chase-gray);
+    max-width: 800px;
+    margin: 0 auto 40px;
+    font-size: 1.1rem;
+    line-height: 1.7;
+}
+
+/* ====== RESPONSIVE ====== */
+@media (max-width: 1024px) {
+    .account-types {
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+    }
+    
+    .strategies-grid {
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 30px;
+    }
+}
+
+@media (max-width: 768px) {
+    .savings-hero {
+        padding: 100px 20px;
+    }
+    
+    .savings-hero h1 {
+        font-size: 2.8rem;
+    }
+    
+    .section-header h2 {
+        font-size: 2.2rem;
+    }
+    
+    .hero-stats {
+        gap: 30px;
+    }
+    
+    .stat-number {
+        font-size: 2rem;
+    }
+    
+    .calculator-section {
+        padding: 60px 25px;
+    }
+    
+    .calculator-section h2 {
+        font-size: 2.2rem;
+    }
+    
+    .faq-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .savings-hero h1 {
+        font-size: 2.2rem;
+    }
+    
+    .account-types {
+        grid-template-columns: 1fr;
+    }
+    
+    .calculator-inputs {
+        grid-template-columns: 1fr;
+    }
+    
+    .strategies-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+
+<!-- ====== SAVINGS HERO ====== -->
+<section class="savings-hero">
+    <h1>High-Yield Savings Accounts</h1>
+    <p>Grow your savings faster with industry-leading interest rates and secure, flexible accounts</p>
+    
+    <div class="hero-stats">
+        <div class="stat-item">
+            <span class="stat-number">4.8%</span>
+            <span class="stat-label">Top APY Rate</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-number">$0</span>
+            <span class="stat-label">Monthly Fees</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-number">$1</span>
+            <span class="stat-label">Minimum Balance</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-number">FDIC</span>
+            <span class="stat-label">Insured Up to $250K</span>
+        </div>
+    </div>
+</section>
+
+<div class="savings-container">
+    
+    <!-- ====== ACCOUNT TYPES ====== -->
+    <div class="section-header">
+        <h2>Premium Savings Accounts</h2>
+        <p>Choose the perfect savings account to match your financial goals and lifestyle</p>
+    </div>
+    
+    <div class="account-types">
+        <!-- Premium Savings -->
+        <div class="account-card">
+            <div class="account-icon">
+                <i class="fas fa-crown"></i>
+            </div>
+            <h3>Premium Savings</h3>
+            <div class="interest-rate">4.8%</div>
+            <div class="rate-type">Annual Percentage Yield (APY)</div>
+            
+            <ul class="account-features">
+                <li><i class="fas fa-check"></i> No monthly maintenance fees</li>
+                <li><i class="fas fa-check"></i> $1 minimum opening deposit</li>
+                <li><i class="fas fa-check"></i> Daily compounding interest</li>
+                <li><i class="fas fa-check"></i> 6 free withdrawals per month</li>
+                <li><i class="fas fa-check"></i> Mobile check deposit</li>
+                <li><i class="fas fa-check"></i> 24/7 account access</li>
+                <li><i class="fas fa-check"></i> FDIC insured up to $250,000</li>
+            </ul>
+            
+            <div class="minimum-deposit">
+                Ideal for: <span class="deposit-highlight">Building emergency funds & long-term savings</span>
+            </div>
+        </div>
+        
+        <!-- Youth Savings -->
+        <div class="account-card">
+            <div class="account-icon">
+                <i class="fas fa-graduation-cap"></i>
+            </div>
+            <h3>Youth Savings</h3>
+            <div class="interest-rate">5.2%</div>
+            <div class="rate-type">Special APY for Students</div>
+            
+            <ul class="account-features">
+                <li><i class="fas fa-check"></i> Special rate for ages 13-24</li>
+                <li><i class="fas fa-check"></i> No minimum balance required</li>
+                <li><i class="fas fa-check"></i> Financial literacy resources</li>
+                <li><i class="fas fa-check"></i> Parent/guardian monitoring options</li>
+                <li><i class="fas fa-check"></i> Goal-setting tools</li>
+                <li><i class="fas fa-check"></i> Automatic savings plans</li>
+                <li><i class="fas fa-check"></i> Educational workshops</li>
+            </ul>
+            
+            <div class="minimum-deposit">
+                Ideal for: <span class="deposit-highlight">Students & young adults starting to save</span>
+            </div>
+        </div>
+        
+        <!-- Retirement Savings -->
+        <div class="account-card">
+            <div class="account-icon">
+                <i class="fas fa-umbrella-beach"></i>
+            </div>
+            <h3>Retirement Savings</h3>
+            <div class="interest-rate">4.5%</div>
+            <div class="rate-type">Tax-Advantaged APY</div>
+            
+            <ul class="account-features">
+                <li><i class="fas fa-check"></i> Higher contribution limits</li>
+                <li><i class="fas fa-check"></i> Tax-free growth potential</li>
+                <li><i class="fas fa-check"></i> No age-based penalties</li>
+                <li><i class="fas fa-check"></i> Automatic annual increases</li>
+                <li><i class="fas fa-check"></i> Retirement planning tools</li>
+                <li><i class="fas fa-check"></i> Catch-up contributions allowed</li>
+                <li><i class="fas fa-check"></i> Professional advisory services</li>
+            </ul>
+            
+            <div class="minimum-deposit">
+                Ideal for: <span class="deposit-highlight">Retirement planning & long-term wealth building</span>
+            </div>
+        </div>
+    </div>
+    
+    <!-- ====== INTEREST COMPARISON ====== -->
+    <div class="comparison-section">
+        <div class="section-header">
+            <h2>Industry-Leading Rates</h2>
+            <p>Compare our rates with national averages and see how much more you could earn</p>
+        </div>
+        
+        <div class="comparison-chart">
+            <div class="chart-container" id="interestChart">
+                <!-- Chart bars will be generated by JavaScript -->
+            </div>
+            
+            <div class="chart-legend">
+                <div class="legend-item">
+                    <div class="legend-color" style="background: var(--chase-blue);"></div>
+                    <div class="legend-text">Musab Bank Premium Savings</div>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: var(--chase-accent);"></div>
+                    <div class="legend-text">National Average (0.46%)</div>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: var(--chase-gray);"></div>
+                    <div class="legend-text">Big Bank Average (0.01%)</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- ====== COMPOUNDING CALCULATOR ====== -->
+    <div class="calculator-section">
+        <h2>Compound Interest Calculator</h2>
+        <p>See how compound interest can grow your savings over time with our high-yield accounts</p>
+        
+        <div class="calculator-container">
+            <div class="calculator-inputs">
+                <div class="calc-group">
+                    <label for="initialDeposit">Initial Deposit ($)</label>
+                    <input type="number" id="initialDeposit" placeholder="e.g., 5,000" min="1" max="1000000" value="5000">
+                </div>
+                
+                <div class="calc-group">
+                    <label for="monthlyContribution">Monthly Contribution ($)</label>
+                    <input type="number" id="monthlyContribution" placeholder="e.g., 200" min="0" max="10000" value="200">
+                </div>
+                
+                <div class="calc-group">
+                    <label for="years">Time Period (Years)</label>
+                    <input type="number" id="years" placeholder="e.g., 10" min="1" max="50" value="10">
+                </div>
+            </div>
+            
+            <div class="calc-result" id="calcResult">
+                <h4>Projected Savings Growth</h4>
+                <div class="result-item">
+                    <span class="result-label">Total Contributions:</span>
+                    <span class="result-value" id="totalContributions">$29,000</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">Interest Earned:</span>
+                    <span class="result-value" id="interestEarned">$3,847</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">Final Balance:</span>
+                    <span class="result-value" id="finalBalance">$32,847</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">Growth:</span>
+                    <span class="result-value" id="growthPercentage">+113%</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- ====== SAVINGS STRATEGIES ====== -->
+    <div class="section-header">
+        <h2>Smart Savings Strategies</h2>
+        <p>Expert tips and strategies to maximize your savings potential</p>
+    </div>
+    
+    <div class="strategies-section">
+        <div class="strategies-grid">
+            <div class="strategy-card">
+                <div class="strategy-icon">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <h3>Automated Savings</h3>
+                <p>Set up automatic transfers from checking to savings to build consistent savings habits</p>
+                <ul class="strategy-steps">
+                    <li><i class="fas fa-calendar-check"></i> Schedule transfers on payday</li>
+                    <li><i class="fas fa-chart-line"></i> Start with small amounts</li>
+                    <li><i class="fas fa-arrow-up"></i> Increase transfers annually</li>
+                </ul>
+            </div>
+            
+            <div class="strategy-card">
+                <div class="strategy-icon">
+                    <i class="fas fa-bullseye"></i>
+                </div>
+                <h3>Goal-Based Saving</h3>
+                <p>Create specific savings goals with target amounts and timelines for better motivation</p>
+                <ul class="strategy-steps">
+                    <li><i class="fas fa-flag"></i> Set SMART financial goals</li>
+                    <li><i class="fas fa-tachometer-alt"></i> Track progress monthly</li>
+                    <li><i class="fas fa-gift"></i> Celebrate milestones</li>
+                </ul>
+            </div>
+            
+            <div class="strategy-card">
+                <div class="strategy-icon">
+                    <i class="fas fa-layer-group"></i>
+                </div>
+                <h3>Laddered Savings</h3>
+                <p>Create multiple savings accounts for different purposes to stay organized</p>
+                <ul class="strategy-steps">
+                    <li><i class="fas fa-umbrella"></i> Emergency fund (3-6 months)</li>
+                    <li><i class="fas fa-home"></i> Down payment fund</li>
+                    <li><i class="fas fa-plane"></i> Vacation fund</li>
+                    <li><i class="fas fa-graduation-cap"></i> Education fund</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <!-- ====== FAQ SECTION ====== -->
+    <div class="section-header">
+        <h2>Frequently Asked Questions</h2>
+        <p>Get answers to common questions about high-yield savings accounts</p>
+    </div>
+    
+    <div class="faq-section">
+        <div class="faq-grid">
+            <div class="faq-item">
+                <h4><i class="fas fa-question-circle"></i> How is APY different from APR?</h4>
+                <p>APY (Annual Percentage Yield) includes compound interest, showing your actual annual earnings. APR (Annual Percentage Rate) doesn't include compounding. Our 4.8% APY means your money grows faster than a simple 4.8% interest rate.</p>
+            </div>
+            
+            <div class="faq-item">
+                <h4><i class="fas fa-question-circle"></i> How often is interest compounded?</h4>
+                <p>Interest on our high-yield savings accounts is compounded daily and credited monthly. This means your interest earns interest every day, maximizing your growth potential compared to less frequent compounding.</p>
+            </div>
+            
+            <div class="faq-item">
+                <h4><i class="fas fa-question-circle"></i> Are there withdrawal limits?</h4>
+                <p>Regulation D allows up to 6 convenient withdrawals or transfers per month from savings accounts. We don't charge fees for these transactions, but exceeding the limit may result in account conversion or closure.</p>
+            </div>
+            
+            <div class="faq-item">
+                <h4><i class="fas fa-question-circle"></i> Is my money safe?</h4>
+                <p>Yes! All deposits are FDIC insured up to $250,000 per depositor. Musab Bank is a member of the FDIC, providing the same government protection as traditional brick-and-mortar banks.</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- ====== INFO SECTION ====== -->
+    <div class="info-section">
+        <h3>Start Growing Your Savings Today</h3>
+        <p>Our savings specialists can help you choose the right account and develop a personalized savings strategy to reach your financial goals faster.</p>
+        
+        <div class="contact-info" style="display: flex; justify-content: center; gap: 40px; flex-wrap: wrap; margin-top: 30px;">
+            <div style="text-align: center;">
+                <i class="fas fa-phone-alt" style="color: var(--chase-blue); font-size: 1.5rem; margin-bottom: 10px;"></i>
+                <div style="font-weight: 600; color: var(--chase-black);">Call Us</div>
+                <div style="color: var(--chase-gray);">806-577-8739</div>
+            </div>
+            <div style="text-align: center;">
+                <i class="fas fa-envelope" style="color: var(--chase-blue); font-size: 1.5rem; margin-bottom: 10px;"></i>
+                <div style="font-weight: 600; color: var(--chase-black);">Email Us</div>
+                <div style="color: var(--chase-gray);">savings@musabbank.com</div>
+            </div>
+            <div style="text-align: center;">
+                <i class="fas fa-calculator" style="color: var(--chase-blue); font-size: 1.5rem; margin-bottom: 10px;"></i>
+                <div style="font-weight: 600; color: var(--chase-black);">Schedule Consultation</div>
+                <div style="color: var(--chase-gray);">Free 30-minute session</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Interest Comparison Chart
+function createInterestChart() {
+    const chartContainer = document.getElementById('interestChart');
+    const comparisons = [
+        { label: 'Musab Premium', value: 4.8, color: 'var(--chase-blue)' },
+        { label: 'National Avg', value: 0.46, color: 'var(--chase-accent)' },
+        { label: 'Big Banks', value: 0.01, color: 'var(--chase-gray)' },
+        { label: 'Online Banks', value: 1.5, color: '#10b981' },
+        { label: 'Credit Unions', value: 0.25, color: '#8b5cf6' }
+    ];
+    
+    const maxValue = Math.max(...comparisons.map(c => c.value));
+    const barWidth = 80;
+    const spacing = 40;
+    
+    comparisons.forEach((item, index) => {
+        const barHeight = (item.value / maxValue) * 200;
+        const leftPosition = index * (barWidth + spacing);
+        
+        const bar = document.createElement('div');
+        bar.className = 'chart-bar';
+        bar.style.height = `${barHeight}px`;
+        bar.style.left = `${leftPosition}px`;
+        bar.style.width = `${barWidth}px`;
+        bar.style.background = item.color;
+        
+        const value = document.createElement('div');
+        value.className = 'chart-value';
+        value.textContent = `${item.value}%`;
+        bar.appendChild(value);
+        
+        const label = document.createElement('div');
+        label.className = 'chart-label';
+        label.textContent = item.label;
+        bar.appendChild(label);
+        
+        chartContainer.appendChild(bar);
+    });
+}
+
+// Compound Interest Calculator
+function calculateSavings() {
+    const initialDeposit = parseFloat(document.getElementById('initialDeposit').value) || 5000;
+    const monthlyContribution = parseFloat(document.getElementById('monthlyContribution').value) || 200;
+    const years = parseInt(document.getElementById('years').value) || 10;
+    const annualRate = 0.048; // 4.8% APY
+    
+    const months = years * 12;
+    const monthlyRate = annualRate / 12;
+    let balance = initialDeposit;
+    
+    // Calculate future value with monthly contributions
+    for (let i = 0; i < months; i++) {
+        balance = balance * (1 + monthlyRate) + monthlyContribution;
+    }
+    
+    const totalContributions = initialDeposit + (monthlyContribution * months);
+    const interestEarned = balance - totalContributions;
+    const growthPercentage = ((balance - totalContributions) / totalContributions * 100).toFixed(1);
+    
+    // Update display
+    document.getElementById('totalContributions').textContent = `$${totalContributions.toLocaleString(undefined, {minimumFractionDigits: 0, maximumFractionDigits: 0})}`;
+    document.getElementById('interestEarned').textContent = `$${interestEarned.toLocaleString(undefined, {minimumFractionDigits: 0, maximumFractionDigits: 0})}`;
+    document.getElementById('finalBalance').textContent = `$${balance.toLocaleString(undefined, {minimumFractionDigits: 0, maximumFractionDigits: 0})}`;
+    document.getElementById('growthPercentage').textContent = `+${growthPercentage}%`;
+}
+
+// Add event listeners to inputs
+document.getElementById('initialDeposit').addEventListener('input', calculateSavings);
+document.getElementById('monthlyContribution').addEventListener('input', calculateSavings);
+document.getElementById('years').addEventListener('input', calculateSavings);
+
+// Initialize on page load
+document.addEventListener('DOMContentLoaded', function() {
+    createInterestChart();
+    calculateSavings();
+});
+</script>
+
+{% endblock %}

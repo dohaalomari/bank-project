@@ -1,0 +1,549 @@
+{% extends 'musabapp/base.html' %}
+{% load static %}
+{% block title %}Services | Musab Bank{% endblock %}
+
+{% block content %}
+
+<style>
+:root {
+    /* Chase Bank Professional Color Scheme */
+    --chase-blue: #005EB8;
+    --chase-blue-dark: #004A93;
+    --chase-blue-light: #117ACA;
+    --chase-black: #141414;
+    --chase-gray-dark: #211E1E;
+    --chase-gray: #333333;
+    --chase-gray-light: #F5F7FA;
+    --chase-white: #FFFFFF;
+    --chase-accent: #F0B429;
+    --chase-accent-dark: #D19B22;
+    --shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    --shadow-hover: 0 12px 35px rgba(0, 0, 0, 0.12);
+    --border-radius: 20px;
+    --transition: all 0.3s ease;
+}
+
+body {
+    font-family: 'Montserrat', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--chase-gray-light);
+    color: var(--chase-black);
+    line-height: 1.6;
+}
+
+/* ====== HERO SECTION ====== */
+.services-hero {
+    background: linear-gradient(135deg, rgba(0, 94, 184, 0.93) 0%, rgba(17, 122, 202, 0.95) 100%), 
+                url('{% static "images/services-hero.jpg" %}') center/cover;
+    padding: 140px 20px;
+    text-align: center;
+    color: var(--chase-white);
+    position: relative;
+    overflow: hidden;
+}
+
+.services-hero h1 {
+    font-size: 3.5rem;
+    font-weight: 800;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 15px rgba(0, 0, 0, 0.2);
+    letter-spacing: -0.5px;
+}
+
+.services-hero p {
+    font-size: 1.4rem;
+    color: rgba(255, 255, 255, 0.9);
+    max-width: 700px;
+    margin: 0 auto 40px;
+    font-weight: 500;
+}
+
+/* ====== MAIN CONTAINER ====== */
+.services-container {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 80px 25px;
+}
+
+/* ====== SECTION HEADER ====== */
+.section-header {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.section-header h2 {
+    font-size: 2.8rem;
+    color: var(--chase-black);
+    margin-bottom: 20px;
+    font-weight: 800;
+}
+
+.section-header p {
+    color: var(--chase-gray);
+    font-size: 1.2rem;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+/* ====== SERVICES GRID ====== */
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 35px;
+    margin-bottom: 80px;
+}
+
+.service-card {
+    background: var(--chase-white);
+    border-radius: var(--border-radius);
+    padding: 40px 30px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    border: 1px solid #eee;
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+}
+
+.service-card:hover {
+    transform: translateY(-12px);
+    box-shadow: var(--shadow-hover);
+    border-color: var(--chase-blue-light);
+}
+
+.service-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background: var(--chase-blue);
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+}
+
+.service-card:hover::before {
+    transform: scaleX(1);
+}
+
+.service-icon {
+    width: 80px;
+    height: 80px;
+    background: var(--chase-gray-light);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 25px;
+    color: var(--chase-blue);
+    font-size: 2.2rem;
+    transition: var(--transition);
+}
+
+.service-card:hover .service-icon {
+    background: var(--chase-blue);
+    color: var(--chase-white);
+    transform: scale(1.1) rotate(5deg);
+}
+
+.service-card h3 {
+    color: var(--chase-black);
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+.service-card p {
+    color: var(--chase-gray);
+    margin-bottom: 30px;
+    line-height: 1.7;
+}
+
+/* ====== SERVICE BUTTONS ====== */
+.service-buttons {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.service-btn {
+    padding: 12px 24px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: var(--transition);
+    border: 2px solid transparent;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-primary {
+    background: var(--chase-blue);
+    color: var(--chase-white);
+}
+
+.btn-primary:hover {
+    background: var(--chase-blue-dark);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 94, 184, 0.2);
+}
+
+.btn-secondary {
+    background: var(--chase-accent);
+    color: var(--chase-black);
+}
+
+.btn-secondary:hover {
+    background: var(--chase-accent-dark);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(240, 180, 41, 0.2);
+}
+
+/* ====== FEATURES SECTION ====== */
+.features-section {
+    background: linear-gradient(135deg, #f8fafc 0%, var(--chase-gray-light) 100%);
+    padding: 80px 20px;
+    border-radius: var(--border-radius);
+    margin-bottom: 80px;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.feature-card {
+    background: var(--chase-white);
+    border-radius: var(--border-radius);
+    padding: 40px 30px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+    border: 1px solid #eee;
+}
+
+.feature-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-hover);
+}
+
+.feature-icon {
+    width: 70px;
+    height: 70px;
+    background: var(--chase-gray-light);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 25px;
+    color: var(--chase-blue);
+    font-size: 2rem;
+}
+
+.feature-card h3 {
+    color: var(--chase-black);
+    font-size: 1.4rem;
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+.feature-card p {
+    color: var(--chase-gray);
+    line-height: 1.7;
+}
+
+/* ====== CTA SECTION ====== */
+.cta-section {
+    background: linear-gradient(135deg, var(--chase-blue) 0%, var(--chase-blue-dark) 100%);
+    border-radius: var(--border-radius);
+    padding: 60px 40px;
+    text-align: center;
+    color: var(--chase-white);
+}
+
+.cta-section h2 {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    font-weight: 800;
+}
+
+.cta-section p {
+    font-size: 1.2rem;
+    opacity: 0.9;
+    max-width: 700px;
+    margin: 0 auto 40px;
+}
+
+.cta-buttons {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.cta-btn {
+    padding: 16px 36px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.05rem;
+    transition: var(--transition);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.cta-btn-primary {
+    background: var(--chase-accent);
+    color: var(--chase-black);
+    border: 2px solid var(--chase-accent);
+}
+
+.cta-btn-primary:hover {
+    background: var(--chase-accent-dark);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+.cta-btn-secondary {
+    background: transparent;
+    color: var(--chase-white);
+    border: 2px solid var(--chase-white);
+}
+
+.cta-btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateY(-3px);
+}
+
+/* ====== RESPONSIVE ====== */
+@media (max-width: 1024px) {
+    .services-grid {
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .services-hero {
+        padding: 100px 20px;
+    }
+    
+    .services-hero h1 {
+        font-size: 2.8rem;
+    }
+    
+    .section-header h2 {
+        font-size: 2.2rem;
+    }
+    
+    .service-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .service-btn {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .cta-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .cta-btn {
+        width: 100%;
+        max-width: 300px;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .services-hero h1 {
+        font-size: 2.2rem;
+    }
+    
+    .services-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .feature-card {
+        padding: 30px 20px;
+    }
+}
+</style>
+
+<!-- ====== HERO SECTION ====== -->
+<section class="services-hero">
+    <h1>Comprehensive Banking Services</h1>
+    <p>Innovative financial solutions designed for your success, backed by cutting-edge technology and personalized support</p>
+</section>
+
+<div class="services-container">
+    
+    <!-- ====== SERVICES GRID ====== -->
+    <div class="section-header">
+        <h2>Our Core Banking Services</h2>
+        <p>Explore our wide range of professional banking services tailored to meet your financial goals</p>
+    </div>
+    
+    <div class="services-grid">
+        <!-- Service 1: Digital Banking -->
+        <div class="service-card">
+            <div class="service-icon">
+                <i class="fas fa-mobile-alt"></i>
+            </div>
+            <h3>Digital Banking</h3>
+            <p>Access your accounts 24/7 through our secure mobile app and online platform. Manage transactions, pay bills, and monitor your finances from anywhere.</p>
+            <div class="service-buttons">
+                <a href="#" class="service-btn btn-primary">
+                    <i class="fas fa-download"></i> Get Mobile App
+                </a>
+                <a href="{% url 'login' %}" class="service-btn btn-secondary">
+                    <i class="fas fa-sign-in-alt"></i> Online Banking
+                </a>
+            </div>
+        </div>
+        
+        <!-- Service 2: Credit Solutions -->
+        <div class="service-card">
+            <div class="service-icon">
+                <i class="fas fa-credit-card"></i>
+            </div>
+            <h3>Credit Solutions</h3>
+            <p>Choose from our premium credit cards with competitive rates, rewards programs, and exclusive benefits for everyday spending and business needs.</p>
+            <div class="service-buttons">
+                <a href="#" class="service-btn btn-primary">
+                    <i class="fas fa-file-alt"></i> Apply Now
+                </a>
+                <a href="#" class="service-btn btn-secondary">
+                    <i class="fas fa-search"></i> Compare Cards
+                </a>
+            </div>
+        </div>
+        
+        <!-- Service 3: Loans & Financing -->
+        <div class="service-card">
+            <div class="service-icon">
+                <i class="fas fa-hand-holding-usd"></i>
+            </div>
+            <h3>Loans & Financing</h3>
+            <p>Flexible loan options for personal, mortgage, auto, and business financing with competitive interest rates and fast approval processes.</p>
+            <div class="service-buttons">
+                <a href="#" class="service-btn btn-primary">
+                    <i class="fas fa-calculator"></i> Calculate Loan
+                </a>
+                <a href="#" class="service-btn btn-secondary">
+                    <i class="fas fa-check-circle"></i> Apply Online
+                </a>
+            </div>
+        </div>
+        
+        <!-- Service 4: Investment Services -->
+        <div class="service-card">
+            <div class="service-icon">
+                <i class="fas fa-chart-line"></i>
+            </div>
+            <h3>Investment Services</h3>
+            <p>Grow your wealth with our expert investment advisors, diverse portfolio options, and secure investment platforms for long-term financial growth.</p>
+            <div class="service-buttons">
+                <a href="#" class="service-btn btn-primary">
+                    <i class="fas fa-user-tie"></i> Meet Advisor
+                </a>
+                <a href="#" class="service-btn btn-secondary">
+                    <i class="fas fa-chart-pie"></i> View Plans
+                </a>
+            </div>
+        </div>
+        
+        <!-- Service 5: Business Banking -->
+        <div class="service-card">
+            <div class="service-icon">
+                <i class="fas fa-briefcase"></i>
+            </div>
+            <h3>Business Banking</h3>
+            <p>Comprehensive banking solutions for businesses of all sizes, including merchant services, payroll management, and corporate credit facilities.</p>
+            <div class="service-buttons">
+                <a href="#" class="service-btn btn-primary">
+                    <i class="fas fa-building"></i> Business Accounts
+                </a>
+                <a href="#" class="service-btn btn-secondary">
+                    <i class="fas fa-tools"></i> Merchant Services
+                </a>
+            </div>
+        </div>
+        
+        <!-- Service 6: Global Transfers -->
+        <div class="service-card">
+            <div class="service-icon">
+                <i class="fas fa-globe-americas"></i>
+            </div>
+            <h3>Global Money Transfers</h3>
+            <p>Send money securely to over 90 countries with competitive exchange rates, low fees, and fast processing times for international transactions.</p>
+            <div class="service-buttons">
+                <a href="#" class="service-btn btn-primary">
+                    <i class="fas fa-exchange-alt"></i> Send Money
+                </a>
+                <a href="#" class="service-btn btn-secondary">
+                    <i class="fas fa-percentage"></i> Check Rates
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- ====== FEATURES SECTION ====== -->
+    <div class="section-header">
+        <h2>Why Choose Our Services</h2>
+        <p>Experience banking that puts you first with these key advantages</p>
+    </div>
+    
+    <div class="features-section">
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h3>Bank-Level Security</h3>
+                <p>Advanced encryption, biometric authentication, and real-time fraud monitoring to protect your assets 24/7.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-bolt"></i>
+                </div>
+                <h3>Instant Processing</h3>
+                <p>Real-time transaction processing with immediate confirmation for transfers, payments, and account updates.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-headset"></i>
+                </div>
+                <h3>24/7 Support</h3>
+                <p>Round-the-clock customer service through multiple channels including chat, phone, and in-branch assistance.</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- ====== CTA SECTION ====== -->
+    <div class="cta-section">
+        <h2>Ready to Get Started?</h2>
+        <p>Join thousands of satisfied customers who trust Musab Bank for their financial needs. Experience premium banking today.</p>
+        <div class="cta-buttons">
+            <a href="{% url 'signup' %}" class="cta-btn cta-btn-primary">
+                <i class="fas fa-user-plus"></i> Open an Account
+            </a>
+            <a href="{% url 'contact' %}" class="cta-btn cta-btn-secondary">
+                <i class="fas fa-phone-alt"></i> Contact Us
+            </a>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

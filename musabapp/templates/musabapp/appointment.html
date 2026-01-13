@@ -1,0 +1,493 @@
+{% extends 'musabapp/base.html' %}
+{% load static %}
+{% block title %}Book Appointment | Musab Bank{% endblock %}
+
+{% block content %}
+
+<style>
+:root {
+    /* Chase Bank Professional Color Scheme */
+    --chase-blue: #005EB8;
+    --chase-blue-dark: #004A93;
+    --chase-blue-light: #117ACA;
+    --chase-black: #141414;
+    --chase-gray-dark: #211E1E;
+    --chase-gray: #333333;
+    --chase-gray-light: #F5F7FA;
+    --chase-white: #FFFFFF;
+    --chase-accent: #F0B429;
+    --chase-accent-dark: #D19B22;
+    --shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    --shadow-hover: 0 12px 35px rgba(0, 0, 0, 0.12);
+    --border-radius: 20px;
+    --transition: all 0.3s ease;
+}
+
+body {
+    font-family: 'Montserrat', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--chase-gray-light);
+    color: var(--chase-black);
+    line-height: 1.6;
+}
+
+/* ====== HERO SECTION ====== */
+.appointment-hero {
+    background: linear-gradient(135deg, rgba(0, 94, 184, 0.93) 0%, rgba(17, 122, 202, 0.95) 100%), 
+                url('{% static "images/appointment-hero.jpg" %}') center/cover;
+    padding: 120px 20px;
+    text-align: center;
+    color: var(--chase-white);
+    position: relative;
+    overflow: hidden;
+}
+
+.appointment-hero h1 {
+    font-size: 3.2rem;
+    font-weight: 800;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 15px rgba(0, 0, 0, 0.2);
+    letter-spacing: -0.5px;
+}
+
+.appointment-hero p {
+    font-size: 1.3rem;
+    color: rgba(255, 255, 255, 0.9);
+    max-width: 700px;
+    margin: 0 auto;
+    font-weight: 500;
+}
+
+/* ====== MAIN CONTAINER ====== */
+.appointment-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 80px 25px;
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 60px;
+    align-items: start;
+}
+
+/* ====== APPOINTMENT FORM ====== */
+.appointment-form-section {
+    background: var(--chase-white);
+    border-radius: var(--border-radius);
+    padding: 50px 40px;
+    box-shadow: var(--shadow);
+    border: 1px solid #eee;
+}
+
+.appointment-form-section h2 {
+    font-size: 2.2rem;
+    color: var(--chase-black);
+    margin-bottom: 10px;
+    font-weight: 800;
+}
+
+.appointment-form-section > p {
+    color: var(--chase-gray);
+    margin-bottom: 40px;
+    font-size: 1.1rem;
+}
+
+/* ====== FORM STYLES ====== */
+.appointment-form {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-weight: 600;
+    color: var(--chase-black);
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.form-group label i {
+    color: var(--chase-blue);
+    font-size: 1.1rem;
+}
+
+.form-control {
+    padding: 16px 20px;
+    border: 2px solid #e0e0e0;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-family: 'Montserrat', sans-serif;
+    transition: var(--transition);
+    background: var(--chase-white);
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: var(--chase-blue);
+    box-shadow: 0 0 0 3px rgba(0, 94, 184, 0.1);
+}
+
+.form-control::placeholder {
+    color: #999;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+/* ====== SUBMIT BUTTON ====== */
+.submit-btn {
+    background: var(--chase-accent);
+    color: var(--chase-black);
+    border: none;
+    padding: 18px 30px;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+.submit-btn:hover {
+    background: var(--chase-accent-dark);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* ====== APPOINTMENT INFO ====== */
+.appointment-info {
+    background: linear-gradient(135deg, #f8fafc 0%, #ffffff 100%);
+    border-radius: var(--border-radius);
+    padding: 50px 40px;
+    box-shadow: var(--shadow);
+    border: 1px solid #eee;
+}
+
+.appointment-info h2 {
+    font-size: 2.2rem;
+    color: var(--chase-black);
+    margin-bottom: 30px;
+    font-weight: 800;
+}
+
+.info-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    margin-bottom: 40px;
+}
+
+.info-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 25px;
+    background: var(--chase-white);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    border-left: 5px solid var(--chase-blue);
+    transition: var(--transition);
+}
+
+.info-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-hover);
+}
+
+.info-icon {
+    width: 60px;
+    height: 60px;
+    background: var(--chase-blue);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+}
+
+.info-content h3 {
+    color: var(--chase-black);
+    margin-bottom: 8px;
+    font-weight: 700;
+    font-size: 1.2rem;
+}
+
+.info-content p {
+    color: var(--chase-gray);
+    line-height: 1.6;
+    font-size: 1rem;
+}
+
+/* ====== BRANCH INFO ====== */
+.branch-info {
+    margin-top: 40px;
+    padding-top: 40px;
+    border-top: 2px solid #eee;
+}
+
+.branch-info h3 {
+    color: var(--chase-black);
+    margin-bottom: 20px;
+    font-weight: 700;
+    font-size: 1.4rem;
+}
+
+.branch-details {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 20px;
+    background: var(--chase-white);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+}
+
+.branch-icon {
+    width: 50px;
+    height: 50px;
+    background: var(--chase-accent);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--chase-black);
+    font-size: 1.3rem;
+    flex-shrink: 0;
+}
+
+.branch-text h4 {
+    color: var(--chase-black);
+    margin-bottom: 5px;
+    font-weight: 700;
+}
+
+.branch-text p {
+    color: var(--chase-gray);
+    font-size: 0.95rem;
+}
+
+/* ====== RESPONSIVE ====== */
+@media (max-width: 1024px) {
+    .appointment-container {
+        grid-template-columns: 1fr;
+        gap: 50px;
+    }
+    
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .appointment-hero {
+        padding: 80px 20px;
+    }
+    
+    .appointment-hero h1 {
+        font-size: 2.5rem;
+    }
+    
+    .appointment-form-section,
+    .appointment-info {
+        padding: 40px 30px;
+    }
+    
+    .info-card {
+        flex-direction: column;
+        text-align: center;
+        align-items: center;
+    }
+    
+    .branch-details {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .appointment-hero h1 {
+        font-size: 2rem;
+    }
+    
+    .appointment-form-section h2,
+    .appointment-info h2 {
+        font-size: 1.8rem;
+    }
+    
+    .appointment-form-section,
+    .appointment-info {
+        padding: 30px 20px;
+    }
+    
+    .form-control {
+        padding: 14px 18px;
+    }
+}
+</style>
+
+<!-- ====== HERO SECTION ====== -->
+<section class="appointment-hero">
+    <h1>Schedule Your Appointment</h1>
+    <p>Meet with our banking experts for personalized financial guidance and premium services</p>
+</section>
+
+<div class="appointment-container">
+    
+    <!-- ====== APPOINTMENT FORM ====== -->
+    <div class="appointment-form-section">
+        <h2>Book Your Session</h2>
+        <p>Fill out the form below and our team will contact you to confirm your appointment</p>
+        
+        <form method="POST" class="appointment-form">
+            {% csrf_token %}
+            
+            <!-- Name Field -->
+            <div class="form-group">
+                <label for="name"><i class="fas fa-user"></i> Full Name</label>
+                <input type="text" id="name" name="name" class="form-control" placeholder="Enter your full name" required>
+            </div>
+            
+            <!-- Email Field -->
+            <div class="form-group">
+                <label for="email"><i class="fas fa-envelope"></i> Email Address</label>
+                <input type="email" id="email" name="email" class="form-control" placeholder="your.email@example.com" required>
+            </div>
+            
+            <!-- Contact Number -->
+            <div class="form-group">
+                <label for="phone"><i class="fas fa-phone-alt"></i> Contact Number</label>
+                <input type="tel" id="phone" name="phone" class="form-control" placeholder="+1 (123) 456-7890" required>
+            </div>
+            
+            <!-- Date and Time Row -->
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="date"><i class="fas fa-calendar-alt"></i> Preferred Date</label>
+                    <input type="date" id="date" name="date" class="form-control" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="time"><i class="fas fa-clock"></i> Preferred Time</label>
+                    <select id="time" name="time" class="form-control" required>
+                        <option value="" disabled selected>Select time</option>
+                        <option value="09:00">09:00 AM</option>
+                        <option value="10:00">10:00 AM</option>
+                        <option value="11:00">11:00 AM</option>
+                        <option value="13:00">01:00 PM</option>
+                        <option value="14:00">02:00 PM</option>
+                        <option value="15:00">03:00 PM</option>
+                    </select>
+                </div>
+            </div>
+            
+            <!-- Appointment Type -->
+            <div class="form-group">
+                <label for="service_type"><i class="fas fa-briefcase"></i> Service Type</label>
+                <select id="service_type" name="service_type" class="form-control" required>
+                    <option value="" disabled selected>Select service</option>
+                    <option value="personal_banking">Personal Banking</option>
+                    <option value="business_banking">Business Banking</option>
+                    <option value="loan_consultation">Loan Consultation</option>
+                    <option value="investment_advice">Investment Advice</option>
+                    <option value="mortgage_consultation">Mortgage Consultation</option>
+                    <option value="credit_card">Credit Card Services</option>
+                    <option value="wealth_management">Wealth Management</option>
+                </select>
+            </div>
+            
+            <!-- Additional Notes -->
+            <div class="form-group">
+                <label for="message"><i class="fas fa-edit"></i> Additional Notes</label>
+                <textarea id="message" name="message" class="form-control" placeholder="Please provide any additional information or specific requirements..." rows="4"></textarea>
+            </div>
+            
+            <!-- Submit Button -->
+            <button type="submit" class="submit-btn">
+                <i class="fas fa-calendar-check"></i> Book Appointment
+            </button>
+        </form>
+    </div>
+    
+    <!-- ====== APPOINTMENT INFO ====== -->
+    <div class="appointment-info">
+        <h2>Why Schedule an Appointment?</h2>
+        
+        <div class="info-cards">
+            <!-- Card 1 -->
+            <div class="info-card">
+                <div class="info-icon">
+                    <i class="fas fa-user-tie"></i>
+                </div>
+                <div class="info-content">
+                    <h3>Expert Consultation</h3>
+                    <p>Meet with our experienced banking professionals who provide personalized financial advice tailored to your specific needs and goals.</p>
+                </div>
+            </div>
+            
+            <!-- Card 2 -->
+            <div class="info-card">
+                <div class="info-icon">
+                    <i class="fas fa-lock"></i>
+                </div>
+                <div class="info-content">
+                    <h3>Secure & Private</h3>
+                    <p>Your financial discussions remain completely confidential in our secure meeting environment with bank-level privacy protection.</p>
+                </div>
+            </div>
+            
+            <!-- Card 3 -->
+            <div class="info-card">
+                <div class="info-icon">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <div class="info-content">
+                    <h3>Flexible Scheduling</h3>
+                    <p>Choose a time that works best for you with our flexible scheduling options including weekday, evening, and weekend appointments.</p>
+                </div>
+            </div>
+            
+            <!-- Card 4 -->
+            <div class="info-card">
+                <div class="info-icon">
+                    <i class="fas fa-handshake"></i>
+                </div>
+                <div class="info-content">
+                    <h3>Comprehensive Solutions</h3>
+                    <p>Get holistic financial solutions that address all aspects of your banking needs, from accounts to investments and everything in between.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Branch Information -->
+        <div class="branch-info">
+            <h3>Main Branch Information</h3>
+            <div class="branch-details">
+                <div class="branch-icon">
+                    <i class="fas fa-map-marker-alt"></i>
+                </div>
+                <div class="branch-text">
+                    <h4>Musab Bank Headquarters</h4>
+                    <p>CHICAGO, ILLINOIS, USA</p>
+                    <p>📍 Open: Mon-Fri 9:00 AM - 6:00 PM, Sat 10:00 AM - 4:00 PM</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

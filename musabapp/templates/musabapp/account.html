@@ -1,0 +1,295 @@
+{% include 'musabapp/parts/header.html' %}
+{% load static %}
+{% if user.is_authenticated %}
+    Balance: {{ account.balance }}
+{% else %}
+    <p>Please <a href="{% url 'login' %}">login</a> to see your account details.</p>
+{% endif %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>My Account | Musab Bank</title>
+
+<style>
+:root{
+    --navy:#0b1c2d;
+    --blue:#1f6ae1;
+    --soft:#f4f7fb;
+    --card:#ffffff;
+    --text:#2b2b2b;
+    --muted:#7a8699;
+    --success:#28a745;
+    --danger:#dc3545;
+}
+
+/* Global Styles */
+body{
+    margin:0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: url("{% static 'images/hero.png' %}") no-repeat center center fixed;
+    background-size: cover;
+    color: var(--text);
+}
+
+/* Overlay for readability */
+body::before{
+    content:"";
+    position:fixed;
+    top:0; left:0; right:0; bottom:0;
+    background: rgba(244,247,251,0.85);
+    z-index:-1;
+}
+
+/* Layout */
+.container{
+    max-width:1200px;
+    margin:40px auto;
+    padding:0 20px;
+}
+
+.dashboard{
+    display:grid;
+    grid-template-columns:260px 1fr;
+    gap:30px;
+}
+
+/* Sidebar */
+.sidebar{
+    background: var(--navy);
+    border-radius:16px;
+    padding:25px 20px;
+    color:white;
+    box-shadow:0 20px 50px rgba(0,0,0,.15);
+    position:sticky;
+    top:20px;
+}
+
+.sidebar h2{
+    margin:0 0 25px;
+    font-size:1.4rem;
+}
+
+.sidebar a{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    color:white;
+    text-decoration:none;
+    padding:12px 14px;
+    border-radius:10px;
+    margin-bottom:10px;
+    font-weight:500;
+    transition: background 0.3s, transform 0.2s;
+}
+.sidebar a:hover{
+    background:rgba(255,255,255,.12);
+    transform: translateX(5px);
+}
+
+/* Content */
+.content{
+    background: var(--card);
+    border-radius:18px;
+    padding:35px;
+    box-shadow:0 20px 50px rgba(0,0,0,.08);
+}
+
+.section{
+    margin-bottom:40px;
+}
+
+.section h3{
+    margin-bottom:18px;
+    color:var(--navy);
+}
+
+/* Cards */
+.info-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+}
+
+.info-card{
+    background:var(--soft);
+    padding:20px;
+    border-radius:14px;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+.info-card:hover{
+    transform: translateY(-5px);
+    box-shadow:0 10px 25px rgba(0,0,0,0.08);
+}
+.info-card span{
+    display:block;
+    font-size:.9rem;
+    color:var(--muted);
+}
+.info-card strong{
+    font-size:1.1rem;
+}
+
+/* Buttons */
+.btn{
+    padding:10px 18px;
+    border-radius:8px;
+    text-decoration:none;
+    font-weight:600;
+    display:inline-block;
+    transition: transform 0.2s;
+}
+.btn:hover{ transform: scale(1.05); }
+
+.btn-primary{
+    background:var(--blue);
+    color:white;
+}
+.btn-primary:hover{ background:#1555bb; }
+
+.btn-danger{
+    background:var(--danger);
+    color:white;
+}
+.btn-danger:hover{ background:#b02a37; }
+
+/* Toggles */
+.toggle{
+    display:flex;
+    justify-content:space-between;
+    padding:12px 0;
+    border-bottom:1px solid #eee;
+}
+
+/* Transactions Preview */
+.tx-list li{
+    display:flex;
+    justify-content:space-between;
+    padding:12px 0;
+    border-bottom:1px solid #eee;
+}
+
+/* Responsive */
+@media(max-width:900px){
+    .dashboard{ grid-template-columns:1fr; }
+    .sidebar{ position:relative; top:auto; margin-bottom:20px; }
+}
+</style>
+</head>
+
+<body> 
+
+<div class="container">
+    <div class="dashboard">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <h2>My Account</h2>
+            <a href="#overview">🏦 Overview</a>
+            <a href="#personal">👤 Personal Details</a>
+            <a href="#security">🔐 Security</a>
+            <a href="#alerts">🔔 Alerts</a>
+            <a href="#transactions">💳 Transactions</a>
+            <a href="#support">🆘 Support</a>
+
+            <!-- Secure Logout -->
+            <form method="POST" action="{% url 'logout' %}" style="margin-top:20px; text-align:center;">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-danger">Log Out</button>
+            </form>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="content">
+
+            <!-- Overview -->
+            <section class="section" id="overview">
+                <h3>Account Overview</h3>
+                <div class="info-grid">
+                    <div class="info-card">
+                        <span>Balance</span>
+                        <strong>${{ account.balance }}</strong>
+                    </div>
+                    <div class="info-card">
+                        <span>IBAN</span>
+                        <strong>{{ account.iban }}</strong>
+                    </div>
+                    <div class="info-card">
+                        <span>Status</span>
+                        <strong style="color:var(--success)">Active</strong>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Personal -->
+            <section class="section" id="personal">
+                <h3>Personal Details</h3>
+                <div class="info-grid">
+                    <div class="info-card">
+                        <span>Username</span>
+                        <strong>{{ request.user.username }}</strong>
+                    </div>
+                    <div class="info-card">
+                        <span>Email</span>
+                        <strong>{{ request.user.email }}</strong>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Security -->
+            <section class="section" id="security">
+                <h3>Security & Privacy</h3>
+                <p>✔ Password protected</p>
+                <p>✔ Secure sessions</p>
+                <p>✔ Encrypted transactions</p>
+                <a href="#" class="btn btn-primary">Change Password</a>
+            </section>
+
+            <!-- Alerts -->
+            <section class="section" id="alerts">
+                <h3>Alerts & Notifications</h3>
+                <div class="toggle">
+                    <span>Email alerts</span><strong>ON</strong>
+                </div>
+                <div class="toggle">
+                    <span>Login alerts</span><strong>ON</strong>
+                </div>
+                <div class="toggle">
+                    <span>Low balance alert</span><strong>ON</strong>
+                </div>
+            </section>
+
+            <!-- Transactions -->
+            <section class="section" id="transactions">
+                <h3>Recent Transactions</h3>
+                <ul class="tx-list">
+                    {% for tx in transactions|slice:":5" %}
+                        <li>
+                            <span>{{ tx.get_tx_type_display }}</span>
+                            <strong>${{ tx.amount }}</strong>
+                        </li>
+                    {% empty %}
+                        <li>No transactions yet</li>
+                    {% endfor %}
+                </ul>
+
+                <a href="{% url 'transactions' %}" class="btn btn-primary">
+                    Show All Transactions
+                </a>
+            </section>
+
+            <!-- Support -->
+            <section class="section" id="support">
+                <h3>Help & Support</h3>
+                <p>Email: support@musabbank.com</p>
+                <p>Phone: +1 800 555 0123</p>
+                <a href="{% url 'contact' %}" class="btn btn-primary">Contact Support</a>
+            </section>
+
+        </main>
+    </div>
+</div>
+
+</body>
+</html>

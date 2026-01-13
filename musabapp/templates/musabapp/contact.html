@@ -1,0 +1,557 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us - Musab Bank</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+<!-- FontAwesome for icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+body {
+    font-family: 'Roboto', sans-serif;
+    margin: 0;
+    background-color: #f2f4f8;
+    color: #333;
+}
+
+/* Hero Section - بدون نافبار */
+.hero {
+    text-align: center;
+    padding: 120px 20px 80px;
+    background: linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.35)), url('{% static "images/hero.jpg" %}') no-repeat center/cover;
+    color: #fff;
+    margin-top: 0;
+}
+.hero h1 { 
+    font-size: 3.5rem; 
+    margin-bottom: 20px; 
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.5); 
+    letter-spacing: 1px;
+}
+.hero p { 
+    font-size: 1.5rem; 
+    margin-bottom: 10px;
+    text-shadow: 1px 1px 8px rgba(0,0,0,0.4); 
+}
+.hero .contact-number {
+    margin-top: 25px;
+    font-size: 1.8rem;
+    font-weight: bold;
+    background-color: rgba(0, 123, 255, 0.8);
+    display: inline-block;
+    padding: 12px 25px;
+    border-radius: 50px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* Main Contact Section */
+.contact-section {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 40px;
+    padding: 60px 20px;
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+/* Contact Form */
+.contact-form {
+    flex: 1 1 550px;
+    background: #fff;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+    border: 1px solid rgba(0, 123, 255, 0.1);
+}
+.contact-form:hover { 
+    transform: translateY(-10px); 
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15); 
+}
+.contact-form h2 { 
+    text-align: center; 
+    margin-bottom: 35px; 
+    color: #007bff; 
+    font-size: 2.2rem;
+    position: relative;
+    padding-bottom: 15px;
+}
+.contact-form h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 4px;
+    background: linear-gradient(90deg, #007bff, #00c6ff);
+    border-radius: 2px;
+}
+.contact-form form input,
+.contact-form form textarea {
+    width: 100%;
+    padding: 16px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    border: 1px solid #d1e3ff;
+    font-size: 16px;
+    resize: vertical;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    background-color: #f9fbff;
+}
+.contact-form form input:focus,
+.contact-form form textarea:focus {
+    outline: none;
+    border-color: #007bff;
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.2);
+}
+.contact-form form button {
+    width: 100%;
+    background: linear-gradient(45deg, #007bff, #00c6ff);
+    color: #fff;
+    padding: 18px;
+    font-size: 18px;
+    font-weight: bold;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform 0.3s, background 0.3s, box-shadow 0.3s;
+    margin-top: 10px;
+    letter-spacing: 0.5px;
+}
+.contact-form form button:hover { 
+    transform: translateY(-3px); 
+    background: linear-gradient(45deg, #0056b3, #0099cc);
+    box-shadow: 0 10px 20px rgba(0, 123, 255, 0.3);
+}
+
+/* Contact Info */
+.contact-info {
+    flex: 1 1 400px;
+    background: linear-gradient(135deg, #e0f7ff, #f0f8ff);
+    padding: 40px 30px;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    border: 1px solid rgba(0, 123, 255, 0.1);
+}
+.contact-info h3 { 
+    color: #007bff; 
+    margin-bottom: 25px; 
+    text-align: center; 
+    font-size: 1.8rem;
+    position: relative;
+    padding-bottom: 15px;
+}
+.contact-info h3::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(90deg, #007bff, #00c6ff);
+    border-radius: 2px;
+}
+.info-item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    font-size: 17px;
+    padding: 15px;
+    background-color: rgba(255, 255, 255, 0.7);
+    border-radius: 10px;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+.info-item:hover {
+    transform: translateX(10px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+.info-item i { 
+    font-size: 1.5rem; 
+    color: #007bff; 
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(0, 123, 255, 0.1);
+    border-radius: 50%;
+}
+
+/* Map */
+.map-container {
+    width: 100%;
+    margin-top: 30px;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    border: 3px solid white;
+}
+
+/* Footer */
+footer {
+    background: linear-gradient(90deg, #007bff, #00c6ff);
+    color: white;
+    text-align: center;
+    padding: 30px 0;
+    margin-top: 50px;
+    font-weight: 500;
+    font-size: 1.1rem;
+    letter-spacing: 0.5px;
+}
+
+/* Floating AI Chat Button */
+#ai-chat-btn {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: linear-gradient(45deg, #007bff, #00c6ff);
+    color: white;
+    border-radius: 50%;
+    width: 70px;
+    height: 70px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 32px;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    transition: transform 0.3s, background 0.3s, box-shadow 0.3s;
+    z-index: 1000;
+    border: 3px solid white;
+}
+#ai-chat-btn:hover { 
+    transform: scale(1.15) rotate(10deg); 
+    background: linear-gradient(45deg, #0056b3, #0099cc);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.4);
+}
+
+/* AI Chat Window */
+#ai-chat-window {
+    position: fixed;
+    bottom: 120px;
+    right: 30px;
+    width: 380px;
+    max-width: 90%;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+    z-index: 1000;
+    border: 3px solid #007bff;
+}
+#ai-chat-header {
+    background: linear-gradient(90deg, #007bff, #00c6ff);
+    color: white;
+    padding: 15px 20px;
+    font-weight: bold;
+    font-size: 1.2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+#ai-chat-body {
+    height: 350px;
+    padding: 15px;
+    overflow-y: auto;
+    font-size: 15px;
+    background-color: #f9fbfe;
+}
+#ai-chat-input {
+    display: flex;
+    border-top: 2px solid #e6f0ff;
+}
+#ai-chat-input input {
+    flex: 1;
+    padding: 15px;
+    border: none;
+    border-radius: 0;
+    font-size: 15px;
+    background-color: #f9fbfe;
+}
+#ai-chat-input button {
+    padding: 15px 20px;
+    border: none;
+    background: #007bff;
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+#ai-chat-input button:hover { 
+    background: #0056b3; 
+}
+.ai-message { 
+    margin: 12px 0; 
+    padding: 12px 15px;
+    border-radius: 15px;
+    max-width: 85%;
+    word-wrap: break-word;
+}
+.ai-message.user { 
+    text-align: right; 
+    background: linear-gradient(90deg, #e6f0ff, #d1e3ff);
+    color: #0056b3;
+    margin-left: auto;
+    border-bottom-right-radius: 5px;
+}
+.ai-message.bot { 
+    text-align: left; 
+    background: linear-gradient(90deg, #f0f8ff, #e6f2ff);
+    color: #007bff;
+    border-bottom-left-radius: 5px;
+    border-left: 4px solid #007bff;
+}
+
+/* Responsive Design */
+@media (max-width: 992px) {
+    .contact-section {
+        gap: 30px;
+        padding: 40px 20px;
+    }
+    .hero h1 {
+        font-size: 2.8rem;
+    }
+    .hero p {
+        font-size: 1.3rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .hero {
+        padding: 100px 20px 60px;
+    }
+    .hero h1 {
+        font-size: 2.3rem;
+    }
+    .hero .contact-number {
+        font-size: 1.5rem;
+        padding: 10px 20px;
+    }
+    .contact-form, .contact-info {
+        flex: 1 1 100%;
+    }
+    #ai-chat-window {
+        width: 320px;
+        right: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero h1 {
+        font-size: 2rem;
+    }
+    .hero p {
+        font-size: 1.1rem;
+    }
+    .contact-form, .contact-info {
+        padding: 25px 20px;
+    }
+    #ai-chat-window {
+        width: 280px;
+        right: 10px;
+        bottom: 100px;
+    }
+    #ai-chat-btn {
+        width: 60px;
+        height: 60px;
+        right: 20px;
+        bottom: 20px;
+    }
+}
+</style>
+</head>
+<body>
+
+<!-- Hero Section بدون نافبار -->
+<section class="hero">
+    <h1>Get In Touch With Us</h1>
+    <p>Our team is here to assist you 24/7 with any questions</p>
+    <div class="contact-number">
+        <i class="fas fa-phone-alt"></i> +1 806 577 8739
+    </div>
+</section>
+
+<!-- Main Contact Section -->
+<section class="contact-section">
+    <!-- Contact Form -->
+    <div class="contact-form">
+        <h2>Send Us a Message</h2>
+        <form method="POST" action="">
+            {% csrf_token %}
+            <input type="text" name="name" placeholder="Your Full Name" required>
+            <input type="email" name="email" placeholder="Your Email Address" required>
+            <input type="text" name="subject" placeholder="Message Subject" required>
+            <textarea name="message" rows="7" placeholder="How can we help you today?" required></textarea>
+            <button type="submit">
+                <i class="fas fa-paper-plane"></i> Send Message
+            </button>
+        </form>
+    </div>
+
+    <!-- Contact Info + Map -->
+    <div class="contact-info">
+        <h3>Contact Information</h3>
+        <div class="info-item">
+            <i class="fas fa-map-marker-alt"></i>
+            <div>
+                <strong>Our Address</strong><br>
+                123 Musab Street, Financial District, City, Country
+            </div>
+        </div>
+        <div class="info-item">
+            <i class="fas fa-phone"></i>
+            <div>
+                <strong>Phone Number</strong><br>
+                +1 806 577 8739
+            </div>
+        </div>
+        <div class="info-item">
+            <i class="fas fa-envelope"></i>
+            <div>
+                <strong>Email Address</strong><br>
+                support@musabbank.com
+            </div>
+        </div>
+        <div class="info-item">
+            <i class="fas fa-clock"></i>
+            <div>
+                <strong>Working Hours</strong><br>
+                Monday - Friday: 9:00 AM - 6:00 PM
+            </div>
+        </div>
+
+        <div class="map-container">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3024.177858804427!2d-73.98784428459418!3d40.70555167933205!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c25a315cdf4c9b%3A0x8b934de5cae6f7a!2sWall%20St%2C%20New%20York%2C%20NY%2C%20USA!5e0!3m2!1sen!2s!4v1629996548906!5m2!1sen!2s" width="100%" height="250" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+    </div>
+</section>
+
+<!-- Floating AI Chat Button -->
+<div id="ai-chat-btn"><i class="fas fa-robot"></i></div>
+
+<!-- AI Chat Window -->
+<div id="ai-chat-window">
+    <div id="ai-chat-header">
+        <span><i class="fas fa-robot"></i> Musab Bank AI Assistant</span>
+        <span style="cursor:pointer; font-size: 24px;" id="ai-close">&times;</span>
+    </div>
+    <div id="ai-chat-body">
+        <div class="ai-message bot">
+            <strong>Musab AI:</strong> Hello! I'm your virtual assistant from Musab Bank. How can I help you today? You can ask me about our services, contact information, or banking hours.
+        </div>
+    </div>
+    <div id="ai-chat-input">
+        <input type="text" id="ai-input" placeholder="Type your question here...">
+        <button id="ai-send"><i class="fas fa-paper-plane"></i></button>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer>
+    &copy; 2025 Musab Bank | All Rights Reserved | Trusted Banking Since 1995
+</footer>
+
+<script>
+// AI Chat Functionality
+const chatBtn = document.getElementById('ai-chat-btn');
+const chatWindow = document.getElementById('ai-chat-window');
+const closeBtn = document.getElementById('ai-close');
+const chatBody = document.getElementById('ai-chat-body');
+const chatInput = document.getElementById('ai-input');
+const sendBtn = document.getElementById('ai-send');
+
+// Open chat window
+chatBtn.addEventListener('click', () => {
+    chatWindow.style.display = 'flex';
+    chatInput.focus();
+});
+
+// Close chat window
+closeBtn.addEventListener('click', () => chatWindow.style.display = 'none');
+
+// Send message on button click
+sendBtn.addEventListener('click', sendMessage);
+
+// Send message on Enter key
+chatInput.addEventListener('keypress', function(e){
+    if(e.key === 'Enter') sendMessage();
+});
+
+// AI Responses
+const aiResponses = {
+    "hello": "Hello! How can I assist you today with Musab Bank services?",
+    "hi": "Hi there! Welcome to Musab Bank. How can I help you?",
+    "contact": "You can contact Musab Bank at +1 806 577 8739 or email us at support@musabbank.com. Our address is 123 Musab Street, Financial District.",
+    "phone": "Our customer service phone number is +1 806 577 8739. We're available 24/7 for urgent matters.",
+    "email": "You can email us at support@musabbank.com for general inquiries or help@musabbank.com for technical support.",
+    "hours": "Our banking hours are Monday to Friday from 9:00 AM to 6:00 PM. Our online services are available 24/7.",
+    "location": "Our main branch is located at 123 Musab Street, Financial District, City, Country.",
+    "services": "Musab Bank offers personal banking, business accounts, loans, investments, and digital banking services.",
+    "thank you": "You're welcome! Is there anything else I can help you with today?",
+    "thanks": "You're welcome! Feel free to ask if you need more assistance.",
+    "help": "I'm here to help! You can ask me about contact info, banking hours, services, or any general questions about Musab Bank."
+};
+
+function sendMessage(){
+    const msg = chatInput.value.trim().toLowerCase();
+    if(!msg) return;
+
+    // Add user message to chat
+    const userMsg = document.createElement('div');
+    userMsg.textContent = msg;
+    userMsg.classList.add('ai-message','user');
+    chatBody.appendChild(userMsg);
+
+    // Clear input
+    chatInput.value = '';
+
+    // Find AI response
+    let aiResponse = "Thank you for contacting Musab Bank. For specific account-related questions, please call our customer service at +1 806 577 8739.";
+    
+    // Check for keywords in the message
+    for (const [keyword, response] of Object.entries(aiResponses)) {
+        if (msg.includes(keyword)) {
+            aiResponse = response;
+            break;
+        }
+    }
+
+    // Simulate AI typing delay
+    setTimeout(() => {
+        const botMsg = document.createElement('div');
+        botMsg.innerHTML = `<strong>Musab AI:</strong> ${aiResponse}`;
+        botMsg.classList.add('ai-message','bot');
+        chatBody.appendChild(botMsg);
+        
+        // Scroll to bottom
+        chatBody.scrollTop = chatBody.scrollHeight;
+    }, 500);
+}
+
+// Form submission simulation
+const contactForm = document.querySelector('.contact-form form');
+if (contactForm) {
+    contactForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        alert('Thank you for your message! We will get back to you within 24 hours.');
+        this.reset();
+    });
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,991 @@
+{% extends 'musabapp/base.html' %}
+{% load static %}
+
+{% block title %}Transfer Funds - Musab Bank{% endblock %}
+
+{% block content %}
+<style>
+    body {
+        background: linear-gradient(135deg, #f5f9ff 0%, #e8f0ff 100%);
+        font-family: 'Segoe UI', 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
+        min-height: 100vh;
+        padding: 20px;
+        margin: 0;
+    }
+
+    .transfer-wrapper {
+        max-width: 520px;
+        margin: 40px auto;
+        background: #ffffff;
+        border-radius: 24px;
+        box-shadow: 
+            0 20px 60px rgba(0, 82, 204, 0.15),
+            0 5px 20px rgba(0, 82, 204, 0.1);
+        overflow: hidden;
+        position: relative;
+    }
+
+    /* Header like Chase Bank */
+    .transfer-header {
+        background: linear-gradient(135deg, #0052CC 0%, #0066FF 100%);
+        padding: 30px 40px;
+        color: white;
+        text-align: center;
+        position: relative;
+    }
+
+    .transfer-header::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 5px;
+        background: linear-gradient(90deg, #4CAF50 0%, #8BC34A 50%, #4CAF50 100%);
+    }
+
+    .bank-logo {
+        font-size: 28px;
+        font-weight: 700;
+        letter-spacing: -0.5px;
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .bank-logo i {
+        font-size: 32px;
+        color: #8BC34A;
+    }
+
+    .transfer-header h1 {
+        font-size: 24px;
+        font-weight: 600;
+        margin: 15px 0 5px;
+        letter-spacing: 0.3px;
+    }
+
+    .transfer-header .subtitle {
+        font-size: 15px;
+        opacity: 0.9;
+        font-weight: 400;
+    }
+
+    /* Balance Card */
+    .balance-card {
+        background: linear-gradient(135deg, #f8faff 0%, #f0f5ff 100%);
+        margin: -20px 30px 30px;
+        padding: 25px;
+        border-radius: 20px;
+        border: 1px solid rgba(0, 82, 204, 0.1);
+        box-shadow: 0 8px 25px rgba(0, 82, 204, 0.08);
+        text-align: center;
+        position: relative;
+        z-index: 2;
+    }
+
+    .balance-label {
+        font-size: 14px;
+        color: #666;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 8px;
+        font-weight: 600;
+    }
+
+    .balance-amount {
+        font-size: 42px;
+        font-weight: 700;
+        color: #0052CC;
+        line-height: 1;
+        margin: 10px 0;
+        font-family: 'Arial', sans-serif;
+    }
+
+    .balance-subtext {
+        font-size: 14px;
+        color: #666;
+        margin-top: 5px;
+    }
+
+    /* Transfer Tabs */
+    .transfer-tabs {
+        display: flex;
+        background: #f8faff;
+        margin: 0 40px;
+        border-radius: 12px;
+        padding: 6px;
+        border: 1px solid #e0e7ff;
+    }
+
+    .tab-btn {
+        flex: 1;
+        padding: 15px;
+        border: none;
+        background: transparent;
+        font-weight: 600;
+        color: #666;
+        cursor: pointer;
+        border-radius: 10px;
+        transition: all 0.3s ease;
+        font-size: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+    }
+
+    .tab-btn:hover {
+        background: rgba(0, 82, 204, 0.1);
+    }
+
+    .tab-btn.active {
+        background: #0052CC;
+        color: white;
+        box-shadow: 0 4px 15px rgba(0, 82, 204, 0.2);
+    }
+
+    /* Form Container */
+    .form-container {
+        padding: 0 40px 40px;
+    }
+
+    .form-group {
+        margin-bottom: 25px;
+        animation: slideUp 0.5s ease-out;
+    }
+
+    @keyframes slideUp {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .form-label {
+        display: block;
+        margin-bottom: 10px;
+        font-weight: 600;
+        color: #333;
+        font-size: 15px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .form-label i {
+        color: #0052CC;
+        font-size: 16px;
+    }
+
+    .form-input {
+        width: 100%;
+        padding: 16px 20px;
+        border: 2px solid #e0e7ff;
+        border-radius: 12px;
+        font-size: 16px;
+        font-weight: 500;
+        color: #333;
+        background: #f8faff;
+        transition: all 0.3s ease;
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    .form-input:focus {
+        outline: none;
+        border-color: #0052CC;
+        background: #ffffff;
+        box-shadow: 0 0 0 4px rgba(0, 82, 204, 0.1);
+    }
+
+    .form-input::placeholder {
+        color: #999;
+        font-weight: 400;
+    }
+
+    /* Quick Amounts */
+    .quick-amounts {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        margin: 25px 0;
+    }
+
+    .amount-btn {
+        padding: 14px;
+        border: 2px solid #e0e7ff;
+        border-radius: 12px;
+        background: #f8faff;
+        font-weight: 600;
+        color: #0052CC;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        font-size: 15px;
+    }
+
+    .amount-btn:hover {
+        background: #e8f0ff;
+        border-color: #0052CC;
+        transform: translateY(-2px);
+    }
+
+    .amount-btn.active {
+        background: #0052CC;
+        color: white;
+        border-color: #0052CC;
+    }
+
+    /* Beneficiary Selector */
+    .beneficiary-selector {
+        background: #f8faff;
+        border-radius: 12px;
+        padding: 20px;
+        margin-bottom: 25px;
+        border: 1px solid #e0e7ff;
+    }
+
+    .beneficiary-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 15px;
+    }
+
+    .beneficiary-header h3 {
+        font-size: 16px;
+        color: #333;
+        font-weight: 600;
+        margin: 0;
+    }
+
+    .beneficiary-list {
+        display: grid;
+        gap: 12px;
+    }
+
+    .beneficiary-item {
+        display: flex;
+        align-items: center;
+        padding: 15px;
+        background: white;
+        border-radius: 10px;
+        border: 2px solid #e0e7ff;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .beneficiary-item:hover {
+        border-color: #0052CC;
+        background: #f0f5ff;
+        transform: translateY(-2px);
+    }
+
+    .beneficiary-item.active {
+        border-color: #4CAF50;
+        background: #f0fff4;
+    }
+
+    .beneficiary-icon {
+        width: 40px;
+        height: 40px;
+        background: linear-gradient(135deg, #0052CC, #0066FF);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: 600;
+        font-size: 16px;
+        margin-right: 15px;
+    }
+
+    .beneficiary-details h4 {
+        margin: 0 0 4px;
+        font-size: 15px;
+        color: #333;
+        font-weight: 600;
+    }
+
+    .beneficiary-details p {
+        margin: 0;
+        font-size: 13px;
+        color: #666;
+    }
+
+    /* New Beneficiary Form (Hidden by default) */
+    .new-beneficiary-form {
+        background: #f8faff;
+        border-radius: 12px;
+        padding: 25px;
+        margin-bottom: 25px;
+        border: 1px solid #e0e7ff;
+        display: none;
+    }
+
+    /* Submit Button */
+    .submit-btn {
+        width: 100%;
+        padding: 18px;
+        background: linear-gradient(135deg, #4CAF50 0%, #8BC34A 100%);
+        border: none;
+        border-radius: 12px;
+        color: white;
+        font-size: 17px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        letter-spacing: 0.3px;
+        margin-top: 30px;
+    }
+
+    .submit-btn:hover {
+        background: linear-gradient(135deg, #388E3C 0%, #689F38 100%);
+        transform: translateY(-3px);
+        box-shadow: 0 10px 25px rgba(76, 175, 80, 0.3);
+    }
+
+    .submit-btn:active {
+        transform: translateY(-1px);
+    }
+
+    /* Transfer Summary */
+    .transfer-summary {
+        background: #f8faff;
+        border-radius: 12px;
+        padding: 25px;
+        margin-top: 25px;
+        border: 1px solid #e0e7ff;
+        display: none;
+    }
+
+    .summary-item {
+        display: flex;
+        justify-content: space-between;
+        padding: 12px 0;
+        border-bottom: 1px solid #e0e7ff;
+    }
+
+    .summary-item:last-child {
+        border-bottom: none;
+        font-weight: 600;
+        color: #0052CC;
+        font-size: 18px;
+    }
+
+    .summary-label {
+        color: #666;
+    }
+
+    .summary-value {
+        font-weight: 600;
+        color: #333;
+    }
+
+    /* Status Message */
+    .status-message {
+        padding: 15px 20px;
+        border-radius: 12px;
+        margin: 20px 0;
+        font-weight: 500;
+        display: none;
+        animation: slideUp 0.5s ease-out;
+    }
+
+    .status-message.success {
+        background: #e7f7ef;
+        color: #1a7f3c;
+        border: 1px solid #a3e9c2;
+        display: block;
+    }
+
+    .status-message.error {
+        background: #fee;
+        color: #c00;
+        border: 1px solid #fcc;
+        display: block;
+    }
+
+    /* Security Badge */
+    .security-badge {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 30px;
+        padding: 15px;
+        background: #f8faff;
+        border-radius: 12px;
+        color: #666;
+        font-size: 14px;
+        border: 1px solid #e0e7ff;
+    }
+
+    .security-badge i {
+        color: #28a745;
+        font-size: 18px;
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .transfer-wrapper {
+        animation: fadeIn 0.6s ease-out;
+    }
+
+    /* Responsive */
+    @media (max-width: 560px) {
+        .transfer-wrapper {
+            margin: 20px auto;
+            border-radius: 20px;
+        }
+        
+        .transfer-header,
+        .form-container,
+        .transfer-tabs {
+            padding: 25px;
+            margin: 0 20px;
+        }
+        
+        .transfer-tabs {
+            margin: 0 20px 25px;
+        }
+        
+        .balance-card {
+            margin: -15px 20px 25px;
+            padding: 20px;
+        }
+        
+        .balance-amount {
+            font-size: 36px;
+        }
+        
+        .quick-amounts {
+            grid-template-columns: repeat(2, 1fr);
+        }
+        
+        .tab-btn {
+            padding: 12px 8px;
+            font-size: 14px;
+        }
+    }
+
+    @media (max-width: 400px) {
+        .quick-amounts {
+            grid-template-columns: 1fr;
+        }
+        
+        .tab-btn {
+            flex-direction: column;
+            gap: 4px;
+        }
+    }
+</style>
+
+<div class="transfer-wrapper">
+    <!-- Header Section -->
+    <div class="transfer-header">
+        <div class="bank-logo">
+            <i class="fas fa-exchange-alt"></i>
+            Musab Bank
+        </div>
+        <h1>Transfer Funds</h1>
+        <div class="subtitle">Send money securely & instantly</div>
+    </div>
+
+    <!-- Balance Card -->
+    <div class="balance-card">
+        <div class="balance-label">Available Balance</div>
+        <div class="balance-amount">${{ account.balance|floatformat:2 }}</div>
+        <div class="balance-subtext">
+            <i class="fas fa-sync-alt"></i>
+            Daily transfer limit: $10,000
+        </div>
+    </div>
+
+    <!-- Transfer Type Tabs -->
+    <div class="transfer-tabs">
+        <button class="tab-btn active" data-type="internal">
+            <i class="fas fa-user-friends"></i>
+            Internal Transfer
+        </button>
+        <button class="tab-btn" data-type="external">
+            <i class="fas fa-university"></i>
+            External Bank
+        </button>
+        <button class="tab-btn" data-type="wire">
+            <i class="fas fa-globe"></i>
+            Wire Transfer
+        </button>
+    </div>
+
+    <!-- Transfer Form -->
+    <div class="form-container">
+        <form method="post" id="transferForm">
+            {% csrf_token %}
+            
+            <!-- From Account -->
+            <div class="form-group">
+                <label class="form-label">
+                    <i class="fas fa-wallet"></i>
+                    From Account
+                </label>
+                <select name="from_account" class="form-input" required>
+                    <option value="{{ account.id }}" selected>
+                        Primary Savings ••••{{ account.account_number|slice:"-4:" }}
+                    </option>
+                    {% if other_accounts %}
+                        {% for acc in other_accounts %}
+                            <option value="{{ acc.id }}">
+                                {{ acc.account_type }} ••••{{ acc.account_number|slice:"-4:" }}
+                            </option>
+                        {% endfor %}
+                    {% endif %}
+                </select>
+            </div>
+
+            <!-- Amount Input -->
+            <div class="form-group">
+                <label class="form-label">
+                    <i class="fas fa-money-bill-wave"></i>
+                    Amount to Transfer
+                </label>
+                <div class="input-with-currency">
+                    <div style="position: relative;">
+                        <div style="position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: #666; font-weight: 600;">$</div>
+                        <input type="number" 
+                               name="amount" 
+                               class="form-input" 
+                               placeholder="0.00" 
+                               min="1" 
+                               max="10000"
+                               step="0.01"
+                               required
+                               id="amountInput"
+                               style="padding-left: 35px;">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Amount Selector -->
+            <div class="form-group">
+                <label class="form-label">
+                    <i class="fas fa-bolt"></i>
+                    Quick Amounts
+                </label>
+                <div class="quick-amounts">
+                    <button type="button" class="amount-btn" data-amount="50">$50</button>
+                    <button type="button" class="amount-btn" data-amount="100">$100</button>
+                    <button type="button" class="amount-btn" data-amount="250">$250</button>
+                    <button type="button" class="amount-btn" data-amount="500">$500</button>
+                    <button type="button" class="amount-btn" data-amount="1000">$1,000</button>
+                    <button type="button" class="amount-btn" data-amount="5000">$5,000</button>
+                </div>
+            </div>
+
+            <!-- Beneficiary Selection -->
+            <div class="beneficiary-selector">
+                <div class="beneficiary-header">
+                    <h3><i class="fas fa-users"></i> Select Beneficiary</h3>
+                    <button type="button" id="addBeneficiaryBtn" class="amount-btn" style="padding: 8px 15px;">
+                        <i class="fas fa-plus"></i> Add New
+                    </button>
+                </div>
+                
+                <div class="beneficiary-list">
+                    {% if beneficiaries %}
+                        {% for beneficiary in beneficiaries %}
+                        <div class="beneficiary-item" data-id="{{ beneficiary.id }}">
+                            <div class="beneficiary-icon">
+                                {{ beneficiary.name|first }}
+                            </div>
+                            <div class="beneficiary-details">
+                                <h4>{{ beneficiary.name }}</h4>
+                                <p>{{ beneficiary.bank_name }} ••••{{ beneficiary.account_number|slice:"-4:" }}</p>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    {% else %}
+                        <div class="beneficiary-item active">
+                            <div class="beneficiary-icon">
+                                <i class="fas fa-user-plus"></i>
+                            </div>
+                            <div class="beneficiary-details">
+                                <h4>Add First Beneficiary</h4>
+                                <p>Click "Add New" to get started</p>
+                            </div>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- New Beneficiary Form (Hidden) -->
+            <div class="new-beneficiary-form" id="newBeneficiaryForm">
+                <h3 style="margin-bottom: 20px; color: #0052CC;">
+                    <i class="fas fa-user-plus"></i> Add New Beneficiary
+                </h3>
+                
+                <div class="form-group">
+                    <label class="form-label">Full Name</label>
+                    <input type="text" class="form-input" placeholder="Enter beneficiary name">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Account Number</label>
+                    <input type="text" class="form-input" placeholder="Enter account number">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Bank Name</label>
+                    <input type="text" class="form-input" placeholder="Enter bank name">
+                </div>
+                
+                <div style="display: flex; gap: 10px;">
+                    <button type="button" id="saveBeneficiaryBtn" class="submit-btn" style="flex: 2;">
+                        <i class="fas fa-save"></i> Save Beneficiary
+                    </button>
+                    <button type="button" id="cancelBeneficiaryBtn" class="amount-btn" style="flex: 1;">
+                        Cancel
+                    </button>
+                </div>
+            </div>
+
+            <!-- Transfer Summary -->
+            <div class="transfer-summary" id="transferSummary">
+                <h3 style="margin-bottom: 20px; color: #0052CC;">
+                    <i class="fas fa-file-invoice-dollar"></i> Transfer Summary
+                </h3>
+                
+                <div class="summary-item">
+                    <span class="summary-label">Amount:</span>
+                    <span class="summary-value" id="summaryAmount">$0.00</span>
+                </div>
+                
+                <div class="summary-item">
+                    <span class="summary-label">Transfer Fee:</span>
+                    <span class="summary-value" id="summaryFee">$0.00</span>
+                </div>
+                
+                <div class="summary-item">
+                    <span class="summary-label">Estimated Delivery:</span>
+                    <span class="summary-value" id="summaryDelivery">Instantly</span>
+                </div>
+                
+                <div class="summary-item">
+                    <span class="summary-label">Total:</span>
+                    <span class="summary-value" id="summaryTotal">$0.00</span>
+                </div>
+            </div>
+
+            <!-- Message/Description -->
+            <div class="form-group">
+                <label class="form-label">
+                    <i class="fas fa-comment-alt"></i>
+                    Message (Optional)
+                </label>
+                <textarea name="message" class="form-input" 
+                          placeholder="Add a message for the recipient" 
+                          rows="3"></textarea>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" class="submit-btn">
+                <i class="fas fa-paper-plane"></i>
+                Confirm Transfer
+            </button>
+        </form>
+
+        <!-- Security Badge -->
+        <div class="security-badge">
+            <i class="fas fa-shield-alt"></i>
+            <span>256-bit Encryption • Real-time Monitoring • FDIC Insured</span>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Elements
+    const amountInput = document.getElementById('amountInput');
+    const amountButtons = document.querySelectorAll('.amount-btn[data-amount]');
+    const beneficiaryItems = document.querySelectorAll('.beneficiary-item');
+    const tabButtons = document.querySelectorAll('.tab-btn');
+    const transferForm = document.getElementById('transferForm');
+    const newBeneficiaryForm = document.getElementById('newBeneficiaryForm');
+    const addBeneficiaryBtn = document.getElementById('addBeneficiaryBtn');
+    const cancelBeneficiaryBtn = document.getElementById('cancelBeneficiaryBtn');
+    const transferSummary = document.getElementById('transferSummary');
+    const maxAmount = parseFloat("{{ account.balance }}");
+    const dailyLimit = 10000;
+
+    // Quick amount buttons
+    amountButtons.forEach(button => {
+        button.addEventListener('click', function() {
+            // Remove active class from all buttons
+            amountButtons.forEach(btn => btn.classList.remove('active'));
+            
+            // Add active class to clicked button
+            this.classList.add('active');
+            
+            // Set the input value
+            amountInput.value = this.getAttribute('data-amount');
+            
+            // Update summary
+            updateTransferSummary();
+            
+            // Focus on the input
+            amountInput.focus();
+        });
+    });
+
+    // Beneficiary selection
+    beneficiaryItems.forEach(item => {
+        item.addEventListener('click', function() {
+            // Remove active class from all items
+            beneficiaryItems.forEach(ben => ben.classList.remove('active'));
+            
+            // Add active class to clicked item
+            this.classList.add('active');
+        });
+    });
+
+    // Tab switching
+    tabButtons.forEach(tab => {
+        tab.addEventListener('click', function() {
+            // Remove active class from all tabs
+            tabButtons.forEach(t => t.classList.remove('active'));
+            
+            // Add active class to clicked tab
+            this.classList.add('active');
+            
+            // Update transfer type
+            const transferType = this.getAttribute('data-type');
+            updateTransferType(transferType);
+        });
+    });
+
+    // New beneficiary form toggle
+    addBeneficiaryBtn.addEventListener('click', function() {
+        newBeneficiaryForm.style.display = 'block';
+        newBeneficiaryForm.style.animation = 'slideUp 0.5s ease-out';
+    });
+
+    cancelBeneficiaryBtn.addEventListener('click', function() {
+        newBeneficiaryForm.style.display = 'none';
+    });
+
+    // Save beneficiary
+    document.getElementById('saveBeneficiaryBtn').addEventListener('click', function() {
+        const name = newBeneficiaryForm.querySelector('input[type="text"]').value;
+        const account = newBeneficiaryForm.querySelectorAll('input[type="text"]')[1].value;
+        const bank = newBeneficiaryForm.querySelectorAll('input[type="text"]')[2].value;
+        
+        if (name && account && bank) {
+            // Create new beneficiary item
+            const newItem = document.createElement('div');
+            newItem.className = 'beneficiary-item active';
+            newItem.innerHTML = `
+                <div class="beneficiary-icon">${name[0]}</div>
+                <div class="beneficiary-details">
+                    <h4>${name}</h4>
+                    <p>${bank} ••••${account.slice(-4)}</p>
+                </div>
+            `;
+            
+            // Add click event
+            newItem.addEventListener('click', function() {
+                beneficiaryItems.forEach(ben => ben.classList.remove('active'));
+                this.classList.add('active');
+            });
+            
+            // Add to list
+            document.querySelector('.beneficiary-list').appendChild(newItem);
+            
+            // Hide form
+            newBeneficiaryForm.style.display = 'none';
+            
+            // Clear form
+            newBeneficiaryForm.querySelectorAll('input[type="text"]').forEach(input => {
+                input.value = '';
+            });
+            
+            showMessage('Beneficiary added successfully!', 'success');
+        } else {
+            showMessage('Please fill all beneficiary details.', 'error');
+        }
+    });
+
+    // Amount input validation
+    amountInput.addEventListener('input', function() {
+        // Remove active class from quick amount buttons if custom amount
+        const value = parseFloat(this.value);
+        if (value && ![50, 100, 250, 500, 1000, 5000].includes(value)) {
+            amountButtons.forEach(btn => btn.classList.remove('active'));
+        }
+        
+        // Update summary
+        updateTransferSummary();
+        
+        // Validate against limits
+        if (value > maxAmount) {
+            this.setCustomValidity(`Maximum amount: $${maxAmount.toFixed(2)}`);
+            showMessage(`Insufficient funds. Available: $${maxAmount.toFixed(2)}`, 'error');
+        } else if (value > dailyLimit) {
+            this.setCustomValidity(`Daily limit: $${dailyLimit.toFixed(2)}`);
+            showMessage(`Daily transfer limit is $${dailyLimit.toFixed(2)}`, 'error');
+        } else {
+            this.setCustomValidity('');
+            hideMessage();
+        }
+    });
+
+    // Form submission
+    transferForm.addEventListener('submit', function(e) {
+        const amount = parseFloat(amountInput.value);
+        const activeBeneficiary = document.querySelector('.beneficiary-item.active');
+        
+        // Validation
+        if (!amount || amount <= 0) {
+            e.preventDefault();
+            showMessage('Please enter a valid amount.', 'error');
+            return;
+        }
+        
+        if (amount > maxAmount) {
+            e.preventDefault();
+            showMessage(`Insufficient funds. Available: $${maxAmount.toFixed(2)}`, 'error');
+            return;
+        }
+        
+        if (amount > dailyLimit) {
+            e.preventDefault();
+            showMessage(`Daily transfer limit is $${dailyLimit.toFixed(2)}`, 'error');
+            return;
+        }
+        
+        if (!activeBeneficiary) {
+            e.preventDefault();
+            showMessage('Please select a beneficiary.', 'error');
+            return;
+        }
+        
+        // Show success message before submit (for demo)
+        e.preventDefault();
+        const beneficiaryName = activeBeneficiary.querySelector('h4').textContent;
+        showMessage(`Transfer of $${amount.toFixed(2)} to ${beneficiaryName} has been initiated!`, 'success');
+        
+        // In real application, remove the preventDefault() and let form submit
+        // setTimeout(() => transferForm.submit(), 2000);
+    });
+
+    // Update transfer summary
+    function updateTransferSummary() {
+        const amount = parseFloat(amountInput.value) || 0;
+        const activeTab = document.querySelector('.tab-btn.active').getAttribute('data-type');
+        
+        // Calculate fee based on transfer type
+        let fee = 0;
+        let delivery = 'Instantly';
+        
+        switch(activeTab) {
+            case 'internal':
+                fee = 0; // No fee for internal transfers
+                delivery = 'Instantly';
+                break;
+            case 'external':
+                fee = amount * 0.01; // 1% fee
+                if (fee < 2) fee = 2; // Minimum $2
+                if (fee > 25) fee = 25; // Maximum $25
+                delivery = '1-2 Business Days';
+                break;
+            case 'wire':
+                fee = amount * 0.02; // 2% fee
+                if (fee < 10) fee = 10; // Minimum $10
+                if (fee > 50) fee = 50; // Maximum $50
+                delivery = 'Same Day';
+                break;
+        }
+        
+        // Update summary elements
+        document.getElementById('summaryAmount').textContent = `$${amount.toFixed(2)}`;
+        document.getElementById('summaryFee').textContent = `$${fee.toFixed(2)}`;
+        document.getElementById('summaryDelivery').textContent = delivery;
+        document.getElementById('summaryTotal').textContent = `$${(amount + fee).toFixed(2)}`;
+        
+        // Show summary if amount is valid
+        if (amount > 0) {
+            transferSummary.style.display = 'block';
+            transferSummary.style.animation = 'slideUp 0.5s ease-out';
+        }
+    }
+
+    // Update transfer type
+    function updateTransferType(type) {
+        // Update delivery time and fee calculation
+        updateTransferSummary();
+        
+        // Update button text based on type
+        const submitBtn = document.querySelector('.submit-btn');
+        switch(type) {
+            case 'internal':
+                submitBtn.innerHTML = '<i class="fas fa-user-friends"></i> Send to Account';
+                break;
+            case 'external':
+                submitBtn.innerHTML = '<i class="fas fa-university"></i> Send to Bank';
+                break;
+            case 'wire':
+                submitBtn.innerHTML = '<i class="fas fa-globe"></i> Send Wire Transfer';
+                break;
+        }
+    }
+
+    // Message display functions
+    function showMessage(text, type) {
+        hideMessage();
+        
+        const message = document.createElement('div');
+        message.className = `status-message ${type}`;
+        message.innerHTML = `
+            <i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-triangle'}"></i>
+            ${text}
+        `;
+        
+        const submitBtn = document.querySelector('.submit-btn');
+        submitBtn.parentNode.insertBefore(message, submitBtn);
+        
+        setTimeout(() => {
+            if (message.parentNode) {
+                message.style.opacity = '0';
+                message.style.transform = 'translateY(-10px)';
+                setTimeout(() => message.remove(), 300);
+            }
+        }, 5000);
+    }
+
+    function hideMessage() {
+        const existingMsg = document.querySelector('.status-message');
+        if (existingMsg) existingMsg.remove();
+    }
+
+    // Format input as currency
+    amountInput.addEventListener('blur', function() {
+        if (this.value) {
+            const num = parseFloat(this.value);
+            if (!isNaN(num)) {
+                this.value = num.toFixed(2);
+                updateTransferSummary();
+            }
+        }
+    });
+
+    // Initialize summary
+    updateTransferSummary();
+});
+</script>
+{% endblock %}

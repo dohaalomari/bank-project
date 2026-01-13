@@ -1,0 +1,474 @@
+{% extends 'musabapp/base.html' %}
+{% load static %}
+{% block title %}Sign In | Musab Bank{% endblock %}
+
+{% block content %}
+
+<style>
+:root {
+    /* Chase Bank Professional Color Scheme */
+    --chase-blue: #005EB8;
+    --chase-blue-dark: #004A93;
+    --chase-blue-light: #117ACA;
+    --chase-black: #141414;
+    --chase-gray-dark: #211E1E;
+    --chase-gray: #333333;
+    --chase-gray-light: #F5F7FA;
+    --chase-white: #FFFFFF;
+    --chase-accent: #F0B429;
+    --chase-accent-dark: #D19B22;
+    --shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    --shadow-hover: 0 12px 35px rgba(0, 0, 0, 0.12);
+    --border-radius: 20px;
+    --transition: all 0.3s ease;
+}
+
+body {
+    font-family: 'Montserrat', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--chase-gray-light);
+    color: var(--chase-black);
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+}
+
+/* ====== LOGIN WRAPPER ====== */
+.login-wrapper {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, rgba(0, 94, 184, 0.93) 0%, rgba(17, 122, 202, 0.95) 100%), 
+                url('{% static "images/auth-bg.jpg" %}') no-repeat center/cover;
+    padding: 40px 20px;
+    position: relative;
+}
+
+/* ====== LOGIN CARD ====== */
+.login-card {
+    width: 100%;
+    max-width: 450px;
+    background: var(--chase-white);
+    border-radius: var(--border-radius);
+    padding: 50px 45px;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.25);
+    animation: fadeUp 0.8s ease;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    position: relative;
+    overflow: hidden;
+}
+
+.login-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background: linear-gradient(90deg, var(--chase-blue), var(--chase-accent));
+}
+
+/* ====== LOGIN HEADER ====== */
+.login-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.login-header h2 {
+    font-size: 2.5rem;
+    color: var(--chase-black);
+    margin-bottom: 12px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+.login-header h2 i {
+    color: var(--chase-blue);
+    font-size: 2.2rem;
+}
+
+.login-header .subtitle {
+    color: var(--chase-gray);
+    font-size: 1.1rem;
+    max-width: 400px;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+/* ====== FORM STYLING ====== */
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+/* Form Groups */
+.form-group {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.form-group label {
+    font-weight: 600;
+    color: var(--chase-black);
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.form-group label i {
+    color: var(--chase-blue);
+    font-size: 1.1rem;
+    width: 20px;
+    text-align: center;
+}
+
+/* Input Fields */
+.input-with-icon {
+    position: relative;
+    width: 100%;
+}
+
+.input-with-icon input {
+    width: 100%;
+    padding: 16px 50px 16px 20px;
+    border: 2px solid #e0e6ed;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-family: 'Montserrat', sans-serif;
+    background: var(--chase-white);
+    transition: var(--transition);
+    color: var(--chase-black);
+}
+
+.input-with-icon input:focus {
+    outline: none;
+    border-color: var(--chase-blue);
+    box-shadow: 0 0 0 3px rgba(0, 94, 184, 0.1);
+}
+
+.input-with-icon input::placeholder {
+    color: #a0aec0;
+}
+
+.input-icon {
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--chase-gray);
+    font-size: 1.1rem;
+}
+
+/* Error Messages */
+.error-message {
+    color: #e53e3e;
+    font-size: 0.875rem;
+    margin-top: 5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.error-message i {
+    font-size: 1rem;
+}
+
+/* ====== REMEMBER ME & FORGOT PASSWORD ====== */
+.login-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+}
+
+.remember-me {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+.remember-me input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--chase-blue);
+}
+
+.remember-me label {
+    font-size: 0.95rem;
+    color: var(--chase-gray);
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.forgot-password {
+    color: var(--chase-blue);
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 600;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.forgot-password:hover {
+    color: var(--chase-blue-dark);
+    gap: 8px;
+}
+
+/* ====== SUBMIT BUTTON ====== */
+.submit-btn {
+    width: 100%;
+    padding: 18px 30px;
+    background: var(--chase-accent);
+    color: var(--chase-black);
+    border: none;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.submit-btn:hover {
+    background: var(--chase-accent-dark);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* ====== FEATURES SECTION ====== */
+.login-features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 40px;
+    padding-top: 35px;
+    border-top: 1px solid #eaeaea;
+}
+
+.login-feature {
+    text-align: center;
+    padding: 20px 15px;
+    background: var(--chase-gray-light);
+    border-radius: 12px;
+    transition: var(--transition);
+}
+
+.login-feature:hover {
+    background: #e8f0fe;
+    transform: translateY(-5px);
+}
+
+.login-feature i {
+    font-size: 1.8rem;
+    color: var(--chase-blue);
+    margin-bottom: 12px;
+}
+
+.login-feature h4 {
+    font-size: 0.95rem;
+    color: var(--chase-black);
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.login-feature p {
+    font-size: 0.85rem;
+    color: var(--chase-gray);
+    line-height: 1.4;
+}
+
+/* ====== ALTERNATIVE LINKS ====== */
+.login-links {
+    text-align: center;
+    margin-top: 35px;
+    padding-top: 30px;
+    border-top: 1px solid #eaeaea;
+}
+
+.login-links p {
+    color: var(--chase-gray);
+    margin-bottom: 15px;
+    font-size: 1rem;
+}
+
+.signup-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 28px;
+    background: var(--chase-blue);
+    color: var(--chase-white);
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: 600;
+    transition: var(--transition);
+    border: 2px solid var(--chase-blue);
+}
+
+.signup-link:hover {
+    background: var(--chase-blue-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 94, 184, 0.2);
+}
+
+/* ====== ANIMATION ====== */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ====== RESPONSIVE ====== */
+@media (max-width: 768px) {
+    .login-card {
+        padding: 40px 30px;
+        max-width: 90%;
+    }
+    
+    .login-header h2 {
+        font-size: 2rem;
+    }
+    
+    .login-features {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+    
+    .login-options {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .login-card {
+        padding: 35px 25px;
+    }
+    
+    .login-header h2 {
+        font-size: 1.8rem;
+    }
+    
+    .submit-btn, .signup-link {
+        padding: 16px 24px;
+    }
+    
+    .input-with-icon input {
+        padding: 14px 45px 14px 18px;
+    }
+}
+</style>
+
+<div class="login-wrapper">
+    <div class="login-card">
+        <!-- ====== HEADER ====== -->
+        <div class="login-header">
+            <h2><i class="fas fa-sign-in-alt"></i> Welcome Back</h2>
+            <p class="subtitle">Sign in to access your Musab Bank account and manage your finances securely</p>
+        </div>
+        
+        <!-- ====== LOGIN FORM ====== -->
+        <form method="post" class="login-form">
+            {% csrf_token %}
+            
+            <!-- Username Field -->
+            <div class="form-group">
+                <label for="id_username"><i class="fas fa-user"></i> Username or Email</label>
+                <div class="input-with-icon">
+                    <input type="text" name="username" id="id_username" 
+                           placeholder="Enter your username or email" required>
+                    <span class="input-icon">
+                        <i class="fas fa-user-circle"></i>
+                    </span>
+                </div>
+                {% if form.username.errors %}
+                <div class="error-message">
+                    <i class="fas fa-exclamation-circle"></i> {{ form.username.errors.0 }}
+                </div>
+                {% endif %}
+            </div>
+            
+            <!-- Password Field -->
+            <div class="form-group">
+                <label for="id_password"><i class="fas fa-lock"></i> Password</label>
+                <div class="input-with-icon">
+                    <input type="password" name="password" id="id_password" 
+                           placeholder="Enter your password" required>
+                    <span class="input-icon">
+                        <i class="fas fa-key"></i>
+                    </span>
+                </div>
+                {% if form.password.errors %}
+                <div class="error-message">
+                    <i class="fas fa-exclamation-circle"></i> {{ form.password.errors.0 }}
+                </div>
+                {% endif %}
+            </div>
+            
+            <!-- Login Options -->
+            <div class="login-options">
+                <div class="remember-me">
+                    <input type="checkbox" id="remember" name="remember">
+                    <label for="remember">Remember me</label>
+                </div>
+                <a href="{% url 'password_reset' %}" class="forgot-password">
+                    <i class="fas fa-question-circle"></i> Forgot Password?
+                </a>
+            </div>
+            
+            <!-- Submit Button -->
+            <button type="submit" class="submit-btn">
+                <i class="fas fa-sign-in-alt"></i> Sign In
+            </button>
+        </form>
+        
+        <!-- ====== FEATURES ====== -->
+        <div class="login-features">
+            <div class="login-feature">
+                <i class="fas fa-shield-alt"></i>
+                <h4>Secure Access</h4>
+                <p>Protected by bank-level security</p>
+            </div>
+            <div class="login-feature">
+                <i class="fas fa-bolt"></i>
+                <h4>Fast Login</h4>
+                <p>Instant access to your dashboard</p>
+            </div>
+            <div class="login-feature">
+                <i class="fas fa-mobile-alt"></i>
+                <h4>Mobile Ready</h4>
+                <p>Access from any device</p>
+            </div>
+        </div>
+        
+        <!-- ====== ALTERNATIVE LINK ====== -->
+        <div class="login-links">
+            <p>New to Musab Bank?</p>
+            <a href="{% url 'signup' %}" class="signup-link">
+                <i class="fas fa-user-plus"></i> Create New Account
+            </a>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

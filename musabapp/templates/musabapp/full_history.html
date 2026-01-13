@@ -1,0 +1,661 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our History - Musab Bank</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- FontAwesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+:root {
+    --primary-blue: #007bff;
+    --dark-blue: #0056b3;
+    --light-blue: #e6f2ff;
+    --gradient-blue: linear-gradient(135deg, #007bff, #00c6ff);
+    --gradient-dark: linear-gradient(135deg, #0056b3, #0088cc);
+    --success: #28a745;
+    --warning: #ffc107;
+    --danger: #dc3545;
+    --gray-100: #f8f9fa;
+    --gray-200: #e9ecef;
+    --gray-300: #dee2e6;
+    --gray-600: #6c757d;
+    --gray-800: #343a40;
+    --shadow: 0 5px 15px rgba(0,0,0,0.08);
+    --shadow-lg: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: #f5f9ff;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* Header */
+.history-header {
+    background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1579546929662-711aa81148cf?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80');
+    background-size: cover;
+    background-position: center;
+    color: white;
+    padding: 100px 20px 60px;
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.history-header h1 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 3.5rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+}
+
+.history-header p {
+    font-size: 1.4rem;
+    max-width: 800px;
+    margin: 0 auto;
+    opacity: 0.9;
+}
+
+/* Back Button */
+.back-btn {
+    position: absolute;
+    top: 30px;
+    left: 30px;
+    padding: 12px 25px;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 8px;
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.back-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: translateX(-5px);
+}
+
+/* Main Container */
+.history-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px 80px;
+}
+
+/* Timeline */
+.history-timeline {
+    position: relative;
+    max-width: 900px;
+    margin: 0 auto 80px;
+}
+
+.history-timeline::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 4px;
+    height: 100%;
+    background: var(--primary-blue);
+    border-radius: 2px;
+}
+
+.timeline-item {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 60px;
+    position: relative;
+}
+
+.timeline-item:nth-child(odd) {
+    flex-direction: row;
+}
+
+.timeline-item:nth-child(even) {
+    flex-direction: row-reverse;
+}
+
+.timeline-year {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--primary-blue);
+    color: white;
+    padding: 10px 25px;
+    border-radius: 30px;
+    font-weight: 700;
+    font-size: 1.2rem;
+    z-index: 10;
+    box-shadow: 0 5px 15px rgba(0, 123, 255, 0.3);
+    min-width: 100px;
+    text-align: center;
+}
+
+.timeline-content {
+    width: 45%;
+    background: white;
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: var(--shadow);
+    transition: all 0.3s ease;
+}
+
+.timeline-content:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+}
+
+.timeline-content h3 {
+    font-size: 1.5rem;
+    color: var(--dark-blue);
+    margin-bottom: 15px;
+    font-family: 'Poppins', sans-serif;
+}
+
+.timeline-content p {
+    color: var(--gray-600);
+    line-height: 1.7;
+    margin-bottom: 15px;
+}
+
+.timeline-image {
+    margin-top: 15px;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.timeline-image img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 10px;
+    transition: transform 0.5s ease;
+}
+
+.timeline-content:hover .timeline-image img {
+    transform: scale(1.05);
+}
+
+/* Milestones Section */
+.milestones-section {
+    background: linear-gradient(135deg, var(--light-blue), white);
+    border-radius: 20px;
+    padding: 60px;
+    margin-bottom: 80px;
+}
+
+.milestones-section h2 {
+    text-align: center;
+    font-family: 'Poppins', sans-serif;
+    font-size: 2.5rem;
+    color: var(--dark-blue);
+    margin-bottom: 50px;
+}
+
+.milestones-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+}
+
+.milestone-card {
+    background: white;
+    border-radius: 15px;
+    padding: 30px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    transition: all 0.3s ease;
+    border-top: 5px solid var(--primary-blue);
+}
+
+.milestone-card:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--shadow-lg);
+}
+
+.milestone-icon {
+    width: 70px;
+    height: 70px;
+    background: var(--light-blue);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+}
+
+.milestone-icon i {
+    font-size: 2rem;
+    color: var(--primary-blue);
+}
+
+.milestone-card h3 {
+    font-size: 1.4rem;
+    color: var(--dark-blue);
+    margin-bottom: 15px;
+    font-family: 'Poppins', sans-serif;
+}
+
+.milestone-card p {
+    color: var(--gray-600);
+    font-size: 1rem;
+}
+
+/* Founder Story */
+.founder-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: center;
+    margin-bottom: 80px;
+}
+
+.founder-image img {
+    width: 100%;
+    border-radius: 20px;
+    box-shadow: var(--shadow-lg);
+}
+
+.founder-content h2 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 2.5rem;
+    color: var(--dark-blue);
+    margin-bottom: 30px;
+}
+
+.founder-content p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: var(--gray-800);
+    margin-bottom: 20px;
+}
+
+.quote {
+    background: var(--light-blue);
+    padding: 30px;
+    border-radius: 15px;
+    margin: 30px 0;
+    border-left: 5px solid var(--primary-blue);
+}
+
+.quote p {
+    font-style: italic;
+    font-size: 1.2rem;
+    color: var(--dark-blue);
+    margin-bottom: 10px;
+}
+
+.quote-author {
+    font-weight: 600;
+    color: var(--gray-800);
+}
+
+/* Buttons */
+.btn-container {
+    display: flex;
+    gap: 20px;
+    margin-top: 40px;
+}
+
+.btn {
+    padding: 15px 35px;
+    border-radius: 10px;
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: 'Poppins', sans-serif;
+    font-size: 1rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+}
+
+.btn-primary {
+    background: var(--gradient-blue);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: var(--gradient-dark);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--primary-blue);
+    border: 2px solid var(--primary-blue);
+}
+
+.btn-outline:hover {
+    background: var(--primary-blue);
+    color: white;
+    transform: translateY(-3px);
+}
+
+/* Footer */
+.history-footer {
+    background: var(--gray-800);
+    color: white;
+    text-align: center;
+    padding: 40px 20px;
+    margin-top: 60px;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+    .history-timeline::before {
+        left: 30px;
+    }
+    
+    .timeline-item {
+        flex-direction: row !important;
+        padding-left: 80px;
+    }
+    
+    .timeline-content {
+        width: 100%;
+    }
+    
+    .timeline-year {
+        left: 0;
+        transform: none;
+    }
+    
+    .founder-section {
+        grid-template-columns: 1fr;
+    }
+    
+    .milestones-section {
+        padding: 40px 30px;
+    }
+}
+
+@media (max-width: 768px) {
+    .history-header h1 {
+        font-size: 2.8rem;
+    }
+    
+    .history-header p {
+        font-size: 1.2rem;
+    }
+    
+    .timeline-content {
+        padding: 20px;
+    }
+    
+    .milestones-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .btn-container {
+        flex-direction: column;
+    }
+    
+    .btn {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .history-header {
+        padding: 80px 20px 40px;
+    }
+    
+    .back-btn {
+        top: 20px;
+        left: 20px;
+        padding: 10px 15px;
+        font-size: 0.9rem;
+    }
+    
+    .timeline-content h3 {
+        font-size: 1.3rem;
+    }
+}
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header class="history-header">
+    <a href="{% url 'about' %}" class="back-btn">
+    <i class="fas fa-arrow-left"></i> Back to About
+</a>
+
+    
+    <h1>Our History</h1>
+    <p>Three Decades of Banking Excellence and Innovation</p>
+</header>
+
+<!-- Main Content -->
+<main class="history-container">
+    <!-- Founder Story -->
+    <section class="founder-section">
+      <div class="founder-image">
+    <img src="{% static 'images/dd.png' %}" alt="Founder">
+</div>
+
+        
+        <div class="founder-content">
+            <h2>The Visionary Beginning</h2>
+            <p>In 1995, Doha Aymn Alomari, a visionary entrepreneur with a deep understanding of both traditional banking and emerging technologies, founded Musab Bank with a revolutionary idea: to create a financial institution that combined the trust and stability of traditional banking with the innovation and accessibility of modern technology.</p>
+            
+            <p>Starting with just a single branch and 15 employees, Doha's vision was to serve the local community with personalized banking solutions while laying the groundwork for global expansion.</p>
+            
+            <div class="quote">
+                <p>"Banking should not just be about money; it should be about relationships, trust, and empowering people to achieve their dreams."</p>
+                <div class="quote-author">— Doha Aymn Alomari, Founder</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Detailed Timeline -->
+    <div class="history-timeline">
+        <div class="timeline-item">
+            <div class="timeline-year">1995-2000</div>
+            <div class="timeline-content">
+                <h3>The Foundation Years</h3>
+                <p>Musab Bank opens its first branch in the financial district, focusing on personalized service and community banking. Within five years, we expand to 12 branches across the country.</p>
+                <p>Key Achievements:</p>
+                <ul style="color: var(--gray-600); margin: 10px 0 10px 20px;">
+                    <li>First to introduce Saturday banking hours</li>
+                    <li>Launched student banking programs</li>
+                    <li>Achieved 50,000 customer milestone</li>
+                </ul>
+                <div class="timeline-image">
+                    <img src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="First Branch">
+                </div>
+            </div>
+        </div>
+        
+        <div class="timeline-item">
+            <div class="timeline-year">2001-2010</div>
+            <div class="timeline-content">
+                <h3>Digital Transformation</h3>
+                <p>The new millennium brings digital innovation. We launch our first online banking platform in 2003 and introduce mobile banking in 2008.</p>
+                <p>Key Milestones:</p>
+                <ul style="color: var(--gray-600); margin: 10px 0 10px 20px;">
+                    <li>First bank in region with 24/7 online banking</li>
+                    <li>Introduced SMS banking alerts</li>
+                    <li>Expanded to 5 neighboring countries</li>
+                    <li>Customer base grows to 500,000</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="timeline-item">
+            <div class="timeline-year">2011-2020</div>
+            <div class="timeline-content">
+                <h3>Global Expansion</h3>
+                <p>Musab Bank becomes a global financial institution with presence in 30 countries. We focus on sustainable banking and corporate responsibility.</p>
+                <p>Notable Achievements:</p>
+                <ul style="color: var(--gray-600); margin: 10px 0 10px 20px;">
+                    <li>Listed on Global Stock Exchange (2015)</li>
+                    <li>Launched Green Banking Initiative</li>
+                    <li>Won "Best Digital Bank" award 3 years in a row</li>
+                    <li>Customer base reaches 2 million</li>
+                </ul>
+                <div class="timeline-image">
+                    <img src="https://images.unsplash.com/photo-1551135049-8a33b2fb2f4c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Global Expansion">
+                </div>
+            </div>
+        </div>
+        
+        <div class="timeline-item">
+            <div class="timeline-year">2021-Present</div>
+            <div class="timeline-content">
+                <h3>AI & Innovation Era</h3>
+                <p>Embracing cutting-edge technology with AI-powered banking, blockchain solutions, and complete digital transformation.</p>
+                <p>Recent Innovations:</p>
+                <ul style="color: var(--gray-600); margin: 10px 0 10px 20px;">
+                    <li>AI-powered financial assistant (2022)</li>
+                    <li>Blockchain-based international transfers</li>
+                    <li>Biometric authentication system</li>
+                    <li>Carbon-neutral banking operations</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Milestones -->
+    <section class="milestones-section">
+        <h2>Key Milestones</h2>
+        
+        <div class="milestones-grid">
+            <div class="milestone-card">
+                <div class="milestone-icon">
+                    <i class="fas fa-trophy"></i>
+                </div>
+                <h3>25+ Awards</h3>
+                <p>Recognition for innovation, customer service, and sustainability</p>
+            </div>
+            
+            <div class="milestone-card">
+                <div class="milestone-icon">
+                    <i class="fas fa-globe"></i>
+                </div>
+                <h3>45 Countries</h3>
+                <p>Global presence with local expertise in each market</p>
+            </div>
+            
+            <div class="milestone-card">
+                <div class="milestone-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <h3>2.5M Customers</h3>
+                <p>Trusted by millions for their financial needs</p>
+            </div>
+            
+            <div class="milestone-card">
+                <div class="milestone-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h3>Zero Breaches</h3>
+                <p>Perfect security record since inception</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <div style="text-align: center; margin-top: 60px;">
+        <h2 style="font-family: 'Poppins', sans-serif; font-size: 2.2rem; color: var(--dark-blue); margin-bottom: 30px;">
+            Continue Your Journey With Us
+        </h2>
+        
+        <div class="btn-container" style="justify-content: center;">
+            <a href="annual-report.html" class="btn btn-primary">
+                <i class="fas fa-file-pdf"></i> View Annual Report 2024
+            </a>
+            <a href="contact.html" class="btn btn-outline">
+                <i class="fas fa-comments"></i> Speak With Our Historian
+            </a>
+        </div>
+    </div>
+</main>
+
+<!-- Footer -->
+<footer class="history-footer">
+    <p>© 2025 Musab Bank. All Rights Reserved.</p>
+    <p style="margin-top: 10px; opacity: 0.8;">Preserving our legacy while building the future of banking.</p>
+</footer>
+
+<script>
+// Timeline animation
+const timelineItems = document.querySelectorAll('.timeline-item');
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, index) => {
+        if (entry.isIntersecting) {
+            setTimeout(() => {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+            }, index * 200);
+        }
+    });
+}, { threshold: 0.3 });
+
+timelineItems.forEach(item => {
+    item.style.opacity = '0';
+    item.style.transform = 'translateY(30px)';
+    item.style.transition = 'all 0.6s ease';
+    observer.observe(item);
+});
+
+// Milestone cards animation
+const milestoneCards = document.querySelectorAll('.milestone-card');
+const milestoneObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry, index) => {
+        if (entry.isIntersecting) {
+            setTimeout(() => {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+            }, index * 100);
+        }
+    });
+}, { threshold: 0.2 });
+
+milestoneCards.forEach(card => {
+    card.style.opacity = '0';
+    card.style.transform = 'translateY(20px)';
+    card.style.transition = 'all 0.5s ease';
+    milestoneObserver.observe(card);
+});
+
+// Back button hover effect
+const backBtn = document.querySelector('.back-btn');
+if (backBtn) {
+    backBtn.addEventListener('mouseenter', () => {
+        backBtn.style.transform = 'translateX(-5px)';
+    });
+    
+    backBtn.addEventListener('mouseleave', () => {
+        backBtn.style.transform = 'translateX(0)';
+    });
+}
+</script>
+
+</body>
+</html>

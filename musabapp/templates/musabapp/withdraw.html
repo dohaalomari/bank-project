@@ -1,0 +1,533 @@
+{% extends 'musabapp/base.html' %}
+{% load static %}
+
+{% block title %}Withdraw - Musab Bank{% endblock %}
+
+{% block content %}
+<style>
+    body {
+        background: linear-gradient(135deg, #f5f9ff 0%, #e8f0ff 100%);
+        font-family: 'Segoe UI', 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
+        min-height: 100vh;
+        padding: 20px;
+        margin: 0;
+    }
+
+    .withdraw-wrapper {
+        max-width: 480px;
+        margin: 40px auto;
+        background: #ffffff;
+        border-radius: 24px;
+        box-shadow: 
+            0 20px 60px rgba(0, 82, 204, 0.15),
+            0 5px 20px rgba(0, 82, 204, 0.1);
+        overflow: hidden;
+        position: relative;
+    }
+
+    /* Header like Chase Bank */
+    .withdraw-header {
+        background: linear-gradient(135deg, #0052CC 0%, #0066FF 100%);
+        padding: 30px 40px;
+        color: white;
+        text-align: center;
+        position: relative;
+    }
+
+    .withdraw-header::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 5px;
+        background: linear-gradient(90deg, #FF7F50 0%, #FFB347 50%, #FF7F50 100%);
+    }
+
+    .bank-logo {
+        font-size: 28px;
+        font-weight: 700;
+        letter-spacing: -0.5px;
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .bank-logo i {
+        font-size: 32px;
+        color: #FFB347;
+    }
+
+    .withdraw-header h1 {
+        font-size: 24px;
+        font-weight: 600;
+        margin: 15px 0 5px;
+        letter-spacing: 0.3px;
+    }
+
+    .withdraw-header .subtitle {
+        font-size: 15px;
+        opacity: 0.9;
+        font-weight: 400;
+    }
+
+    /* Balance Card */
+    .balance-card {
+        background: linear-gradient(135deg, #f8faff 0%, #f0f5ff 100%);
+        margin: -20px 30px 30px;
+        padding: 25px;
+        border-radius: 20px;
+        border: 1px solid rgba(0, 82, 204, 0.1);
+        box-shadow: 0 8px 25px rgba(0, 82, 204, 0.08);
+        text-align: center;
+        position: relative;
+        z-index: 2;
+    }
+
+    .balance-label {
+        font-size: 14px;
+        color: #666;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 8px;
+        font-weight: 600;
+    }
+
+    .balance-amount {
+        font-size: 42px;
+        font-weight: 700;
+        color: #0052CC;
+        line-height: 1;
+        margin: 10px 0;
+        font-family: 'Arial', sans-serif;
+    }
+
+    .balance-subtext {
+        font-size: 14px;
+        color: #666;
+        margin-top: 5px;
+    }
+
+    /* Form Container */
+    .form-container {
+        padding: 0 40px 40px;
+    }
+
+    .form-group {
+        margin-bottom: 25px;
+    }
+
+    .form-label {
+        display: block;
+        margin-bottom: 10px;
+        font-weight: 600;
+        color: #333;
+        font-size: 15px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .form-label i {
+        color: #0052CC;
+        font-size: 16px;
+    }
+
+    .form-input {
+        width: 100%;
+        padding: 16px 20px;
+        border: 2px solid #e0e7ff;
+        border-radius: 12px;
+        font-size: 16px;
+        font-weight: 500;
+        color: #333;
+        background: #f8faff;
+        transition: all 0.3s ease;
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    .form-input:focus {
+        outline: none;
+        border-color: #0052CC;
+        background: #ffffff;
+        box-shadow: 0 0 0 4px rgba(0, 82, 204, 0.1);
+    }
+
+    .form-input::placeholder {
+        color: #999;
+        font-weight: 400;
+    }
+
+    /* Quick Amounts */
+    .quick-amounts {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        margin: 25px 0;
+    }
+
+    .amount-btn {
+        padding: 14px;
+        border: 2px solid #e0e7ff;
+        border-radius: 12px;
+        background: #f8faff;
+        font-weight: 600;
+        color: #0052CC;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        font-size: 15px;
+    }
+
+    .amount-btn:hover {
+        background: #e8f0ff;
+        border-color: #0052CC;
+        transform: translateY(-2px);
+    }
+
+    .amount-btn.active {
+        background: #0052CC;
+        color: white;
+        border-color: #0052CC;
+    }
+
+    /* Submit Button */
+    .submit-btn {
+        width: 100%;
+        padding: 18px;
+        background: linear-gradient(135deg, #FF7F50 0%, #FFB347 100%);
+        border: none;
+        border-radius: 12px;
+        color: white;
+        font-size: 17px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        letter-spacing: 0.3px;
+        margin-top: 30px;
+    }
+
+    .submit-btn:hover {
+        background: linear-gradient(135deg, #e0663c 0%, #ff9f6c 100%);
+        transform: translateY(-3px);
+        box-shadow: 0 10px 25px rgba(255, 127, 80, 0.3);
+    }
+
+    .submit-btn:active {
+        transform: translateY(-1px);
+    }
+
+    /* Status Message */
+    .status-message {
+        padding: 15px 20px;
+        border-radius: 12px;
+        margin: 20px 0;
+        font-weight: 500;
+        display: none;
+    }
+
+    .status-message.success {
+        background: #e7f7ef;
+        color: #1a7f3c;
+        border: 1px solid #a3e9c2;
+        display: block;
+    }
+
+    .status-message.error {
+        background: #fee;
+        color: #c00;
+        border: 1px solid #fcc;
+        display: block;
+    }
+
+    /* Security Badge */
+    .security-badge {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 30px;
+        padding: 15px;
+        background: #f8faff;
+        border-radius: 12px;
+        color: #666;
+        font-size: 14px;
+        border: 1px solid #e0e7ff;
+    }
+
+    .security-badge i {
+        color: #28a745;
+        font-size: 18px;
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .withdraw-wrapper {
+        animation: fadeIn 0.6s ease-out;
+    }
+
+    /* Responsive */
+    @media (max-width: 520px) {
+        .withdraw-wrapper {
+            margin: 20px auto;
+            border-radius: 20px;
+        }
+        
+        .withdraw-header,
+        .form-container {
+            padding: 25px;
+        }
+        
+        .balance-card {
+            margin: -15px 20px 25px;
+            padding: 20px;
+        }
+        
+        .balance-amount {
+            font-size: 36px;
+        }
+        
+        .quick-amounts {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    @media (max-width: 380px) {
+        .quick-amounts {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<div class="withdraw-wrapper">
+    <!-- Header Section -->
+    <div class="withdraw-header">
+        <div class="bank-logo">
+            <i class="fas fa-university"></i>
+            Musab Bank
+        </div>
+        <h1>Withdraw Funds</h1>
+        <div class="subtitle">Secure & Instant Withdrawal</div>
+    </div>
+
+    <!-- Balance Card -->
+    <div class="balance-card">
+        <div class="balance-label">Available Balance</div>
+        <div class="balance-amount">${{ account.balance|floatformat:2 }}</div>
+        <div class="balance-subtext">
+            <i class="fas fa-check-circle"></i>
+            Real-time balance updated
+        </div>
+    </div>
+
+    <!-- Withdrawal Form -->
+    <div class="form-container">
+        <form method="post" id="withdrawForm">
+            {% csrf_token %}
+            
+            <!-- Amount Input -->
+            <div class="form-group">
+                <label class="form-label">
+                    <i class="fas fa-money-bill-wave"></i>
+                    Withdrawal Amount
+                </label>
+                <input type="number" 
+                       name="amount" 
+                       class="form-input" 
+                       placeholder="Enter amount" 
+                       min="1" 
+                       max="{{ account.balance }}"
+                       step="0.01"
+                       required
+                       id="amountInput">
+            </div>
+
+            <!-- Quick Amount Selector -->
+            <div class="form-group">
+                <label class="form-label">
+                    <i class="fas fa-bolt"></i>
+                    Quick Select
+                </label>
+                <div class="quick-amounts">
+                    <button type="button" class="amount-btn" data-amount="20">$20</button>
+                    <button type="button" class="amount-btn" data-amount="50">$50</button>
+                    <button type="button" class="amount-btn" data-amount="100">$100</button>
+                    <button type="button" class="amount-btn" data-amount="200">$200</button>
+                    <button type="button" class="amount-btn" data-amount="500">$500</button>
+                    <button type="button" class="amount-btn" data-amount="1000">$1,000</button>
+                </div>
+            </div>
+
+            <!-- Account Selection -->
+            <div class="form-group">
+                <label class="form-label">
+                    <i class="fas fa-wallet"></i>
+                    From Account
+                </label>
+                <select name="account" class="form-input" required>
+                    <option value="{{ account.id }}" selected>
+                        Primary Savings ••••{{ account.account_number|slice:"-4:" }}
+                    </option>
+                    {% if other_accounts %}
+                        {% for acc in other_accounts %}
+                            <option value="{{ acc.id }}">
+                                {{ acc.account_type }} ••••{{ acc.account_number|slice:"-4:" }}
+                            </option>
+                        {% endfor %}
+                    {% endif %}
+                </select>
+            </div>
+
+            <!-- Withdrawal Method -->
+            <div class="form-group">
+                <label class="form-label">
+                    <i class="fas fa-share-square"></i>
+                    Withdraw To
+                </label>
+                <select name="method" class="form-input" required>
+                    <option value="bank" selected>Bank Account Transfer</option>
+                    <option value="cash">Cash at Branch</option>
+                    <option value="card">Debit Card</option>
+                    <option value="mobile">Mobile Wallet</option>
+                </select>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" class="submit-btn">
+                <i class="fas fa-paper-plane"></i>
+                Confirm Withdrawal
+            </button>
+        </form>
+
+        <!-- Security Badge -->
+        <div class="security-badge">
+            <i class="fas fa-shield-alt"></i>
+            <span>256-bit SSL Encrypted • FDIC Insured</span>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Quick amount buttons
+    const amountButtons = document.querySelectorAll('.amount-btn');
+    const amountInput = document.getElementById('amountInput');
+    
+    amountButtons.forEach(button => {
+        button.addEventListener('click', function() {
+            // Remove active class from all buttons
+            amountButtons.forEach(btn => btn.classList.remove('active'));
+            
+            // Add active class to clicked button
+            this.classList.add('active');
+            
+            // Set the input value
+            amountInput.value = this.getAttribute('data-amount');
+            
+            // Focus on the input
+            amountInput.focus();
+        });
+    });
+
+    // Form validation
+    const form = document.getElementById('withdrawForm');
+    const maxAmount = parseFloat("{{ account.balance }}");
+    
+    form.addEventListener('submit', function(e) {
+        const amount = parseFloat(amountInput.value);
+        
+        // Check if amount is valid
+        if (!amount || amount <= 0) {
+            e.preventDefault();
+            showMessage('Please enter a valid amount.', 'error');
+            return;
+        }
+        
+        // Check if amount exceeds balance
+        if (amount > maxAmount) {
+            e.preventDefault();
+            showMessage(`Insufficient funds. Maximum amount: $${maxAmount.toFixed(2)}`, 'error');
+            return;
+        }
+        
+        // Check for minimum withdrawal
+        if (amount < 10) {
+            e.preventDefault();
+            showMessage('Minimum withdrawal amount is $10.', 'error');
+            return;
+        }
+        
+        // Show success message before submit (for demo)
+        e.preventDefault();
+        showMessage(`Withdrawal request for $${amount.toFixed(2)} has been submitted successfully!`, 'success');
+        
+        // In real application, remove the preventDefault() and let form submit
+        // setTimeout(() => form.submit(), 2000);
+    });
+
+    // Input validation
+    amountInput.addEventListener('input', function() {
+        const value = parseFloat(this.value);
+        
+        // Remove active class from buttons if user types custom amount
+        if (value && ![20, 50, 100, 200, 500, 1000].includes(value)) {
+            amountButtons.forEach(btn => btn.classList.remove('active'));
+        }
+        
+        // Validate against max amount
+        if (value > maxAmount) {
+            this.setCustomValidity(`Maximum amount: $${maxAmount.toFixed(2)}`);
+        } else {
+            this.setCustomValidity('');
+        }
+    });
+
+    // Message display function
+    function showMessage(text, type) {
+        // Remove existing message
+        const existingMsg = document.querySelector('.status-message');
+        if (existingMsg) existingMsg.remove();
+        
+        // Create new message
+        const message = document.createElement('div');
+        message.className = `status-message ${type}`;
+        message.innerHTML = `
+            <i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-triangle'}"></i>
+            ${text}
+        `;
+        
+        // Insert before submit button
+        const submitBtn = document.querySelector('.submit-btn');
+        submitBtn.parentNode.insertBefore(message, submitBtn);
+        
+        // Auto remove after 5 seconds
+        setTimeout(() => {
+            if (message.parentNode) {
+                message.style.opacity = '0';
+                message.style.transform = 'translateY(-10px)';
+                setTimeout(() => message.remove(), 300);
+            }
+        }, 5000);
+    }
+
+    // Format input as currency
+    amountInput.addEventListener('blur', function() {
+        if (this.value) {
+            const num = parseFloat(this.value);
+            if (!isNaN(num)) {
+                this.value = num.toFixed(2);
+            }
+        }
+    });
+});
+</script>
+{% endblock %}

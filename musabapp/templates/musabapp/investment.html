@@ -1,0 +1,193 @@
+{% load static %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Investment Plans - Musab Bank</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+body {
+    font-family: 'Roboto', sans-serif;
+    margin: 0;
+    background-color: #f0f4f8;
+    color: #333;
+}
+
+/* Navbar */
+nav {
+    background: linear-gradient(90deg, #007bff, #00c6ff);
+    color: white;
+    padding: 15px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top:0;
+    z-index:100;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+nav .logo { font-size: 1.6rem; font-weight:bold; }
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+    font-weight: 500;
+    transition: transform 0.3s;
+}
+nav a:hover { transform: scale(1.1); }
+
+/* Hero Section */
+.hero {
+    text-align: center;
+    padding: 80px 20px;
+    background: linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.35)), url('{% static "images/investment-hero.jpg" %}') no-repeat center/cover;
+    color: #fff;
+    animation: fadeIn 1.5s ease-in;
+}
+.hero h1 { font-size: 3rem; margin-bottom: 15px; text-shadow: 2px 2px 10px rgba(0,0,0,0.5); }
+.hero p { font-size: 1.2rem; text-shadow: 1px 1px 8px rgba(0,0,0,0.4); }
+
+/* Investment Plans Section */
+.investment-container {
+    max-width: 1200px;
+    margin: 50px auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    justify-content: center;
+}
+
+/* Plan Card */
+.plan-card {
+    background: #fff;
+    padding: 30px;
+    border-radius: 20px;
+    width: 300px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    transition: transform 0.3s, box-shadow 0.3s;
+    opacity: 0;
+    transform: translateY(20px);
+}
+.plan-card.visible {
+    opacity: 1;
+    transform: translateY(0);
+    transition: transform 0.6s ease, opacity 0.6s ease;
+}
+
+.plan-card img {
+    width: 80px;
+    margin-bottom: 15px;
+    transition: transform 0.4s ease;
+}
+.plan-card:hover img { transform: scale(1.1); }
+
+.plan-card h3 { color: #007bff; margin-bottom: 10px; }
+.plan-card p { color: #555; line-height: 1.5; }
+
+/* CTA Button */
+.plan-btn {
+    display: inline-block;
+    padding: 10px 20px;
+    margin-top: 15px;
+    background: linear-gradient(45deg, #ff7f50, #ffb347);
+    color: white;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: transform 0.3s, background 0.3s;
+}
+.plan-btn:hover {
+    background: linear-gradient(45deg, #e0663c, #ff9f6c);
+    transform: scale(1.05);
+}
+
+/* Footer */
+footer {
+    background: linear-gradient(90deg, #007bff, #00c6ff);
+    color:white;
+    text-align:center;
+    padding:25px 0;
+    margin-top:50px;
+    font-weight: 500;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@media (max-width: 1000px) {
+    .investment-container { flex-direction: column; align-items: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav>
+    <div class="logo">Musab Bank</div>
+    <div class="links">
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'services' %}">Services</a>
+        <a href="{% url 'contact' %}">Contact</a>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero">
+    <h1>Investment Plans</h1>
+    <p>Grow your wealth safely with our trusted investment opportunities</p>
+</section>
+
+<!-- Investment Plans Section -->
+<div class="investment-container">
+    <div class="plan-card">
+        <img src="{% static 'images/investment1.png' %}" alt="Retirement Plan">
+        <h3>Retirement Plan</h3>
+        <p>Secure your future with long-term growth and guaranteed returns.</p>
+        <a href="{% url 'appointment' %}" class="plan-btn">Invest Now</a>
+    </div>
+
+    <div class="plan-card">
+        <img src="{% static 'images/investment2.png' %}" alt="High Yield Plan">
+        <h3>High Yield Plan</h3>
+        <p>Maximize your returns with short-term high yield investment options.</p>
+        <a href="{% url 'appointment' %}" class="plan-btn">Invest Now</a>
+    </div>
+
+    <div class="plan-card">
+        <img src="{% static 'images/investment3.png' %}" alt="Mutual Funds">
+        <h3>Mutual Funds</h3>
+        <p>Diversify your portfolio with professionally managed mutual funds.</p>
+        <a href="{% url 'appointment' %}" class="plan-btn">Invest Now</a>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer>
+    &copy; 2025 Musab Bank | All Rights Reserved
+</footer>
+
+<!-- Scroll Animation Script -->
+<script>
+const cards = document.querySelectorAll('.plan-card');
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if(entry.isIntersecting) {
+            entry.target.classList.add('visible');
+        }
+    });
+}, { threshold: 0.2 });
+
+cards.forEach(card => observer.observe(card));
+</script>
+
+</body>
+</html>

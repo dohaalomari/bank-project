@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Musab Bank | Modern Financial Solutions</title>
+    <link href="https://cdn.jsdelivr.net/npm/aos@3.0.0-beta.6/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Chase Bank Professional Color Palette - Core Brand Colors [citation:1][citation:3] */
+            --chase-blue: #005EB8; /* Primary brand blue [citation:1] */
+            --chase-blue-dark: #004A93;
+            --chase-blue-light: #117ACA; /* Secondary/logo blue [citation:3] */
+            --chase-black: #141414; /* Primary black [citation:1] */
+            --chase-gray-dark: #211E1E; /* Logo black [citation:3] */
+            --chase-gray: #333333;
+            --chase-gray-light: #F5F7FA;
+            --chase-white: #FFFFFF;
+            --chase-accent: #F0B429; /* Gold/Yellow for CTAs - complementary */
+            --chase-accent-dark: #D19B22;
+            --shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            --shadow-hover: 0 12px 35px rgba(0, 0, 0, 0.12);
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Montserrat', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--chase-white);
+            color: var(--chase-black);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        /* ====== ENHANCED PROFESSIONAL NAVBAR ====== */
+        nav {
+            background: var(--chase-white);
+            padding: 18px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+            border-bottom: 1px solid #eaeaea;
+        }
+        nav .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        nav .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--chase-blue);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 800;
+            font-size: 1.4rem;
+        }
+        nav .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--chase-black);
+            letter-spacing: -0.5px;
+        }
+        nav .logo span {
+            color: var(--chase-blue);
+        }
+        nav .links {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+        nav a {
+            color: var(--chase-gray);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        nav a:hover {
+            color: var(--chase-blue);
+        }
+        nav a.active {
+            color: var(--chase-blue);
+        }
+        nav a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--chase-blue);
+            border-radius: 2px;
+        }
+        .nav-btn {
+            padding: 10px 24px;
+            background: var(--chase-blue);
+            color: var(--chase-white);
+            border-radius: 50px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: 2px solid var(--chase-blue);
+        }
+        .nav-btn:hover {
+            background: var(--chase-blue-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+        #langBtn {
+            padding: 8px 16px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            font-weight: 600;
+            cursor: pointer;
+            background: var(--chase-white);
+            color: var(--chase-gray);
+            transition: 0.3s;
+        }
+        #langBtn:hover {
+            background: var(--chase-gray-light);
+        }
+        /* ====== HERO SECTION - CHASE STYLE ====== */
+        .hero {
+            padding: 140px 20px;
+            background: linear-gradient(135deg, rgba(0, 94, 184, 0.93) 0%, rgba(17, 122, 202, 0.95) 100%), url('https://images.unsplash.com/photo-1501167786227-4cba60f6d58f?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80') no-repeat center/cover;
+            color: var(--chase-white);
+            text-align: center;
+            position: relative;
+        }
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 25px;
+            font-weight: 800;
+            line-height: 1.2;
+            text-shadow: 2px 2px 15px rgba(0, 0, 0, 0.2);
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .hero p {
+            font-size: 1.4rem;
+            margin-bottom: 40px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            opacity: 0.95;
+        }
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .btn {
+            padding: 16px 38px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.05rem;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+        }
+        .btn-primary {
+            background: var(--chase-accent);
+            color: var(--chase-black);
+            border: 2px solid var(--chase-accent);
+        }
+        .btn-primary:hover {
+            background: var(--chase-accent-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+        .btn-secondary {
+            background: transparent;
+            color: var(--chase-white);
+            border: 2px solid var(--chase-white);
+        }
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-3px);
+        }
+        /* ====== KEY FEATURES (SERVICES) ====== */
+        .features {
+            padding: 100px 20px;
+            background: var(--chase-gray-light);
+        }
+        .section-title {
+            text-align: center;
+            font-size: 2.8rem;
+            color: var(--chase-black);
+            margin-bottom: 20px;
+            font-weight: 800;
+        }
+        .section-subtitle {
+            text-align: center;
+            color: var(--chase-gray);
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 60px;
+        }
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 35px;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+        .feature-card {
+            background: var(--chase-white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.4s ease;
+            border: 1px solid #eee;
+        }
+        .feature-card:hover {
+            transform: translateY(-12px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--chase-blue-light);
+        }
+        .feature-img {
+            height: 220px;
+            overflow: hidden;
+        }
+        .feature-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        .feature-card:hover .feature-img img {
+            transform: scale(1.05);
+        }
+        .feature-content {
+            padding: 30px;
+        }
+        .feature-content h3 {
+            color: var(--chase-black);
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .feature-icon {
+            color: var(--chase-blue);
+            font-size: 1.4rem;
+        }
+        .feature-content p {
+            color: var(--chase-gray);
+            margin-bottom: 25px;
+            font-size: 1rem;
+        }
+        .feature-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--chase-blue);
+            font-weight: 600;
+            text-decoration: none;
+            transition: gap 0.3s;
+        }
+        .feature-link:hover {
+            gap: 12px;
+            color: var(--chase-blue-dark);
+        }
+        /* ====== AI BANKING ASSISTANT SECTION ====== */
+        .ai-section {
+            padding: 100px 20px;
+            background: linear-gradient(to right, var(--chase-white) 50%, var(--chase-gray-light) 50%);
+        }
+        .ai-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        .ai-content h2 {
+            font-size: 2.8rem;
+            color: var(--chase-black);
+            margin-bottom: 25px;
+            font-weight: 800;
+        }
+        .ai-content p {
+            color: var(--chase-gray);
+            margin-bottom: 25px;
+            font-size: 1.1rem;
+        }
+        .ai-features-list {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+        .ai-features-list li {
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: var(--chase-gray);
+        }
+        .ai-features-list li i {
+            color: var(--chase-blue);
+            font-size: 1.2rem;
+        }
+        .ai-box {
+            background: var(--chase-white);
+            border-radius: 25px;
+            box-shadow: var(--shadow-hover);
+            overflow: hidden;
+            border: 1px solid #e0e0e0;
+        }
+        .ai-header {
+            background: var(--chase-blue);
+            color: var(--chase-white);
+            padding: 20px 30px;
+            font-weight: 700;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .ai-header i {
+            font-size: 1.5rem;
+        }
+        .ai-conversation {
+            padding: 25px;
+            min-height: 320px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .ai-message {
+            background: #f0f7ff;
+            padding: 18px 22px;
+            border-radius: 20px 20px 20px 5px;
+            max-width: 85%;
+            color: var(--chase-black);
+            align-self: flex-start;
+            border: 1px solid #d9e8ff;
+        }
+        .user-message {
+            background: var(--chase-blue);
+            color: white;
+            align-self: flex-end;
+            border-radius: 20px 20px 5px 20px;
+            border: none;
+        }
+        .ai-message strong {
+            color: var(--chase-blue);
+        }
+        /* ====== WHY CHOOSE US ====== */
+        .why-choose {
+            padding: 100px 20px;
+            background: var(--chase-white);
+        }
+        .reasons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .reason-card {
+            text-align: center;
+            padding: 40px 30px;
+            background: var(--chase-white);
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            border: 1px solid #eee;
+        }
+        .reason-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--chase-blue-light);
+        }
+        .reason-card i {
+            font-size: 3rem;
+            color: var(--chase-blue);
+            margin-bottom: 25px;
+        }
+        .reason-card h4 {
+            font-size: 1.5rem;
+            color: var(--chase-black);
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        .reason-card p {
+            color: var(--chase-gray);
+            font-size: 1rem;
+        }
+        /* ====== PRODUCTS SHOWCASE ====== */
+        .products {
+            padding: 100px 20px;
+            background: var(--chase-gray-light);
+        }
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .product-card {
+            background: var(--chase-white);
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            border-top: 5px solid var(--chase-blue);
+        }
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+        }
+        .product-card i {
+            font-size: 3rem;
+            color: var(--chase-blue);
+            margin-bottom: 25px;
+        }
+        .product-card h4 {
+            font-size: 1.5rem;
+            color: var(--chase-black);
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        .product-card p {
+            color: var(--chase-gray);
+            margin-bottom: 25px;
+        }
+        /* ====== GLOBAL TRANSFERS SECTION [citation:8] ====== */
+        .global-section {
+            padding: 100px 20px;
+            background: linear-gradient(rgba(0, 94, 184, 0.05), rgba(0, 94, 184, 0.05)), url('https://images.unsplash.com/photo-1553877522-43269d4ea984?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80') no-repeat center/cover;
+            text-align: center;
+            color: var(--chase-black);
+        }
+        .global-section h2 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            font-weight: 800;
+        }
+        .global-section p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 50px;
+            color: var(--chase-gray);
+        }
+        .global-features {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 40px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .global-feature {
+            flex: 1;
+            min-width: 250px;
+            max-width: 300px;
+            background: var(--chase-white);
+            padding: 35px 25px;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+        }
+        .global-feature i {
+            font-size: 2.5rem;
+            color: var(--chase-blue);
+            margin-bottom: 20px;
+        }
+        .global-feature h4 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: var(--chase-black);
+        }
+        /* ====== TESTIMONIALS ====== */
+        .testimonials {
+            padding: 100px 20px;
+            background: var(--chase-white);
+        }
+        .testimonial-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        .testimonial-card {
+            background: var(--chase-white);
+            padding: 35px 30px;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            border-left: 5px solid var(--chase-blue);
+        }
+        .testimonial-card p {
+            font-style: italic;
+            color: var(--chase-gray);
+            margin-bottom: 25px;
+            font-size: 1.05rem;
+        }
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .testimonial-author img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        .testimonial-author h5 {
+            color: var(--chase-black);
+            font-weight: 700;
+        }
+        .testimonial-author span {
+            color: var(--chase-gray);
+            font-size: 0.9rem;
+        }
+        /* ====== FOOTER ====== */
+        footer {
+            background: var(--chase-black);
+            color: var(--chase-white);
+            padding: 70px 20px 30px;
+        }
+        .footer-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 50px;
+        }
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+        .footer-logo span {
+            color: var(--chase-blue-light);
+        }
+        .footer-about p {
+            color: #aaa;
+            margin-bottom: 25px;
+            line-height: 1.7;
+        }
+        .footer-links h4, .footer-contact h4 {
+            font-size: 1.3rem;
+            margin-bottom: 25px;
+            color: var(--chase-white);
+        }
+        .footer-links ul, .footer-contact ul {
+            list-style: none;
+        }
+        .footer-links li, .footer-contact li {
+            margin-bottom: 15px;
+        }
+        .footer-links a, .footer-contact li {
+            color: #aaa;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .footer-links a:hover {
+            color: var(--chase-blue-light);
+        }
+        .footer-contact li i {
+            margin-right: 10px;
+            color: var(--chase-blue-light);
+            width: 20px;
+        }
+        .footer-bottom {
+            text-align: center;
+            padding-top: 40px;
+            margin-top: 40px;
+            border-top: 1px solid #333;
+            color: #888;
+            font-size: 0.95rem;
+        }
+        /* ====== RESPONSIVE ====== */
+        @media (max-width: 1100px) {
+            .ai-container { grid-template-columns: 1fr; }
+            .ai-section { background: var(--chase-gray-light); }
+            .hero h1 { font-size: 3rem; }
+        }
+        @media (max-width: 768px) {
+            nav { padding: 15px 20px; flex-wrap: wrap; }
+            nav .links { gap: 15px; margin-top: 15px; width: 100%; justify-content: center; }
+            .hero { padding: 100px 20px; }
+            .hero h1 { font-size: 2.5rem; }
+            .section-title { font-size: 2.2rem; }
+            .btn-container { flex-direction: column; align-items: center; }
+            .btn { width: 100%; max-width: 300px; }
+        }
+        /* ====== UTILITY ====== */
+        .text-blue { color: var(--chase-blue); }
+        .mt-30 { margin-top: 30px; }
+        .mb-30 { margin-bottom: 30px; }
+    </style>
+</head>
+<body>
+    <!-- ====== ENHANCED NAVBAR ====== -->
+    <nav>
+        <div class="logo-container">
+            <div class="logo-icon">M</div>
+            <div class="logo">Musab<span>Bank</span></div>
+        </div>
+        <div class="links">
+            <a href="{% url 'welcome' %}" class="active lang-text" data-en="welcome" data-ar="الرئيسية">welcome</a>
+            <a href="{% url 'services' %}" class="lang-text" data-en="Services" data-ar="الخدمات">Services</a>
+            <a href="{% url 'home' %}" class="lang-text" data-en="home" data-ar="الحساب">home</a>
+            <a href="{% url 'about' %}" class="lang-text" data-en="About" data-ar="من نحن">About</a>
+            <a href="{% url 'contact' %}" class="lang-text" data-en="Contact" data-ar="اتصل بنا">Contact</a>
+            <a href="{% url 'appointment' %}" class="nav-btn lang-text" data-en="Book Appointment" data-ar="حجز موعد">
+                <i class="fas fa-calendar-alt"></i> Book Appointment
+            </a>
+            <button id="langBtn">عربي</button>
+        </div>
+    </nav>
+
+    <!-- ====== HERO SECTION ====== -->
+    <section class="hero" data-aos="fade-up">
+        <h1 class="lang-text" data-en="Smart Banking, Built for Your Future" data-ar="خدمات مصرفية ذكية، مصممة لمستقبلك">Smart Banking, Built for Your Future</h1>
+        <p class="lang-text" data-en="Secure, innovative, and customer-focused financial solutions with award-winning digital banking." data-ar="حلول مالية آمنة، مبتكرة ومركزة على العميل مع خدمات مصرفية رقمية حائزة على جوائز.">Secure, innovative, and customer-focused financial solutions with award-winning digital banking.</p>
+        <div class="btn-container">
+            <a href="{% url 'signup' %}" class="btn btn-primary lang-text" data-en="Open an Account" data-ar="افتح حساب">
+                <i class="fas fa-plus-circle"></i> Open an Account
+            </a>
+            <a href="#ai-section" class="btn btn-secondary lang-text" data-en="Try AI Assistant" data-ar="جرب المساعد الذكي">
+                <i class="fas fa-robot"></i> Try AI Assistant
+            </a>
+        </div>
+    </section>
+
+    <!-- ====== KEY FEATURES / SERVICES ====== -->
+    <section class="features">
+        <h2 class="section-title lang-text" data-en="Our Banking Services" data-ar="خدماتنا المصرفية">Our Banking Services</h2>
+        <p class="section-subtitle lang-text" data-en="Comprehensive financial products designed for individuals and businesses." data-ar="منتجات مالية شاملة مصممة للأفراد والشركات.">Comprehensive financial products designed for individuals and businesses.</p>
+        <div class="features-grid">
+            <div class="feature-card" data-aos="fade-up" data-aos-delay="100">
+                <div class="feature-img">
+                    <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Digital Banking">
+                </div>
+                <div class="feature-content">
+                    <h3><i class="feature-icon fas fa-mobile-alt"></i> <span class="lang-text" data-en="Digital Banking" data-ar="الخدمات المصرفية الرقمية">Digital Banking</span></h3>
+                    <p class="lang-text" data-en="Full control of your finances 24/7 through our secure app and online platform. Pay bills, transfer funds, and manage cards instantly." data-ar="تحكم كامل في أموالك على مدار الساعة من خلال تطبيقنا الآمن والمنصة عبر الإنترنت. ادفع الفواتير، انقل الأموال، وادفع البطاقات على الفور.">Full control of your finances 24/7 through our secure app and online platform.</p>
+                    <a href="{% url 'digital' %}" class="feature-link lang-text"
+   data-en="Learn More" data-ar="اعرف المزيد">
+   Learn More <i class="fas fa-arrow-right"></i>
+</a>
+
+                </div>
+            </div>
+            <div class="feature-card" data-aos="fade-up" data-aos-delay="200">
+                <div class="feature-img">
+                    <img src="https://images.unsplash.com/photo-1550565118-3a14e8d0386f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Credit Cards">
+                </div>
+                <div class="feature-content">
+                    <h3><i class="feature-icon far fa-credit-card"></i> <span class="lang-text" data-en="Credit & Debit Cards" data-ar="بطاقات الائتمان والمدينة">Credit & Debit Cards</span></h3>
+                    <p class="lang-text" data-en="Choose from premium cards with rewards, cashback, and low rates. World-class security with instant fraud alerts." data-ar="اختر من بين البطاقات المميزة مع المكافآت، استرداد النقود، وأسعار فائدة منخفضة. أمان على مستوى عالمي مع تنبيهات فورية بالاحتيال.">Choose from premium cards with rewards, cashback, and low rates.</p>
+                    <a href="{% url 'credit_offer' %}" class="feature-link lang-text"
+   data-en="View Cards" data-ar="عرض البطاقات">
+   View Cards <i class="fas fa-arrow-right"></i>
+</a>
+
+                </div>
+            </div>
+            <div class="feature-card" data-aos="fade-up" data-aos-delay="300">
+                <div class="feature-img">
+                    <img src="https://images.unsplash.com/photo-1583753075960-4c0c58c32226?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Loans">
+                </div>
+                <div class="feature-content">
+                    <h3><i class="feature-icon fas fa-hand-holding-usd"></i> <span class="lang-text" data-en="Loans & Financing" data-ar="القروض والتمويل">Loans & Financing</span></h3>
+                    <p class="lang-text" data-en="Flexible personal, auto, home, and business loans with competitive rates. Fast approval and dedicated advisors." data-ar="قروض شخصية، وسيارات، ومنازل، وأعمال مرنة مع أسعار فائدة تنافسية. موافقة سريعة ومستشارون مخصصون.">Flexible personal, auto, home, and business loans with competitive rates.</p>
+                    <a href="{% url 'loan' %}" class="feature-link lang-text"
+   data-en="Learn More" data-ar="اعرف المزيد">
+   Learn More <i class="fas fa-arrow-right"></i>
+</a>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====== AI BANKING ASSISTANT SECTION [citation:2][citation:4][citation:9] ====== -->
+    <section id="ai-section" class="ai-section">
+        <div class="ai-container">
+            <div class="ai-content" data-aos="fade-right">
+                <h2 class="lang-text" data-en="Your AI Banking Assistant" data-ar="مساعدك المصرفي الذكي">Your AI Banking Assistant</h2>
+                <p class="lang-text" data-en="Experience the future of banking with our secure AI assistant, inspired by industry leaders like JPMorgan Chase's LLM Suite [citation:4]. Get instant answers, financial insights, and task automation." data-ar="اختبر مستقبل الخدمات المصرفية مع مساعدنا الذكي الآمن، مستوحى من رواد الصناعة مثل جنب مورغان تشيس. احصل على إجابات فورية، ورؤى مالية، وأتمتة للمهام.">Experience the future of banking with our secure AI assistant, inspired by industry leaders like JPMorgan Chase's LLM Suite [citation:4].</p>
+                <ul class="ai-features-list">
+                    <li><i class="fas fa-check-circle"></i> <span class="lang-text" data-en="24/7 instant support for account inquiries" data-ar="دعم فوري على مدار الساعة للاستفسارات عن الحسابات">24/7 instant support for account inquiries</span></li>
+                    <li><i class="fas fa-check-circle"></i> <span class="lang-text" data-en="Generate financial summaries and reports" data-ar="إنشاء ملخصات وتقارير مالية">Generate financial summaries and reports</span></li>
+                    <li><i class="fas fa-check-circle"></i> <span class="lang-text" data-en="Smart budgeting and savings advice" data-ar="نصائح ذكية للميزانية والادخار">Smart budgeting and savings advice</span></li>
+                    <li><i class="fas fa-check-circle"></i> <span class="lang-text" data-en="Secure & private – your data is protected" data-ar="آمن وخاص – بياناتك محمية">Secure & private – your data is protected</span></li>
+                </ul>
+               <a href="{% url 'chat' %}" class="btn btn-primary lang-text" data-en="Explore AI Features" data-ar="استكشف ميزات الذكاء الاصطناعي">
+    <i class="fas fa-robot"></i> Explore AI Features
+</a>
+            </div>
+            <div class="ai-box" data-aos="fade-left" data-aos-delay="200">
+                <div class="ai-header">
+                    <i class="fas fa-robot"></i>
+                    <span class="lang-text" data-en="Musab AI Assistant" data-ar="مساعد مساعد الذكي">Musab AI Assistant</span>
+                </div>
+                <div class="ai-conversation">
+                    <div class="ai-message">
+                        <strong class="lang-text" data-en="Hello! I'm your AI banking assistant." data-ar="مرحبًا! أنا مساعدك المصرفي الذكي.">Hello! I'm your AI banking assistant.</strong> <br>
+                        <span class="lang-text" data-en="How can I help you today? I can check your balance, explain services, or help with transfers." data-ar="كيف يمكنني مساعدتك اليوم؟ يمكنني التحقق من رصيدك، أو شرح الخدمات، أو المساعدة في التحويلات.">How can I help you today?</span>
+                    </div>
+                    <div class="ai-message user-message lang-text" data-en="Can you explain your savings account interest rates?" data-ar="هل يمكنك شرح أسعار الفائدة على حساب التوفير؟">Can you explain your savings account interest rates?</div>
+                    <div class="ai-message">
+                        <span class="lang-text" data-en="Our premium savings account offers a competitive 3.8% APY. Would you like me to compare it with other options or start an application?" data-ar="حساب التوفير المميز لدينا يوفر عائد سنوي تنافسي بنسبة 3.8٪. هل تريد أن أقارنه بخيارات أخرى أو أبدأ طلبًا؟">Our premium savings account offers a competitive <strong>3.8% APY</strong>.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====== WHY CHOOSE US ====== -->
+    <section class="why-choose">
+        <h2 class="section-title lang-text" data-en="Why Choose Musab Bank?" data-ar="لماذا تختار بنك مساعد؟">Why Choose Musab Bank?</h2>
+        <p class="section-subtitle lang-text" data-en="We combine trust and innovation to deliver exceptional financial value." data-ar="نجمع بين الثقة والابتكار لتقديم قيمة مالية استثنائية.">We combine trust and innovation to deliver exceptional financial value.</p>
+        <div class="reasons-grid">
+            <div class="reason-card" data-aos="flip-left" data-aos-delay="100">
+                <i class="fas fa-shield-alt"></i>
+                <h4 class="lang-text" data-en="Top-Tier Security" data-ar="أمن من الدرجة الأولى">Top-Tier Security</h4>
+                <p class="lang-text" data-en="Bank-level encryption, biometric login, and real-time fraud monitoring keep your assets safe." data-ar="التشفير على مستوى البنوك، تسجيل الدخول البيومتري، ومراقبة الاحتيال في الوقت الحقيقي تحافظ على أمان أصولك.">Bank-level encryption, biometric login, and real-time fraud monitoring.</p>
+            </div>
+            <div class="reason-card" data-aos="flip-left" data-aos-delay="200">
+                <i class="fas fa-bolt"></i>
+                <h4 class="lang-text" data-en="Fast Digital Onboarding" data-ar="الانضمام الرقمي السريع">Fast Digital Onboarding</h4>
+                <p class="lang-text" data-en="Open an account in minutes, not days. Fully digital process with instant verification." data-ar="افتح حسابًا في دقائق، وليس أيامًا. عملية رقمية بالكامل مع التحقق الفوري.">Open an account in minutes, not days. Fully digital process.</p>
+            </div>
+            <div class="reason-card" data-aos="flip-left" data-aos-delay="300">
+                <i class="fas fa-headset"></i>
+                <h4 class="lang-text" data-en="Award-Winning Support" data-ar="دعم حائز على جوائز">Award-Winning Support</h4>
+                <p class="lang-text" data-en="24/7 customer service via chat, phone, and branch. Dedicated relationship managers for premium clients." data-ar="خدمة عملاء على مدار الساعة عبر الدردشة والهاتف والفرع. مدراء علاقات مخصصون للعملاء المميزين.">24/7 customer service via chat, phone, and branch.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====== PRODUCTS SHOWCASE ====== -->
+    <section class="products">
+    <h2 class="section-title lang-text" data-en="Popular Products" data-ar="المنتجات الشائعة">
+        Popular Products
+    </h2>
+    <p class="section-subtitle lang-text"
+       data-en="Explore our most sought-after financial solutions."
+       data-ar="استكشف حلولنا المالية الأكثر طلبًا.">
+       Explore our most sought-after financial solutions.
+    </p>
+
+    <div class="products-grid">
+
+        <!-- Premium Checking -->
+        <div class="product-card" data-aos="zoom-in" data-aos-delay="100">
+            <i class="fas fa-university"></i>
+            <h4 class="lang-text" data-en="Premium Checking" data-ar="الحساب الجاري المميز">
+                Premium Checking
+            </h4>
+            <p class="lang-text"
+               data-en="No monthly fees, unlimited transactions, and complimentary debit card."
+               data-ar="بدون رسوم شهرية، معاملات غير محدودة، وبطاقة مدينة مجانية.">
+               No monthly fees, unlimited transactions, and complimentary debit card.
+            </p>
+            <a href="{% url 'checking' %}" class="btn btn-primary lang-text"
+               data-en="Open Account" data-ar="افتح حساب">
+               Open Account
+            </a>
+        </div>
+
+        <!-- High-Yield Savings -->
+        <div class="product-card" data-aos="zoom-in" data-aos-delay="200">
+            <i class="fas fa-piggy-bank"></i>
+            <h4 class="lang-text" data-en="High-Yield Savings" data-ar="توفير بعائد مرتفع">
+                High-Yield Savings
+            </h4>
+            <p class="lang-text"
+               data-en="Grow your savings with industry-leading interest rates and no minimum balance."
+               data-ar="انمو مدخراتك بأسعار فائدة رائدة في الصناعة وبدون حد أدنى للرصيد.">
+               Grow your savings with industry-leading interest rates.
+            </p>
+            <a href="{% url 'savings' %}" class="btn btn-primary lang-text"
+               data-en="Start Saving" data-ar="ابدأ التوفير">
+               Start Saving
+            </a>
+        </div>
+
+        <!-- Travel Rewards Card -->
+        <div class="product-card" data-aos="zoom-in" data-aos-delay="300">
+            <i class="fas fa-plane-departure"></i>
+            <h4 class="lang-text" data-en="Travel Rewards Card" data-ar="بطاقة مكافآت السفر">
+                Travel Rewards Card
+            </h4>
+            <p class="lang-text"
+               data-en="Earn miles on every purchase, with no foreign transaction fees and travel insurance."
+               data-ar="اربح أميالًا على كل عملية شراء، بدون رسوم على المعاملات الأجنبية وتأمين سفر.">
+               Earn miles on every purchase, with no foreign transaction fees.
+            </p>
+            <a href="{% url 'travel_card' %}" class="btn btn-primary lang-text"
+               data-en="Apply Now" data-ar="قدم الآن">
+               Apply Now
+            </a>
+        </div>
+
+    </div>
+</section>
+
+
+    <!-- ====== GLOBAL TRANSFERS SECTION [citation:8] ====== -->
+    <section class="global-section">
+        <div data-aos="fade-up">
+            <h2 class="lang-text" data-en="Global Money Transfers" data-ar="التحويلات المالية العالمية">Global Money Transfers</h2>
+            <p class="lang-text" data-en="Send money securely to family, friends, or businesses in over 90 countries with competitive exchange rates [citation:8]." data-ar="أرسل الأموال بأمان إلى العائلة أو الأصدقاء أو الشركات في أكثر من 90 دولة بأسعار صرف تنافسية.">Send money securely to family, friends, or businesses in over 90 countries [citation:8].</p>
+        </div>
+        <div class="global-features">
+            <div class="global-feature" data-aos="fade-up" data-aos-delay="100">
+                <i class="fas fa-globe-americas"></i>
+                <h4 class="lang-text" data-en="Global Reach" data-ar="وصول عالمي">Global Reach</h4>
+                <p class="lang-text" data-en="Transfer to 90+ countries with multiple currency options [citation:8]." data-ar="حول إلى أكثر من 90 دولة مع خيارات عملات متعددة.">Transfer to 90+ countries with multiple currency options.</p>
+            </div>
+            <div class="global-feature" data-aos="fade-up" data-aos-delay="200">
+                <i class="fas fa-lock"></i>
+                <h4 class="lang-text" data-en="Secure & Encrypted" data-ar="آمن ومشفر">Secure & Encrypted</h4>
+                <p class="lang-text" data-en="Your data is encrypted to ensure personal information stays confidential [citation:8]." data-ar="يتم تشفير بياناتك لضمان بقاء المعلومات الشخصية سرية.">Your data is encrypted to ensure personal information stays confidential.</p>
+            </div>
+            <div class="global-feature" data-aos="fade-up" data-aos-delay="300">
+                <i class="fas fa-bolt"></i>
+                <h4 class="lang-text" data-en="Fast & Convenient" data-ar="سريع ومريح">Fast & Convenient</h4>
+                <p class="lang-text" data-en="Send one-time, future-dated, or repeating transfers from our app or website [citation:8]." data-ar="أرسل تحويلات لمرة واحدة، أو مؤجلة، أو متكررة من تطبيقنا أو موقعنا.">Send one-time, future-dated, or repeating transfers from our app.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====== TESTIMONIALS ====== -->
+    <section class="testimonials">
+        <h2 class="section-title lang-text" data-en="What Our Clients Say" data-ar="ماذا يقول عملاؤنا">What Our Clients Say</h2>
+        <p class="section-subtitle lang-text" data-en="Trusted by thousands of individuals and businesses worldwide." data-ar="موثوق به من قبل الآلاف من الأفراد والشركات في جميع أنحاء العالم.">Trusted by thousands of individuals and businesses worldwide.</p>
+        <div class="testimonial-container">
+            <div class="testimonial-card" data-aos="fade-up" data-aos-delay="100">
+                <p class="lang-text" data-en="“Switching to Musab Bank was the best financial decision I made. Their app is intuitive, and the AI assistant helped me save 15% more this year.”" data-ar="“كان التحول إلى بنك مساعد أفضل قرار مالي اتخذته. تطبيقهم بديهي، وساعدني المساعد الذكي على توفير 15٪ أكثر هذا العام.”">“Switching to Musab Bank was the best financial decision I made. Their app is intuitive, and the AI assistant helped me save 15% more this year.”</p>
+                <div class="testimonial-author">
+                    <img src="" alt="musab ">
+                    <div>
+                        <h5> musab</h5>
+                        <span class="lang-text" data-en="Business Owner" data-ar="صاحب عمل">Business Owner</span>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card" data-aos="fade-up" data-aos-delay="200">
+                <p class="lang-text" data-en="“The global transfer service is incredibly fast and saved me so much time and money compared to traditional banks. Highly recommended!”" data-ar="“خدمة التحويل العالمية سريعة بشكل لا يصدق ووفرت لي الكثير من الوقت والمال مقارنة بالبنوك التقليدية. موصى به بشدة!”">“The global transfer service is incredibly fast and saved me so much time and money compared to traditional banks. Highly recommended!”</p>
+                <div class="testimonial-author">
+                    <img src="" alt="Doha ">
+                    <div>
+                        <h5>doha</h5>
+                        <span class="lang-text" data-en="Freelancer" data-ar="مستقلة">Freelancer</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====== FOOTER ====== -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-about">
+                <div class="footer-logo">Musab<span>Bank</span></div>
+                <p class="lang-text" data-en="A modern financial institution providing secure, innovative, and customer-centric banking solutions for a global audience." data-ar="مؤسسة مالية حديثة تقدم حلولًا مصرفية آمنة ومبتكرة وتركز على العميل لجمهور عالمي.">A modern financial institution providing secure, innovative banking solutions.</p>
+            </div>
+            <div class="footer-links">
+                <h4 class="lang-text" data-en="Quick Links" data-ar="روابط سريعة">Quick Links</h4>
+                <ul>
+                    <li><a href="#" class="lang-text" data-en="Personal Banking" data-ar="الخدمات المصرفية الشخصية">Personal Banking</a></li>
+                    <li><a href="#" class="lang-text" data-en="Business Banking" data-ar="الخدمات المصرفية للشركات">Business Banking</a></li>
+                    <li><a href="#" class="lang-text" data-en="Investments" data-ar="الاستثمارات">Investments</a></li>
+                    <li><a href="#" class="lang-text" data-en="Mortgages" data-ar="الرهون العقارية">Mortgages</a></li>
+                    <li><a href="{% url 'schedule' %}" class="lang-text" data-en="Book Appointment" data-ar="حجز موعد">Book Appointment</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h4 class="lang-text" data-en="Contact Us" data-ar="اتصل بنا">Contact Us</h4>
+                <ul>
+                    <li><i class="fas fa-phone-alt"></i> <span class="lang-text" data-en="Call: 806-577-8739" data-ar="اتصل: 806-577-8739">Call: 806-577-8739</span></li>
+                    <li><i class="fas fa-envelope"></i> support@musabbank.com</li>
+                    <li><i class="fas fa-map-marker-alt"></i> <span class="lang-text" data-en="CHICAGO , ILINOIS, USA" data-ar="شيكاغو ,الينوي ,الولايات المتحدة الاميريكية"> CHICAGO , ILINOIS, USA</span></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2025 Musab Bank. <span class="lang-text" data-en="All rights reserved. Member FDIC." data-ar="جميع الحقوق محفوظة. عضو في مؤسسة تأمين الودائع الفيدرالية.">All rights reserved.</span>
+        </div>
+    </footer>
+
+    <!-- ====== SCRIPTS ====== -->
+    <script src="https://cdn.jsdelivr.net/npm/aos@3.0.0-beta.6/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1000, once: true, offset: 100 });
+
+        // Language Switcher
+        let currentLang = 'en';
+        const langBtn = document.getElementById('langBtn');
+        const rtlElements = document.querySelectorAll('.lang-text');
+        langBtn.addEventListener('click', () => {
+            currentLang = currentLang === 'en' ? 'ar' : 'en';
+            langBtn.textContent = currentLang === 'en' ? 'عربي' : 'English';
+            document.body.classList.toggle('rtl', currentLang === 'ar');
+            rtlElements.forEach(el => {
+                if(el.hasAttribute(`data-${currentLang}`)) {
+                    el.textContent = el.getAttribute(`data-${currentLang}`);
+                }
+            });
+        });
+
+        // AI Chat Simulation (Simplified)
+        document.querySelectorAll('.quick-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const question = this.textContent;
+                const aiBox = document.querySelector('.ai-conversation');
+                const userMsg = document.createElement('div');
+                userMsg.className = 'ai-message user-message';
+                userMsg.textContent = question;
+                aiBox.appendChild(userMsg);
+
+                setTimeout(() => {
+                    const botMsg = document.createElement('div');
+                    botMsg.className = 'ai-message';
+                    botMsg.innerHTML = `<strong>AI Assistant:</strong> I can help with "${question}". For detailed assistance, please visit our <a href="#" style="color: var(--chase-blue); font-weight:600;">support page</a> or call 806-577-8739.`;
+                    aiBox.appendChild(botMsg);
+                    aiBox.scrollTop = aiBox.scrollHeight;
+                }, 800);
+            });
+        });
+    </script>
+</body>
+</html>

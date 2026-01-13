@@ -1,0 +1,62 @@
+{% load static %}
+
+<style>
+/* ===== GLOBAL NAVBAR ===== */
+.main-navbar {
+    background: linear-gradient(90deg, #007bff, #00c6ff);
+    padding: 14px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.main-navbar .logo {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 1px;
+    text-decoration: none;
+}
+
+.main-navbar .nav-links {
+    display: flex;
+    gap: 15px;
+}
+
+.main-navbar button.logout-btn {
+    background: #ff4b5c;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.main-navbar button.logout-btn:hover {
+    background: #e03a4d;
+}
+
+/* Hide navbar completely on auth pages if needed */
+body.no-navbar .main-navbar {
+    display: none;
+}
+</style>
+
+<header class="main-navbar">
+    <a href="{% url 'Welcome' %}" class="logo">Musab Bank</a>
+
+    {% if user.is_authenticated %}
+    <nav class="nav-links">
+        <form method="post" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit" class="logout-btn">Logout</button>
+        </form>
+    </nav>
+    {% endif %}
+</header>

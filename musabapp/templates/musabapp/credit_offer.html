@@ -1,0 +1,839 @@
+{% extends 'musabapp/base.html' %}
+{% load static %}
+{% block title %}Our Services | Musab Bank{% endblock %}
+
+{% block content %}
+
+<style>
+:root {
+    /* Chase Bank Professional Color Scheme */
+    --chase-blue: #005EB8;
+    --chase-blue-dark: #004A93;
+    --chase-blue-light: #117ACA;
+    --chase-black: #141414;
+    --chase-gray-dark: #211E1E;
+    --chase-gray: #333333;
+    --chase-gray-light: #F5F7FA;
+    --chase-white: #FFFFFF;
+    --chase-accent: #F0B429;
+    --chase-accent-dark: #D19B22;
+    --shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    --shadow-hover: 0 12px 35px rgba(0, 0, 0, 0.12);
+    --border-radius: 20px;
+    --transition: all 0.3s ease;
+}
+
+body {
+    font-family: 'Montserrat', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--chase-gray-light);
+    color: var(--chase-black);
+    line-height: 1.6;
+}
+
+/* ====== SERVICES HERO ====== */
+.services-hero {
+    background: linear-gradient(135deg, rgba(0, 94, 184, 0.93) 0%, rgba(17, 122, 202, 0.95) 100%), 
+                url('{% static "images/services-hero.jpg" %}') center/cover;
+    padding: 140px 20px;
+    text-align: center;
+    color: var(--chase-white);
+    position: relative;
+    overflow: hidden;
+}
+
+.services-hero h1 {
+    font-size: 3.5rem;
+    font-weight: 800;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 15px rgba(0, 0, 0, 0.2);
+}
+
+.services-hero p {
+    font-size: 1.4rem;
+    color: rgba(255, 255, 255, 0.95);
+    max-width: 700px;
+    margin: 0 auto 40px;
+    font-weight: 500;
+}
+
+.hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+    flex-wrap: wrap;
+    margin-top: 60px;
+}
+
+.stat-item {
+    text-align: center;
+}
+
+.stat-number {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--chase-accent);
+    display: block;
+    margin-bottom: 10px;
+}
+
+.stat-label {
+    font-size: 1.1rem;
+    color: rgba(255, 255, 255, 0.85);
+    font-weight: 500;
+}
+
+/* ====== SERVICES CONTAINER ====== */
+.services-container {
+    max-width: 1300px;
+    margin: 80px auto;
+    padding: 0 25px;
+}
+
+/* ====== SECTION HEADER ====== */
+.section-header {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.section-header h2 {
+    font-size: 2.8rem;
+    color: var(--chase-black);
+    margin-bottom: 20px;
+    font-weight: 800;
+}
+
+.section-header p {
+    color: var(--chase-gray);
+    font-size: 1.2rem;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+/* ====== SERVICES GRID ====== */
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 40px;
+    margin-bottom: 100px;
+}
+
+.service-card {
+    background: var(--chase-white);
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    border: 1px solid #eee;
+    transition: var(--transition);
+    position: relative;
+}
+
+.service-card:hover {
+    transform: translateY(-12px);
+    box-shadow: var(--shadow-hover);
+    border-color: var(--chase-blue-light);
+}
+
+.service-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background: linear-gradient(90deg, var(--chase-blue), var(--chase-accent));
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+}
+
+.service-card:hover::before {
+    transform: scaleX(1);
+}
+
+.service-image {
+    height: 220px;
+    overflow: hidden;
+}
+
+.service-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.service-card:hover .service-image img {
+    transform: scale(1.05);
+}
+
+.service-content {
+    padding: 35px 30px;
+}
+
+.service-content h3 {
+    font-size: 1.6rem;
+    color: var(--chase-black);
+    margin-bottom: 15px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.service-content h3 i {
+    color: var(--chase-blue);
+    font-size: 1.4rem;
+}
+
+.service-content p {
+    color: var(--chase-gray);
+    margin-bottom: 25px;
+    line-height: 1.7;
+}
+
+/* ====== SERVICE FEATURES ====== */
+.service-features {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 30px;
+}
+
+.feature-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--chase-gray);
+    font-size: 0.95rem;
+}
+
+.feature-item i {
+    color: var(--chase-blue);
+    font-size: 0.9rem;
+}
+
+/* ====== SERVICE BUTTONS ====== */
+.service-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.service-btn {
+    padding: 12px 24px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: var(--transition);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 2px solid transparent;
+}
+
+.btn-primary {
+    background: var(--chase-blue);
+    color: var(--chase-white);
+}
+
+.btn-primary:hover {
+    background: var(--chase-blue-dark);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 94, 184, 0.2);
+}
+
+.btn-secondary {
+    background: transparent;
+    color: var(--chase-blue);
+    border-color: var(--chase-blue);
+}
+
+.btn-secondary:hover {
+    background: var(--chase-blue);
+    color: var(--chase-white);
+    transform: translateY(-3px);
+}
+
+/* ====== SPECIAL OFFERS ====== */
+.offers-section {
+    background: linear-gradient(135deg, #f8fafc 0%, #ffffff 100%);
+    border-radius: var(--border-radius);
+    padding: 80px 40px;
+    margin-bottom: 80px;
+    text-align: center;
+}
+
+.offers-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: 50px auto 0;
+}
+
+.offer-card {
+    background: var(--chase-white);
+    border-radius: var(--border-radius);
+    padding: 40px 30px;
+    box-shadow: var(--shadow);
+    border: 2px solid var(--chase-accent);
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+}
+
+.offer-card::before {
+    content: 'LIMITED OFFER';
+    position: absolute;
+    top: 20px;
+    right: -30px;
+    background: var(--chase-accent);
+    color: var(--chase-black);
+    padding: 6px 30px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    transform: rotate(45deg);
+}
+
+.offer-card:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--shadow-hover);
+}
+
+.offer-icon {
+    width: 80px;
+    height: 80px;
+    background: var(--chase-blue);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 25px;
+    color: white;
+    font-size: 2rem;
+}
+
+.offer-card h3 {
+    font-size: 1.5rem;
+    color: var(--chase-black);
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+.offer-card .price {
+    font-size: 2.5rem;
+    color: var(--chase-blue);
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+.offer-card .period {
+    color: var(--chase-gray);
+    font-size: 0.9rem;
+    margin-bottom: 25px;
+}
+
+.offer-features {
+    list-style: none;
+    margin-bottom: 30px;
+    text-align: left;
+}
+
+.offer-features li {
+    padding: 8px 0;
+    border-bottom: 1px solid #f0f0f0;
+    color: var(--chase-gray);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.offer-features li i {
+    color: var(--chase-blue);
+}
+
+/* ====== CTA SECTION ====== */
+.cta-section {
+    background: linear-gradient(135deg, var(--chase-blue) 0%, var(--chase-blue-dark) 100%);
+    border-radius: var(--border-radius);
+    padding: 80px 40px;
+    text-align: center;
+    color: var(--chase-white);
+}
+
+.cta-section h2 {
+    font-size: 2.8rem;
+    margin-bottom: 20px;
+    font-weight: 800;
+}
+
+.cta-section p {
+    font-size: 1.2rem;
+    opacity: 0.9;
+    max-width: 700px;
+    margin: 0 auto 40px;
+}
+
+.cta-buttons {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.cta-btn {
+    padding: 18px 38px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.1rem;
+    transition: var(--transition);
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.cta-btn-primary {
+    background: var(--chase-accent);
+    color: var(--chase-black);
+    border: 2px solid var(--chase-accent);
+}
+
+.cta-btn-primary:hover {
+    background: var(--chase-accent-dark);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+.cta-btn-secondary {
+    background: transparent;
+    color: var(--chase-white);
+    border: 2px solid var(--chase-white);
+}
+
+.cta-btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateY(-3px);
+}
+
+/* ====== RESPONSIVE ====== */
+@media (max-width: 1024px) {
+    .services-grid {
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+    }
+}
+
+@media (max-width: 768px) {
+    .services-hero {
+        padding: 100px 20px;
+    }
+    
+    .services-hero h1 {
+        font-size: 2.8rem;
+    }
+    
+    .hero-stats {
+        gap: 30px;
+    }
+    
+    .stat-number {
+        font-size: 2rem;
+    }
+    
+    .section-header h2 {
+        font-size: 2.2rem;
+    }
+    
+    .service-actions {
+        flex-direction: column;
+    }
+    
+    .service-btn {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .cta-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .cta-btn {
+        width: 100%;
+        max-width: 300px;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .services-hero h1 {
+        font-size: 2.2rem;
+    }
+    
+    .services-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .offers-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .cta-section {
+        padding: 60px 25px;
+    }
+    
+    .cta-section h2 {
+        font-size: 2rem;
+    }
+}
+</style>
+
+<!-- ====== SERVICES HERO ====== -->
+<section class="services-hero">
+    <h1>Comprehensive Banking Solutions</h1>
+    <p>Innovative financial services designed to empower your financial journey with security, convenience, and expert support</p>
+    
+    <div class="hero-stats">
+        <div class="stat-item">
+            <span class="stat-number">50K+</span>
+            <span class="stat-label">Satisfied Customers</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-number">24/7</span>
+            <span class="stat-label">Customer Support</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-number">99.9%</span>
+            <span class="stat-label">Uptime Guarantee</span>
+        </div>
+    </div>
+</section>
+
+<div class="services-container">
+    
+    <!-- ====== CORE BANKING SERVICES ====== -->
+    <div class="section-header">
+        <h2>Core Banking Services</h2>
+        <p>Explore our comprehensive range of professional banking solutions tailored for individuals and businesses</p>
+    </div>
+    
+    <div class="services-grid">
+        <!-- Digital Banking -->
+        <div class="service-card">
+            <div class="service-image">
+                <img src="{% static 'images/digital-banking.jpg' %}" alt="Digital Banking">
+            </div>
+            <div class="service-content">
+                <h3><i class="fas fa-mobile-alt"></i> Digital Banking</h3>
+                <p>Access your accounts 24/7 through our award-winning mobile app and secure online banking platform with full transaction capabilities.</p>
+                
+                <div class="service-features">
+                    <div class="feature-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Mobile Banking App</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Online Bill Payment</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Instant Transfers</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Real-time Notifications</span>
+                    </div>
+                </div>
+                
+                <div class="service-actions">
+                    <a href="{% url 'signup' %}" class="service-btn btn-primary">
+                        <i class="fas fa-download"></i> Get Mobile App
+                    </a>
+                    <a href="#" class="service-btn btn-secondary">
+                        <i class="fas fa-play-circle"></i> Watch Demo
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Savings Accounts -->
+        <div class="service-card">
+            <div class="service-image">
+                <img src="{% static 'images/savings-accounts.jpg' %}" alt="Savings Accounts">
+            </div>
+            <div class="service-content">
+                <h3><i class="fas fa-piggy-bank"></i> Savings Accounts</h3>
+                <p>Grow your wealth with high-yield savings accounts offering competitive interest rates and zero maintenance fees.</p>
+                
+                <div class="service-features">
+                    <div class="feature-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>High Interest Rates (Up to 4.5% APY)</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>No Minimum Balance</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Automatic Savings Plans</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Compound Interest Daily</span>
+                    </div>
+                </div>
+                
+                <div class="service-actions">
+                    <a href="{% url 'signup' %}" class="service-btn btn-primary">
+                        <i class="fas fa-plus-circle"></i> Open Account
+                    </a>
+                    <a href="#" class="service-btn btn-secondary">
+                        <i class="fas fa-calculator"></i> Calculate Returns
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Credit Cards -->
+        <div class="service-card">
+            <div class="service-image">
+                <img src="{% static 'images/credit-cards.jpg' %}" alt="Credit Cards">
+            </div>
+            <div class="service-content">
+                <h3><i class="fas fa-credit-card"></i> Premium Credit Cards</h3>
+                <p>Choose from our range of credit cards with generous rewards programs, cashback offers, and exclusive travel benefits.</p>
+                
+                <div class="service-features">
+                    <div class="feature-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Up to 5% Cashback</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Travel Rewards & Miles</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Zero Annual Fee Options</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Purchase Protection</span>
+                    </div>
+                </div>
+                
+                <div class="service-actions">
+                    <a href="#" class="service-btn btn-primary">
+                        <i class="fas fa-file-alt"></i> Apply Now
+                    </a>
+                    <a href="#" class="service-btn btn-secondary">
+                        <i class="fas fa-search"></i> Compare Cards
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Loans & Financing -->
+        <div class="service-card">
+            <div class="service-image">
+                <img src="{% static 'images/loans-financing.jpg' %}" alt="Loans & Financing">
+            </div>
+            <div class="service-content">
+                <h3><i class="fas fa-hand-holding-usd"></i> Loans & Financing</h3>
+                <p>Flexible loan solutions for personal, mortgage, auto, and business needs with competitive rates and fast approval.</p>
+                
+                <div class="service-features">
+                    <div class="feature-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Personal Loans from 5.9% APR</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Mortgage Solutions</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Business Financing</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Fast Online Approval</span>
+                    </div>
+                </div>
+                
+                <div class="service-actions">
+                    <a href="#" class="service-btn btn-primary">
+                        <i class="fas fa-calculator"></i> Calculate Loan
+                    </a>
+                    <a href="#" class="service-btn btn-secondary">
+                        <i class="fas fa-check-circle"></i> Apply Online
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Investment Services -->
+        <div class="service-card">
+            <div class="service-image">
+                <img src="{% static 'images/investment-services.jpg' %}" alt="Investment Services">
+            </div>
+            <div class="service-content">
+                <h3><i class="fas fa-chart-line"></i> Investment Services</h3>
+                <p>Grow your wealth with expert investment advice, diverse portfolio options, and secure investment platforms.</p>
+                
+                <div class="service-features">
+                    <div class="feature-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Personalized Investment Plans</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Retirement Planning</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Wealth Management</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Tax-efficient Strategies</span>
+                    </div>
+                </div>
+                
+                <div class="service-actions">
+                    <a href="#" class="service-btn btn-primary">
+                        <i class="fas fa-user-tie"></i> Meet Advisor
+                    </a>
+                    <a href="#" class="service-btn btn-secondary">
+                        <i class="fas fa-chart-pie"></i> View Plans
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Global Transfers -->
+        <div class="service-card">
+            <div class="service-image">
+                <img src="{% static 'images/global-transfers.jpg' %}" alt="Global Transfers">
+            </div>
+            <div class="service-content">
+                <h3><i class="fas fa-globe-americas"></i> Global Money Transfers</h3>
+                <p>Send money securely to over 90 countries with competitive exchange rates, low fees, and fast processing.</p>
+                
+                <div class="service-features">
+                    <div class="feature-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Transfer to 90+ Countries</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Low Transfer Fees</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Real-time Exchange Rates</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Track Transfers 24/7</span>
+                    </div>
+                </div>
+                
+                <div class="service-actions">
+                    <a href="#" class="service-btn btn-primary">
+                        <i class="fas fa-exchange-alt"></i> Send Money
+                    </a>
+                    <a href="#" class="service-btn btn-secondary">
+                        <i class="fas fa-percentage"></i> Check Rates
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- ====== SPECIAL OFFERS ====== -->
+    <div class="section-header">
+        <h2>Special Offers & Promotions</h2>
+        <p>Take advantage of our limited-time offers and exclusive promotions</p>
+    </div>
+    
+    <div class="offers-section">
+        <div class="offers-grid">
+            <!-- Offer 1 -->
+            <div class="offer-card">
+                <div class="offer-icon">
+                    <i class="fas fa-credit-card"></i>
+                </div>
+                <h3>Premium Credit Card</h3>
+                <div class="price">0% APR</div>
+                <div class="period">For 18 Months</div>
+                <ul class="offer-features">
+                    <li><i class="fas fa-check"></i> No annual fee for first year</li>
+                    <li><i class="fas fa-check"></i> 5% cashback on all purchases</li>
+                    <li><i class="fas fa-check"></i> $200 welcome bonus</li>
+                    <li><i class="fas fa-check"></i> Travel insurance included</li>
+                </ul>
+                <a href="#" class="service-btn btn-primary" style="width: 100%;">
+                    <i class="fas fa-bolt"></i> Apply Now
+                </a>
+            </div>
+            
+            <!-- Offer 2 -->
+            <div class="offer-card">
+                <div class="offer-icon">
+                    <i class="fas fa-home"></i>
+                </div>
+                <h3>Mortgage Special</h3>
+                <div class="price">3.99%</div>
+                <div class="period">Fixed Rate Mortgage</div>
+                <ul class="offer-features">
+                    <li><i class="fas fa-check"></i> Low fixed interest rate</li>
+                    <li><i class="fas fa-check"></i> No closing costs</li>
+                    <li><i class="fas fa-check"></i> Fast approval process</li>
+                    <li><i class="fas fa-check"></i> Flexible repayment terms</li>
+                </ul>
+                <a href="#" class="service-btn btn-primary" style="width: 100%;">
+                    <i class="fas fa-calculator"></i> Calculate Mortgage
+                </a>
+            </div>
+            
+            <!-- Offer 3 -->
+            <div class="offer-card">
+                <div class="offer-icon">
+                    <i class="fas fa-university"></i>
+                </div>
+                <h3>Business Banking</h3>
+                <div class="price">Free</div>
+                <div class="period">For 12 Months</div>
+                <ul class="offer-features">
+                    <li><i class="fas fa-check"></i> No monthly fees</li>
+                    <li><i class="fas fa-check"></i> Unlimited transactions</li>
+                    <li><i class="fas fa-check"></i> Free merchant services</li>
+                    <li><i class="fas fa-check"></i> Dedicated business advisor</li>
+                </ul>
+                <a href="#" class="service-btn btn-primary" style="width: 100%;">
+                    <i class="fas fa-building"></i> Open Business Account
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- ====== CTA SECTION ====== -->
+    <div class="cta-section">
+        <h2>Ready to Get Started?</h2>
+        <p>Join thousands of satisfied customers who trust Musab Bank for their financial needs. Experience premium banking today.</p>
+        <div class="cta-buttons">
+            <a href="{% url 'signup' %}" class="cta-btn cta-btn-primary">
+                <i class="fas fa-user-plus"></i> Open an Account
+            </a>
+            <a href="{% url 'appointment' %}" class="cta-btn cta-btn-secondary">
+                <i class="fas fa-calendar-alt"></i> Book Free Consultation
+            </a>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

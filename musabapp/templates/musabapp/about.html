@@ -1,0 +1,1090 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us - Musab Bank</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- FontAwesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+:root {
+    --primary-blue: #007bff;
+    --dark-blue: #0056b3;
+    --light-blue: #e6f2ff;
+    --gradient-blue: linear-gradient(135deg, #007bff, #00c6ff);
+    --gradient-dark: linear-gradient(135deg, #0056b3, #0088cc);
+    --success: #28a745;
+    --warning: #ffc107;
+    --danger: #dc3545;
+    --gray-100: #f8f9fa;
+    --gray-200: #e9ecef;
+    --gray-300: #dee2e6;
+    --gray-600: #6c757d;
+    --gray-800: #343a40;
+    --shadow: 0 5px 15px rgba(0,0,0,0.08);
+    --shadow-lg: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: #f5f9ff;
+    color: #333;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* Header */
+.about-header {
+    background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1601597111158-2fceff292cdc?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80');
+    background-size: cover;
+    background-position: center;
+    color: white;
+    padding: 120px 20px 80px;
+    text-align: center;
+    margin-bottom: 60px;
+    position: relative;
+}
+
+.about-header::before {
+    content: '';
+    position: absolute;
+    bottom: -50px;
+    left: 0;
+    right: 0;
+    height: 100px;
+    background: linear-gradient(to bottom right, transparent 49%, #f5f9ff 50%);
+}
+
+.about-header h1 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 4rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+}
+
+.about-header p {
+    font-size: 1.6rem;
+    max-width: 800px;
+    margin: 0 auto;
+    opacity: 0.9;
+    font-weight: 300;
+}
+
+/* Stats Section */
+.stats-section {
+    max-width: 1200px;
+    margin: -30px auto 80px;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    z-index: 10;
+    position: relative;
+}
+
+.stat-card {
+    background: white;
+    border-radius: 20px;
+    padding: 40px 30px;
+    text-align: center;
+    box-shadow: var(--shadow-lg);
+    transition: all 0.4s ease;
+    border-bottom: 5px solid var(--primary-blue);
+}
+
+.stat-card:hover {
+    transform: translateY(-15px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+}
+
+.stat-card i {
+    font-size: 3.5rem;
+    color: var(--primary-blue);
+    margin-bottom: 20px;
+}
+
+.stat-number {
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: var(--dark-blue);
+    margin: 15px 0;
+    font-family: 'Poppins', sans-serif;
+}
+
+.stat-text {
+    font-size: 1.2rem;
+    color: var(--gray-600);
+    font-weight: 500;
+}
+
+/* Main Content */
+.about-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px 80px;
+}
+
+/* Our Story */
+.our-story {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+    margin-bottom: 100px;
+}
+
+.story-content h2 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 2.8rem;
+    color: var(--dark-blue);
+    margin-bottom: 30px;
+    position: relative;
+    padding-bottom: 20px;
+}
+
+.story-content h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100px;
+    height: 5px;
+    background: var(--gradient-blue);
+    border-radius: 3px;
+}
+
+.story-content p {
+    font-size: 1.2rem;
+    line-height: 1.8;
+    margin-bottom: 25px;
+    color: var(--gray-800);
+}
+
+.story-image img {
+    width: 100%;
+    border-radius: 20px;
+    box-shadow: var(--shadow-lg);
+    transform: perspective(1000px) rotateY(-5deg);
+    transition: all 0.5s ease;
+}
+
+.story-image img:hover {
+    transform: perspective(1000px) rotateY(0deg);
+}
+
+/* Values Section */
+.values-section {
+    background: linear-gradient(135deg, var(--light-blue), white);
+    border-radius: 30px;
+    padding: 80px 60px;
+    margin-bottom: 100px;
+    position: relative;
+    overflow: hidden;
+}
+
+.values-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 10px;
+    background: var(--gradient-blue);
+}
+
+.values-section h2 {
+    text-align: center;
+    font-family: 'Poppins', sans-serif;
+    font-size: 2.8rem;
+    color: var(--dark-blue);
+    margin-bottom: 60px;
+}
+
+.values-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+}
+
+.value-card {
+    background: white;
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: var(--shadow);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.value-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background: var(--gradient-blue);
+}
+
+.value-card:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--shadow-lg);
+}
+
+.value-icon {
+    width: 80px;
+    height: 80px;
+    background: var(--light-blue);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 30px;
+}
+
+.value-icon i {
+    font-size: 2.5rem;
+    color: var(--primary-blue);
+}
+
+.value-card h3 {
+    font-size: 1.8rem;
+    color: var(--dark-blue);
+    margin-bottom: 20px;
+    font-family: 'Poppins', sans-serif;
+}
+
+.value-card p {
+    color: var(--gray-600);
+    font-size: 1.1rem;
+    line-height: 1.7;
+}
+
+/* Leadership Team */
+.leadership-section {
+    margin-bottom: 100px;
+}
+
+.leadership-section h2 {
+    text-align: center;
+    font-family: 'Poppins', sans-serif;
+    font-size: 2.8rem;
+    color: var(--dark-blue);
+    margin-bottom: 60px;
+}
+
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 40px;
+}
+
+.team-member {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: all 0.3s ease;
+}
+
+.team-member:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--shadow-lg);
+}
+
+.member-image {
+    height: 300px;
+    overflow: hidden;
+}
+
+.member-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.team-member:hover .member-image img {
+    transform: scale(1.1);
+}
+
+.member-info {
+    padding: 30px;
+}
+
+.member-info h3 {
+    font-size: 1.6rem;
+    color: var(--dark-blue);
+    margin-bottom: 5px;
+    font-family: 'Poppins', sans-serif;
+}
+
+.member-position {
+    color: var(--primary-blue);
+    font-weight: 600;
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+}
+
+.member-desc {
+    color: var(--gray-600);
+    line-height: 1.6;
+}
+
+/* Timeline */
+.timeline-section {
+    background: linear-gradient(135deg, var(--dark-blue), var(--primary-blue));
+    border-radius: 30px;
+    padding: 80px 60px;
+    margin-bottom: 100px;
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+
+.timeline-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 10px;
+    background: linear-gradient(90deg, #00c6ff, #007bff);
+}
+
+.timeline-section h2 {
+    text-align: center;
+    font-family: 'Poppins', sans-serif;
+    font-size: 2.8rem;
+    margin-bottom: 60px;
+    color: white;
+}
+
+.timeline {
+    position: relative;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 3px;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.timeline-item {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 60px;
+    position: relative;
+}
+
+.timeline-item:nth-child(odd) {
+    flex-direction: row;
+}
+
+.timeline-item:nth-child(even) {
+    flex-direction: row-reverse;
+}
+
+.timeline-content {
+    width: 45%;
+    padding: 30px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.timeline-year {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    background: white;
+    color: var(--dark-blue);
+    padding: 12px 25px;
+    border-radius: 30px;
+    font-weight: 700;
+    font-size: 1.2rem;
+    z-index: 10;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.timeline-content h3 {
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+    color: white;
+}
+
+.timeline-content p {
+    color: rgba(255, 255, 255, 0.9);
+    line-height: 1.6;
+}
+
+/* CTA Section */
+.cta-section {
+    text-align: center;
+    padding: 100px 40px;
+    background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1553877522-43269d4ea984?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80');
+    background-size: cover;
+    background-position: center;
+    color: white;
+    border-radius: 30px;
+    margin-bottom: 60px;
+}
+
+.cta-section h2 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 3.2rem;
+    margin-bottom: 30px;
+}
+
+.cta-section p {
+    font-size: 1.4rem;
+    max-width: 700px;
+    margin: 0 auto 50px;
+    opacity: 0.9;
+}
+
+/* Buttons */
+.btn-container {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 18px 40px;
+    border-radius: 12px;
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.1rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+}
+
+.btn-primary {
+    background: var(--gradient-blue);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: var(--gradient-dark);
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+}
+
+.btn-outline {
+    background: transparent;
+    color: white;
+    border: 2px solid white;
+}
+
+.btn-outline:hover {
+    background: white;
+    color: var(--dark-blue);
+    transform: translateY(-5px);
+}
+
+.btn-secondary {
+    background: white;
+    color: var(--dark-blue);
+    border: 2px solid white;
+}
+
+.btn-secondary:hover {
+    background: transparent;
+    color: white;
+    transform: translateY(-5px);
+}
+
+/* Footer */
+.about-footer {
+    background: var(--gray-800);
+    color: white;
+    padding: 60px 20px 30px;
+    text-align: center;
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+.footer-column h3 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.4rem;
+    margin-bottom: 25px;
+    color: white;
+}
+
+.footer-column p {
+    color: rgba(255, 255, 255, 0.7);
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.footer-links {
+    list-style: none;
+}
+
+.footer-links li {
+    margin-bottom: 15px;
+}
+
+.footer-links a {
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: none;
+    transition: color 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.footer-links a:hover {
+    color: white;
+    transform: translateX(5px);
+}
+
+.social-links {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.social-links a {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.3rem;
+    transition: all 0.3s ease;
+}
+
+.social-links a:hover {
+    background: var(--primary-blue);
+    transform: translateY(-5px);
+}
+
+.copyright {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 30px;
+    margin-top: 40px;
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 0.95rem;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+    .our-story {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+    
+    .story-image img {
+        transform: none;
+    }
+    
+    .story-image img:hover {
+        transform: none;
+    }
+    
+    .timeline::before {
+        left: 30px;
+    }
+    
+    .timeline-item {
+        flex-direction: row !important;
+        justify-content: flex-start;
+        padding-left: 80px;
+    }
+    
+    .timeline-content {
+        width: 100%;
+    }
+    
+    .timeline-year {
+        left: 0;
+        transform: none;
+    }
+    
+    .values-section,
+    .timeline-section {
+        padding: 60px 30px;
+    }
+}
+
+@media (max-width: 768px) {
+    .about-header h1 {
+        font-size: 3rem;
+    }
+    
+    .about-header p {
+        font-size: 1.3rem;
+    }
+    
+    .stats-section {
+        grid-template-columns: repeat(2, 1fr);
+        margin-top: 0;
+    }
+    
+    .story-content h2,
+    .values-section h2,
+    .leadership-section h2,
+    .timeline-section h2 {
+        font-size: 2.3rem;
+    }
+    
+    .cta-section h2 {
+        font-size: 2.5rem;
+    }
+    
+    .cta-section p {
+        font-size: 1.2rem;
+    }
+    
+    .btn {
+        padding: 15px 30px;
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .stats-section {
+        grid-template-columns: 1fr;
+    }
+    
+    .btn-container {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .btn {
+        width: 100%;
+        max-width: 300px;
+        justify-content: center;
+    }
+    
+    .values-grid,
+    .team-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .about-header {
+        padding: 80px 20px 60px;
+    }
+    
+    .stat-card {
+        padding: 30px 20px;
+    }
+}
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header class="about-header">
+    <h1>About Musab Bank</h1>
+    <p>Trusted Banking Excellence Since 1995</p>
+</header>
+
+<!-- Stats Section -->
+<section class="stats-section">
+    <div class="stat-card">
+        <i class="fas fa-users"></i>
+        <div class="stat-number">2.5M+</div>
+        <div class="stat-text">Happy Customers</div>
+    </div>
+    
+    <div class="stat-card">
+        <i class="fas fa-globe-americas"></i>
+        <div class="stat-number">45+</div>
+        <div class="stat-text">Countries Served</div>
+    </div>
+    
+    <div class="stat-card">
+        <i class="fas fa-shield-alt"></i>
+        <div class="stat-number">100%</div>
+        <div class="stat-text">Security Guarantee</div>
+    </div>
+    
+    <div class="stat-card">
+        <i class="fas fa-award"></i>
+        <div class="stat-number">25+</div>
+        <div class="stat-text">Industry Awards</div>
+    </div>
+</section>
+
+<!-- Main Content -->
+<main class="about-container">
+    <!-- Our Story -->
+    <section class="our-story">
+        <div class="story-content">
+            <h2>Our Story</h2>
+            <p>Founded in 1995, Musab Bank began as a small community bank with a big vision: to revolutionize the banking experience through innovation, trust, and exceptional customer service.</p>
+            <p>Over the past three decades, we've grown from a single branch to an international financial institution serving millions of customers across 45 countries, while never losing sight of our founding principles.</p>
+            <p>Today, we continue to lead the industry with cutting-edge digital solutions, sustainable banking practices, and an unwavering commitment to our customers' financial success.</p>
+            
+            <div class="btn-container" style="margin-top: 40px; justify-content: flex-start;">
+    <a href="{% url 'full_history' %}" class="btn btn-primary">
+        <i class="fas fa-book-open"></i> Read Full History
+    </a>
+
+    <a href="{% url 'annual_report_2024' %}" 
+       class="btn btn-outline" 
+       style="color: var(--dark-blue); border-color: var(--dark-blue);">
+        <i class="fas fa-download"></i> Annual Report 2024
+    </a>
+</div>
+
+        </div>
+        
+        <div class="story-image">
+            <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Musab Bank Headquarters">
+        </div>
+    </section>
+
+    <!-- Our Values -->
+    <section class="values-section">
+        <h2>Our Core Values</h2>
+        
+        <div class="values-grid">
+            <div class="value-card">
+                <div class="value-icon">
+                    <i class="fas fa-handshake"></i>
+                </div>
+                <h3>Integrity First</h3>
+                <p>We believe in transparent, honest banking. Every decision we make is guided by ethical principles and a commitment to doing what's right for our customers.</p>
+            </div>
+            
+            <div class="value-card">
+                <div class="value-icon">
+                    <i class="fas fa-lightbulb"></i>
+                </div>
+                <h3>Innovation Driven</h3>
+                <p>Continuously evolving to bring you the latest in banking technology. We invest heavily in digital solutions that make banking simpler, faster, and more secure.</p>
+            </div>
+            
+            <div class="value-card">
+                <div class="value-icon">
+                    <i class="fas fa-heart"></i>
+                </div>
+                <h3>Customer Centric</h3>
+                <p>Your success is our success. We design every product and service with your needs in mind, providing personalized support at every step of your financial journey.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Leadership Team -->
+    <section class="leadership-section">
+        <h2>Leadership Team</h2>
+        
+        <div class="team-grid">
+            <div class="team-member">
+                <div class="member-image">
+                     <img src="{% static 'images/dd.png' %}"  alt="CEO">
+                </div>
+                <div class="member-info">
+                    <h3>Doha Alomari</h3>
+                    <div class="member-position">Chief Executive Officer</div>
+                    <p class="member-desc">25+ years in banking leadership. Visionary behind Musab Bank's digital transformation and global expansion.</p>
+                </div>
+            </div>
+            
+            <div class="team-member">
+                <div class="member-image">
+                     <img src="{% static 'images/mus.png' %}"  alt="CFO">
+                </div>
+                <div class="member-info">
+                    <h3>musab Almohammad</h3>
+                    <div class="member-position">Chief Financial Officer</div>
+                    <p class="member-desc">Expert in financial strategy and risk management. Former Wall Street executive with 20 years experience.</p>
+                </div>
+            </div>
+            
+            <div class="team-member">
+                <div class="member-image">
+                    <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="CTO">
+                </div>
+                <div class="member-info">
+                    <h3>Michael Chen</h3>
+                    <div class="member-position">Chief Technology Officer</div>
+                    <p class="member-desc">Tech innovator leading our digital banking revolution. Focused on AI, blockchain, and cybersecurity.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="btn-container" style="margin-top: 60px;">
+            <a href="#" class="btn btn-primary">
+                <i class="fas fa-users"></i> Meet Full Team
+            </a>
+        </div>
+    </section>
+
+    <!-- Timeline -->
+    <section class="timeline-section">
+        <h2>Our Journey</h2>
+        
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-year">1995</div>
+                <div class="timeline-content">
+                    <h3>Foundation</h3>
+                    <p>Musab Bank founded as a community bank with a single branch in the financial district.</p>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-year">2005</div>
+                <div class="timeline-content">
+                    <h3>Digital Revolution</h3>
+                    <p>Launched our first online banking platform, pioneering digital banking in the region.</p>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-year">2015</div>
+                <div class="timeline-content">
+                    <h3>Global Expansion</h3>
+                    <p>Expanded operations to 30 countries across Europe, Asia, and North America.</p>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-year">2023</div>
+                <div class="timeline-content">
+                    <h3>AI Banking</h3>
+                    <p>Introduced AI-powered banking assistant and blockchain-based secure transactions.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <h2>Join the Musab Family</h2>
+        <p>Experience banking reimagined. Whether you're looking for personal banking, business solutions, or investment opportunities, we have the perfect solution for you.</p>
+        
+        <div class="btn-container">
+    <a href="{% url 'signup' %}" class="btn btn-primary">
+        <i class="fas fa-user-plus"></i> Open an Account
+    </a>
+
+    
+
+    <a href="{% url 'contact' %}" class="btn btn-outline">
+        <i class="fas fa-phone-alt"></i> Contact Us
+    </a>
+</div>
+
+    </section>
+</main>
+
+<!-- Footer -->
+<footer class="about-footer">
+    <div class="footer-content">
+        <div class="footer-column">
+            <h3>Musab Bank</h3>
+            <p>Trusted banking partner since 1995. Providing innovative financial solutions with integrity and excellence.</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+        
+        <div class="footer-column">
+    <h3>Quick Links</h3>
+    <ul class="footer-links">
+        <li>
+            <a href="{% url 'welcome' %}">
+                <i class="fas fa-chevron-right"></i> Welcome
+            </a>
+        </li>
+        <li>
+            <a href="{% url 'services' %}">
+                <i class="fas fa-chevron-right"></i> Services
+            </a>
+        </li>
+        <li>
+            <a href="{% url 'about' %}">
+                <i class="fas fa-chevron-right"></i> About Us
+            </a>
+        </li>
+        <li>
+            <a href="{% url 'contact' %}">
+                <i class="fas fa-chevron-right"></i> Contact
+            </a>
+        </li>
+        <li>
+            <a href="{% url 'careers' %}">
+                <i class="fas fa-chevron-right"></i> Careers
+            </a>
+        </li>
+    </ul>
+</div>
+
+        
+        <div class="footer-column">
+            <h3>Contact Info</h3>
+            <ul class="footer-links">
+                <li><a href="#"><i class="fas fa-map-marker-alt"></i> 123 Musab Street, Financial District</a></li>
+                <li><a href="tel:+18065778739"><i class="fas fa-phone"></i> +1 806 577 8739</a></li>
+                <li><a href="mailto:support@musabbank.com"><i class="fas fa-envelope"></i> support@musabbank.com</a></li>
+                <li><a href="#"><i class="fas fa-clock"></i> Mon-Fri: 9AM-6PM</a></li>
+            </ul>
+        </div>
+    </div>
+    
+    <div class="copyright">
+        <p>© 2025 Musab Bank. All Rights Reserved. | Member FDIC | Equal Housing Lender</p>
+        <p style="margin-top: 10px;">Musab Bank is regulated by the Central Bank and registered with the Financial Conduct Authority.</p>
+    </div>
+</footer>
+
+<script>
+// Animated counter for stats
+function animateCounter(element, target, duration = 2000) {
+    const start = 0;
+    const increment = target / (duration / 16);
+    let current = start;
+    
+    const timer = setInterval(() => {
+        current += increment;
+        if (current >= target) {
+            element.textContent = target + (element.textContent.includes('+') ? '+' : '');
+            clearInterval(timer);
+        } else {
+            element.textContent = Math.floor(current) + (element.textContent.includes('+') ? '+' : '');
+        }
+    }, 16);
+}
+
+// Initialize counters when in view
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            const statCards = document.querySelectorAll('.stat-card');
+            statCards.forEach(card => {
+                const numberElement = card.querySelector('.stat-number');
+                const text = numberElement.textContent;
+                const target = parseInt(text.replace('+', ''));
+                
+                // Reset to 0 for animation
+                numberElement.textContent = '0' + (text.includes('+') ? '+' : '');
+                
+                // Start animation
+                animateCounter(numberElement, target);
+            });
+            
+            // Stop observing after animation
+            observer.disconnect();
+        }
+    });
+}, { threshold: 0.5 });
+
+// Observe stats section
+const statsSection = document.querySelector('.stats-section');
+if (statsSection) {
+    observer.observe(statsSection);
+}
+
+// Button hover effects
+document.querySelectorAll('.btn').forEach(btn => {
+    btn.addEventListener('mouseenter', function() {
+        this.style.transform = 'translateY(-5px)';
+    });
+    
+    btn.addEventListener('mouseleave', function() {
+        this.style.transform = 'translateY(0)';
+    });
+});
+
+// Timeline animation
+const timelineItems = document.querySelectorAll('.timeline-item');
+const timelineObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry, index) => {
+        if (entry.isIntersecting) {
+            setTimeout(() => {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+            }, index * 200);
+        }
+    });
+}, { threshold: 0.3 });
+
+timelineItems.forEach(item => {
+    item.style.opacity = '0';
+    item.style.transform = 'translateY(30px)';
+    item.style.transition = 'all 0.6s ease';
+    timelineObserver.observe(item);
+});
+
+// Smooth scroll for anchor links
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const targetId = this.getAttribute('href');
+        if (targetId === '#') return;
+        
+        const targetElement = document.querySelector(targetId);
+        if (targetElement) {
+            window.scrollTo({
+                top: targetElement.offsetTop - 100,
+                behavior: 'smooth'
+            });
+        }
+    });
+});
+
+// Add interactive elements to team cards
+document.querySelectorAll('.team-member').forEach(member => {
+    member.addEventListener('mouseenter', function() {
+        const image = this.querySelector('.member-image img');
+        image.style.transform = 'scale(1.1)';
+    });
+    
+    member.addEventListener('mouseleave', function() {
+        const image = this.querySelector('.member-image img');
+        image.style.transform = 'scale(1)';
+    });
+});
+</script>
+
+</body>
+</html>

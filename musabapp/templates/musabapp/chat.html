@@ -1,0 +1,601 @@
+{% extends 'musabapp/base.html' %}
+{% load static %}
+{% block title %}AI Assistant | Musab Bank{% endblock %}
+
+{% block content %}
+
+<style>
+:root {
+    --chase-blue: #005EB8;
+    --chase-blue-dark: #004A93;
+    --chase-blue-light: #117ACA;
+    --chase-black: #141414;
+    --chase-gray-dark: #211E1E;
+    --chase-gray: #333333;
+    --chase-gray-light: #F5F7FA;
+    --chase-white: #FFFFFF;
+    --chase-accent: #F0B429;
+    --chase-accent-dark: #D19B22;
+    --shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    --shadow-hover: 0 12px 35px rgba(0, 0, 0, 0.12);
+    --border-radius: 20px;
+    --transition: all 0.3s ease;
+}
+
+body {
+    font-family: 'Montserrat', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--chase-gray-light);
+    color: var(--chase-black);
+    line-height: 1.6;
+}
+
+/* ====== CHAT HERO ====== */
+.chat-hero {
+    background: linear-gradient(135deg, rgba(0, 94, 184, 0.93) 0%, rgba(17, 122, 202, 0.95) 100%);
+    padding: 100px 20px;
+    text-align: center;
+    color: var(--chase-white);
+    position: relative;
+    overflow: hidden;
+}
+
+.chat-hero h1 {
+    font-size: 3.2rem;
+    font-weight: 800;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 15px rgba(0, 0, 0, 0.2);
+}
+
+.chat-hero p {
+    font-size: 1.3rem;
+    color: rgba(255, 255, 255, 0.9);
+    max-width: 700px;
+    margin: 0 auto;
+    font-weight: 500;
+}
+
+/* ====== CHAT CONTAINER ====== */
+.chat-container {
+    max-width: 1200px;
+    margin: -60px auto 80px;
+    padding: 0 25px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+}
+
+/* ====== AI CHAT BOX ====== */
+.ai-chat-box {
+    background: var(--chase-white);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-hover);
+    overflow: hidden;
+    border: 1px solid #e0e0e0;
+    height: 600px;
+    display: flex;
+    flex-direction: column;
+}
+
+.chat-header {
+    background: var(--chase-blue);
+    color: var(--chase-white);
+    padding: 25px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.chat-header h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.chat-status {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+
+.status-dot {
+    width: 10px;
+    height: 10px;
+    background: #4ade80;
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+.chat-messages {
+    flex: 1;
+    padding: 25px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    background: var(--chase-gray-light);
+}
+
+.message {
+    max-width: 80%;
+    padding: 18px 22px;
+    border-radius: 20px;
+    position: relative;
+    line-height: 1.5;
+    word-wrap: break-word;
+    animation: messageAppear 0.3s ease;
+}
+
+@keyframes messageAppear {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.ai-message {
+    background: var(--chase-white);
+    align-self: flex-start;
+    border: 1px solid #e5e7eb;
+    border-radius: 20px 20px 20px 5px;
+    color: var(--chase-black);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.user-message {
+    background: var(--chase-blue);
+    color: var(--chase-white);
+    align-self: flex-end;
+    border-radius: 20px 20px 5px 20px;
+    box-shadow: 0 4px 12px rgba(0, 94, 184, 0.2);
+}
+
+.message-time {
+    font-size: 0.75rem;
+    opacity: 0.7;
+    margin-top: 8px;
+    text-align: right;
+}
+
+.chat-input-area {
+    padding: 25px;
+    border-top: 1px solid #e5e7eb;
+    background: var(--chase-white);
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+.chat-input {
+    flex: 1;
+    padding: 16px 20px;
+    border: 2px solid #e5e7eb;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-family: 'Montserrat', sans-serif;
+    transition: var(--transition);
+}
+
+.chat-input:focus {
+    outline: none;
+    border-color: var(--chase-blue);
+    box-shadow: 0 0 0 3px rgba(0, 94, 184, 0.1);
+}
+
+.send-btn {
+    background: var(--chase-accent);
+    color: var(--chase-black);
+    border: none;
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: var(--transition);
+    font-size: 1.2rem;
+}
+
+.send-btn:hover {
+    background: var(--chase-accent-dark);
+    transform: scale(1.05);
+}
+
+.quick-questions {
+    padding: 20px 25px;
+    background: var(--chase-white);
+    border-top: 1px solid #e5e7eb;
+}
+
+.quick-questions h4 {
+    font-size: 1rem;
+    color: var(--chase-gray);
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+.quick-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.quick-btn {
+    padding: 12px 20px;
+    background: var(--chase-gray-light);
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    color: var(--chase-black);
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--transition);
+    flex: 1;
+    min-width: calc(50% - 5px);
+}
+
+.quick-btn:hover {
+    background: var(--chase-blue-light);
+    color: var(--chase-white);
+    transform: translateY(-2px);
+}
+
+/* ====== AI INFO SECTION ====== */
+.ai-info-section {
+    background: var(--chase-white);
+    border-radius: var(--border-radius);
+    padding: 40px 35px;
+    box-shadow: var(--shadow);
+    border: 1px solid #eee;
+    height: fit-content;
+}
+
+.ai-info-section h2 {
+    font-size: 2rem;
+    color: var(--chase-black);
+    margin-bottom: 25px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.ai-info-section h2 i {
+    color: var(--chase-blue);
+}
+
+.ai-features-list {
+    list-style: none;
+    margin-bottom: 40px;
+}
+
+.ai-features-list li {
+    padding: 20px;
+    border-bottom: 1px solid #f0f0f0;
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    transition: var(--transition);
+}
+
+.ai-features-list li:hover {
+    background: var(--chase-gray-light);
+    padding-left: 25px;
+}
+
+.ai-features-list li i {
+    color: var(--chase-blue);
+    font-size: 1.3rem;
+    margin-top: 3px;
+}
+
+.feature-content h4 {
+    color: var(--chase-black);
+    margin-bottom: 8px;
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+.feature-content p {
+    color: var(--chase-gray);
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.security-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 15px 25px;
+    background: linear-gradient(135deg, #f0f7ff, #ffffff);
+    border-radius: 12px;
+    border: 2px solid #e0e8ff;
+    margin-top: 20px;
+}
+
+.security-badge i {
+    color: var(--chase-blue);
+    font-size: 1.5rem;
+}
+
+.security-badge span {
+    font-weight: 600;
+    color: var(--chase-black);
+}
+
+/* ====== RESPONSIVE ====== */
+@media (max-width: 1024px) {
+    .chat-container {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+    
+    .ai-chat-box {
+        height: 500px;
+    }
+}
+
+@media (max-width: 768px) {
+    .chat-hero {
+        padding: 80px 20px;
+    }
+    
+    .chat-hero h1 {
+        font-size: 2.5rem;
+    }
+    
+    .chat-container {
+        margin: -40px auto 60px;
+    }
+    
+    .quick-buttons {
+        flex-direction: column;
+    }
+    
+    .quick-btn {
+        min-width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .chat-hero h1 {
+        font-size: 2rem;
+    }
+    
+    .chat-input-area {
+        flex-direction: column;
+    }
+    
+    .chat-input {
+        width: 100%;
+    }
+    
+    .send-btn {
+        width: 100%;
+        height: 55px;
+        border-radius: 12px;
+    }
+}
+</style>
+
+<!-- ====== CHAT HERO ====== -->
+<section class="chat-hero">
+    <h1>Musab AI Assistant</h1>
+    <p>Your intelligent banking companion available 24/7 to help with all your financial needs</p>
+</section>
+
+<div class="chat-container">
+    
+    <!-- ====== AI CHAT INTERFACE ====== -->
+    <div class="ai-chat-box">
+        <div class="chat-header">
+            <h2>
+                <i class="fas fa-robot"></i>
+                Musab AI Assistant
+            </h2>
+            <div class="chat-status">
+                <div class="status-dot"></div>
+                <span>Online • Ready to help</span>
+            </div>
+        </div>
+        
+        <div class="chat-messages" id="chatMessages">
+            <!-- Initial AI Message -->
+            <div class="message ai-message">
+                <strong>Hello! I'm your AI banking assistant. 👋</strong><br>
+                I'm here to help you with any banking questions. I can check your balance, explain services, help with transfers, provide financial advice, and much more!
+                <div class="message-time">Just now</div>
+            </div>
+            
+            <!-- Example Conversation -->
+            <div class="message user-message">
+                Can you show me my account balance?
+                <div class="message-time">2:30 PM</div>
+            </div>
+            
+            <div class="message ai-message">
+                Of course! Your current balance is <strong>${{ account.balance|default:"0.00"|floatformat:2 }}</strong>. Would you like me to show your recent transactions or help with anything else?
+                <div class="message-time">2:30 PM</div>
+            </div>
+        </div>
+        
+        <div class="quick-questions">
+            <h4>Quick Questions:</h4>
+            <div class="quick-buttons">
+                <button class="quick-btn" onclick="sendQuickMessage('What is my account balance?')">
+                    <i class="fas fa-wallet"></i> Check Balance
+                </button>
+                <button class="quick-btn" onclick="sendQuickMessage('How do I transfer money?')">
+                    <i class="fas fa-exchange-alt"></i> Transfer Money
+                </button>
+                <button class="quick-btn" onclick="sendQuickMessage('What are the interest rates?')">
+                    <i class="fas fa-percentage"></i> Interest Rates
+                </button>
+                <button class="quick-btn" onclick="sendQuickMessage('How to apply for a loan?')">
+                    <i class="fas fa-hand-holding-usd"></i> Apply for Loan
+                </button>
+            </div>
+        </div>
+        
+        <div class="chat-input-area">
+            <input type="text" class="chat-input" id="userInput" placeholder="Type your message here..." onkeypress="handleKeyPress(event)">
+            <button class="send-btn" onclick="sendMessage()">
+                <i class="fas fa-paper-plane"></i>
+            </button>
+        </div>
+    </div>
+    
+    <!-- ====== AI INFO SECTION ====== -->
+    <div class="ai-info-section">
+        <h2><i class="fas fa-brain"></i> AI Banking Features</h2>
+        
+        <ul class="ai-features-list">
+            <li>
+                <i class="fas fa-comments"></i>
+                <div class="feature-content">
+                    <h4>24/7 Instant Support</h4>
+                    <p>Get answers to your banking questions anytime, day or night, with instant response times.</p>
+                </div>
+            </li>
+            
+            <li>
+                <i class="fas fa-chart-pie"></i>
+                <div class="feature-content">
+                    <h4>Financial Insights</h4>
+                    <p>Receive personalized spending analysis, budgeting tips, and savings recommendations.</p>
+                </div>
+            </li>
+            
+            <li>
+                <i class="fas fa-bolt"></i>
+                <div class="feature-content">
+                    <h4>Quick Actions</h4>
+                    <p>Perform banking tasks like transfers, bill payments, and account updates directly through chat.</p>
+                </div>
+            </li>
+            
+            <li>
+                <i class="fas fa-shield-alt"></i>
+                <div class="feature-content">
+                    <h4>Secure & Private</h4>
+                    <p>All conversations are encrypted and your financial data remains completely confidential.</p>
+                </div>
+            </li>
+        </ul>
+        
+        <div class="security-badge">
+            <i class="fas fa-lock"></i>
+            <span>Bank-Level Security • End-to-End Encryption</span>
+        </div>
+    </div>
+</div>
+
+<script>
+// Chat functionality
+const chatMessages = document.getElementById('chatMessages');
+const userInput = document.getElementById('userInput');
+
+function sendMessage() {
+    const message = userInput.value.trim();
+    if (message === '') return;
+    
+    // Add user message
+    addMessage(message, 'user');
+    userInput.value = '';
+    
+    // Simulate AI response after delay
+    setTimeout(() => {
+        const response = getAIResponse(message);
+        addMessage(response, 'ai');
+    }, 1000);
+}
+
+function sendQuickMessage(question) {
+    // Add quick question as user message
+    addMessage(question, 'user');
+    
+    // Simulate AI response after delay
+    setTimeout(() => {
+        const response = getAIResponse(question);
+        addMessage(response, 'ai');
+    }, 800);
+}
+
+function addMessage(text, sender) {
+    const messageDiv = document.createElement('div');
+    messageDiv.className = `message ${sender}-message`;
+    
+    const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    
+    messageDiv.innerHTML = `
+        ${text}
+        <div class="message-time">${time}</div>
+    `;
+    
+    chatMessages.appendChild(messageDiv);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+}
+
+function getAIResponse(userMessage) {
+    const responses = {
+        // Balance inquiries
+       
+        // Transfers
+        'transfer': `To transfer money, you can use our online banking platform or mobile app. Would you like me to guide you through the process or answer specific questions about transfers?`,
+        'send money': `You can send money through:<br>1. Online Banking<br>2. Mobile App<br>3. In-branch services<br>What type of transfer would you like to make?`,
+        
+        // Interest rates
+        'interest': `Our current interest rates are:<br>• Savings Account: 3.8% APY<br>• Fixed Deposit: 4.2% APY<br>• Premium Savings: 4.5% APY<br>Which account are you interested in?`,
+        'rates': `Here are our competitive rates:<br>• Premium Savings: 4.5% APY<br>• Regular Savings: 3.8% APY<br>• Fixed Deposits: 4.2-5.0% APY<br>Would you like to apply?`,
+        
+        // Loans
+        'loan': `We offer various loan options:<br>• Personal Loans: Starting at 5.9% APR<br>• Home Loans: Starting at 4.5% APR<br>• Business Loans: Starting at 6.5% APR<br>What type of loan are you looking for?`,
+        'apply': `To apply for a loan, you can:<br>1. Visit any branch<br>2. Apply online through our portal<br>3. Call our loan department at 806-577-8739<br>Would you like me to connect you with a loan officer?`,
+        
+        // Default response
+        'default': `Thanks for your message! I'm here to help with banking inquiries, account management, financial advice, and more. How else can I assist you today?`
+    };
+    
+    userMessage = userMessage.toLowerCase();
+    
+    // Check for keywords in the message
+    if (userMessage.includes('balance') || userMessage.includes('account')) {
+        return responses.balance;
+    } else if (userMessage.includes('transfer') || userMessage.includes('send')) {
+        return responses.transfer;
+    } else if (userMessage.includes('interest') || userMessage.includes('rate')) {
+        return responses.interest;
+    } else if (userMessage.includes('loan') || userMessage.includes('apply')) {
+        return responses.loan;
+    } else {
+        return responses.default;
+    }
+}
+
+function handleKeyPress(event) {
+    if (event.key === 'Enter') {
+        sendMessage();
+    }
+}
+
+// Add initial welcome message if chat is empty
+window.onload = function() {
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+};
+</script>
+
+{% endblock %}

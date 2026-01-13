@@ -1,0 +1,911 @@
+{% extends 'musabapp/base.html' %}
+{% load static %}
+{% block title %}Travel Cards & Rewards | Musab Bank{% endblock %}
+
+{% block content %}
+
+<style>
+:root {
+    /* Chase Bank Professional Color Scheme */
+    --chase-blue: #005EB8;
+    --chase-blue-dark: #004A93;
+    --chase-blue-light: #117ACA;
+    --chase-black: #141414;
+    --chase-gray-dark: #211E1E;
+    --chase-gray: #333333;
+    --chase-gray-light: #F5F7FA;
+    --chase-white: #FFFFFF;
+    --chase-accent: #F0B429;
+    --chase-accent-dark: #D19B22;
+    --shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    --shadow-hover: 0 12px 35px rgba(0, 0, 0, 0.12);
+    --border-radius: 20px;
+    --transition: all 0.3s ease;
+}
+
+body {
+    font-family: 'Montserrat', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--chase-gray-light);
+    color: var(--chase-black);
+    line-height: 1.6;
+}
+
+/* ====== TRAVEL HERO ====== */
+.travel-hero {
+    background: linear-gradient(135deg, rgba(0, 94, 184, 0.93) 0%, rgba(17, 122, 202, 0.95) 100%), 
+                url('{% static "images/travel-hero.jpg" %}') center/cover;
+    padding: 140px 20px;
+    text-align: center;
+    color: var(--chase-white);
+    position: relative;
+    overflow: hidden;
+}
+
+.travel-hero h1 {
+    font-size: 3.5rem;
+    font-weight: 800;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 15px rgba(0, 0, 0, 0.2);
+}
+
+.travel-hero p {
+    font-size: 1.4rem;
+    color: rgba(255, 255, 255, 0.95);
+    max-width: 700px;
+    margin: 0 auto 40px;
+    font-weight: 500;
+}
+
+.hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+    flex-wrap: wrap;
+    margin-top: 60px;
+}
+
+.stat-item {
+    text-align: center;
+}
+
+.stat-number {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--chase-accent);
+    display: block;
+    margin-bottom: 10px;
+}
+
+.stat-label {
+    font-size: 1.1rem;
+    color: rgba(255, 255, 255, 0.85);
+    font-weight: 500;
+}
+
+/* ====== TRAVEL CONTAINER ====== */
+.travel-container {
+    max-width: 1300px;
+    margin: 80px auto;
+    padding: 0 25px;
+}
+
+/* ====== SECTION HEADER ====== */
+.section-header {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.section-header h2 {
+    font-size: 2.8rem;
+    color: var(--chase-black);
+    margin-bottom: 20px;
+    font-weight: 800;
+}
+
+.section-header p {
+    color: var(--chase-gray);
+    font-size: 1.2rem;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+/* ====== TRAVEL CARDS ====== */
+.travel-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 40px;
+    margin-bottom: 80px;
+}
+
+.travel-card {
+    background: var(--chase-white);
+    border-radius: var(--border-radius);
+    padding: 50px 40px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    border: 1px solid #eee;
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+}
+
+.travel-card:hover {
+    transform: translateY(-12px);
+    box-shadow: var(--shadow-hover);
+    border-color: var(--chase-blue-light);
+}
+
+.travel-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background: linear-gradient(90deg, var(--chase-blue), var(--chase-accent));
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+}
+
+.travel-card:hover::before {
+    transform: scaleX(1);
+}
+
+.travel-icon {
+    width: 100px;
+    height: 100px;
+    background: var(--chase-gray-light);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 30px;
+    color: var(--chase-blue);
+    font-size: 2.5rem;
+    transition: var(--transition);
+}
+
+.travel-card:hover .travel-icon {
+    background: var(--chase-blue);
+    color: var(--chase-white);
+    transform: scale(1.1);
+}
+
+.travel-card h3 {
+    font-size: 1.8rem;
+    color: var(--chase-black);
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+
+.travel-card .card-type {
+    font-size: 1rem;
+    color: var(--chase-gray);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+}
+
+.travel-card .points-rate {
+    font-size: 2.2rem;
+    color: var(--chase-blue);
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+.travel-card .rate-description {
+    color: var(--chase-gray);
+    font-size: 1rem;
+    margin-bottom: 30px;
+}
+
+.travel-features {
+    list-style: none;
+    margin-bottom: 40px;
+    text-align: left;
+}
+
+.travel-features li {
+    padding: 12px 0;
+    border-bottom: 1px solid #f0f0f0;
+    color: var(--chase-gray);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.travel-features li i {
+    color: var(--chase-blue);
+    font-size: 1rem;
+}
+
+.travel-card .annual-fee {
+    color: var(--chase-gray);
+    font-size: 0.95rem;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+}
+
+.travel-card .fee-highlight {
+    color: var(--chase-accent);
+    font-weight: 700;
+}
+
+/* ====== TRAVEL BENEFITS ====== */
+.benefits-section {
+    background: linear-gradient(135deg, #f8fafc 0%, #ffffff 100%);
+    border-radius: var(--border-radius);
+    padding: 80px 40px;
+    margin-bottom: 80px;
+}
+
+.benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+    margin-top: 50px;
+}
+
+.benefit-card {
+    text-align: center;
+    padding: 40px 30px;
+    background: var(--chase-white);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+}
+
+.benefit-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-hover);
+}
+
+.benefit-icon {
+    width: 80px;
+    height: 80px;
+    background: var(--chase-blue);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 25px;
+    color: var(--chase-white);
+    font-size: 2rem;
+}
+
+.benefit-card h3 {
+    font-size: 1.4rem;
+    color: var(--chase-black);
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+.benefit-card p {
+    color: var(--chase-gray);
+    line-height: 1.6;
+}
+
+/* ====== POINTS CALCULATOR ====== */
+.calculator-section {
+    background: linear-gradient(135deg, var(--chase-blue) 0%, var(--chase-blue-dark) 100%);
+    border-radius: var(--border-radius);
+    padding: 80px 40px;
+    text-align: center;
+    color: var(--chase-white);
+    margin-bottom: 80px;
+}
+
+.calculator-section h2 {
+    font-size: 2.8rem;
+    margin-bottom: 20px;
+    font-weight: 800;
+}
+
+.calculator-section p {
+    font-size: 1.2rem;
+    opacity: 0.9;
+    max-width: 700px;
+    margin: 0 auto 40px;
+}
+
+.calculator-container {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: var(--border-radius);
+    padding: 50px 40px;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.calculator-inputs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    margin-bottom: 40px;
+}
+
+.calc-group {
+    text-align: left;
+}
+
+.calc-group label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: 600;
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.calc-group select,
+.calc-group input {
+    width: 100%;
+    padding: 16px 20px;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--chase-white);
+    font-size: 1.1rem;
+    font-family: 'Montserrat', sans-serif;
+    transition: var(--transition);
+}
+
+.calc-group select:focus,
+.calc-group input:focus {
+    outline: none;
+    border-color: var(--chase-accent);
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.calc-group input::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.calc-result {
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: var(--border-radius);
+    padding: 40px;
+    margin-top: 40px;
+    text-align: center;
+}
+
+.calc-result h4 {
+    font-size: 1.3rem;
+    margin-bottom: 25px;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.result-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.result-label {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 1rem;
+}
+
+.result-value {
+    color: var(--chase-accent);
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+/* ====== PARTNERS SECTION ====== */
+.partners-section {
+    margin-bottom: 80px;
+}
+
+.partners-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 30px;
+    margin-top: 50px;
+}
+
+.partner-card {
+    background: var(--chase-white);
+    border-radius: var(--border-radius);
+    padding: 30px 25px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    border: 1px solid #eee;
+    transition: var(--transition);
+}
+
+.partner-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-hover);
+}
+
+.partner-card i {
+    font-size: 2.5rem;
+    color: var(--chase-blue);
+    margin-bottom: 20px;
+}
+
+.partner-card h4 {
+    font-size: 1.2rem;
+    color: var(--chase-black);
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+.partner-card p {
+    color: var(--chase-gray);
+    font-size: 0.95rem;
+}
+
+/* ====== FAQ SECTION ====== */
+.faq-section {
+    margin-bottom: 80px;
+}
+
+.faq-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 30px;
+    margin-top: 50px;
+}
+
+.faq-item {
+    background: var(--chase-white);
+    border-radius: var(--border-radius);
+    padding: 35px 30px;
+    box-shadow: var(--shadow);
+    border: 1px solid #eee;
+    transition: var(--transition);
+}
+
+.faq-item:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-hover);
+}
+
+.faq-item h4 {
+    font-size: 1.3rem;
+    color: var(--chase-black);
+    margin-bottom: 15px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.faq-item h4 i {
+    color: var(--chase-blue);
+    font-size: 1.2rem;
+}
+
+.faq-item p {
+    color: var(--chase-gray);
+    line-height: 1.7;
+}
+
+/* ====== INFO SECTION ====== */
+.info-section {
+    background: linear-gradient(135deg, #f0f7ff 0%, #ffffff 100%);
+    border-radius: var(--border-radius);
+    padding: 80px 40px;
+    text-align: center;
+}
+
+.info-section h3 {
+    font-size: 1.8rem;
+    color: var(--chase-black);
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+
+.info-section p {
+    color: var(--chase-gray);
+    max-width: 800px;
+    margin: 0 auto 40px;
+    font-size: 1.1rem;
+    line-height: 1.7;
+}
+
+/* ====== RESPONSIVE ====== */
+@media (max-width: 1024px) {
+    .travel-cards {
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+    }
+    
+    .benefits-grid {
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 30px;
+    }
+}
+
+@media (max-width: 768px) {
+    .travel-hero {
+        padding: 100px 20px;
+    }
+    
+    .travel-hero h1 {
+        font-size: 2.8rem;
+    }
+    
+    .section-header h2 {
+        font-size: 2.2rem;
+    }
+    
+    .hero-stats {
+        gap: 30px;
+    }
+    
+    .stat-number {
+        font-size: 2rem;
+    }
+    
+    .calculator-section {
+        padding: 60px 25px;
+    }
+    
+    .calculator-section h2 {
+        font-size: 2.2rem;
+    }
+    
+    .faq-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .travel-hero h1 {
+        font-size: 2.2rem;
+    }
+    
+    .travel-cards {
+        grid-template-columns: 1fr;
+    }
+    
+    .calculator-inputs {
+        grid-template-columns: 1fr;
+    }
+    
+    .partners-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+
+<!-- ====== TRAVEL HERO ====== -->
+<section class="travel-hero">
+    <h1>Travel Cards & Rewards</h1>
+    <p>Earn miles, enjoy premium travel benefits, and explore the world with our exclusive travel credit cards</p>
+    
+    <div class="hero-stats">
+        <div class="stat-item">
+            <span class="stat-number">2X-5X</span>
+            <span class="stat-label">Miles on Travel</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-number">500+</span>
+            <span class="stat-label">Airline Partners</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-number">$0</span>
+            <span class="stat-label">Foreign Transaction Fees</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-number">24/7</span>
+            <span class="stat-label">Travel Assistance</span>
+        </div>
+    </div>
+</section>
+
+<div class="travel-container">
+    
+    <!-- ====== TRAVEL CARDS ====== -->
+    <div class="section-header">
+        <h2>Premium Travel Cards</h2>
+        <p>Choose from our range of travel credit cards designed for every type of traveler</p>
+    </div>
+    
+    <div class="travel-cards">
+        <!-- Explorer Card -->
+        <div class="travel-card">
+            <div class="travel-icon">
+                <i class="fas fa-plane"></i>
+            </div>
+            <h3>Musab Explorer</h3>
+            <div class="card-type">PREMIUM TRAVEL CARD</div>
+            <div class="points-rate">2X Miles</div>
+            <div class="rate-description">On all travel purchases</div>
+            
+            <ul class="travel-features">
+                <li><i class="fas fa-check"></i> 60,000 bonus miles after $4,000 spend</li>
+                <li><i class="fas fa-check"></i> $300 annual travel credit</li>
+                <li><i class="fas fa-check"></i> Priority Pass airport lounge access</li>
+                <li><i class="fas fa-check"></i> Global Entry/TSA PreCheck credit</li>
+                <li><i class="fas fa-check"></i> Trip cancellation insurance</li>
+                <li><i class="fas fa-check"></i> No foreign transaction fees</li>
+            </ul>
+            
+            <div class="annual-fee">
+                Annual Fee: <span class="fee-highlight">$550</span> (First year fee waived)
+            </div>
+        </div>
+        
+        <!-- Freedom Card -->
+        <div class="travel-card">
+            <div class="travel-icon">
+                <i class="fas fa-globe-americas"></i>
+            </div>
+            <h3>Musab Freedom</h3>
+            <div class="card-type">NO ANNUAL FEE TRAVEL CARD</div>
+            <div class="points-rate">1.5X Miles</div>
+            <div class="rate-description">On every purchase</div>
+            
+            <ul class="travel-features">
+                <li><i class="fas fa-check"></i> 20,000 bonus miles after $500 spend</li>
+                <li><i class="fas fa-check"></i> No annual fee ever</li>
+                <li><i class="fas fa-check"></i> 5% cash back on travel booked through portal</li>
+                <li><i class="fas fa-check"></i> Price protection on purchases</li>
+                <li><i class="fas fa-check"></i> Extended warranty protection</li>
+                <li><i class="fas fa-check"></i> Travel accident insurance</li>
+            </ul>
+            
+            <div class="annual-fee">
+                Annual Fee: <span class="fee-highlight">$0</span> (No annual fee)
+            </div>
+        </div>
+        
+        <!-- Business Travel Card -->
+        <div class="travel-card">
+            <div class="travel-icon">
+                <i class="fas fa-briefcase"></i>
+            </div>
+            <h3>Musab Business Traveler</h3>
+            <div class="card-type">BUSINESS TRAVEL CARD</div>
+            <div class="points-rate">3X Miles</div>
+            <div class="rate-description">On business expenses</div>
+            
+            <ul class="travel-features">
+                <li><i class="fas fa-check"></i> 80,000 bonus miles after $5,000 spend</li>
+                <li><i class="fas fa-check"></i> $200 airline fee credit annually</li>
+                <li><i class="fas fa-check"></i> Dedicated business concierge</li>
+                <li><i class="fas fa-check"></i> Employee cards at no additional cost</li>
+                <li><i class="fas fa-check"></i> Detailed business expense reports</li>
+                <li><i class="fas fa-check"></i> Car rental insurance included</li>
+            </ul>
+            
+            <div class="annual-fee">
+                Annual Fee: <span class="fee-highlight">$350</span> (First year $95)
+            </div>
+        </div>
+    </div>
+    
+    <!-- ====== TRAVEL BENEFITS ====== -->
+    <div class="benefits-section">
+        <div class="section-header">
+            <h2>Exclusive Travel Benefits</h2>
+            <p>Premium benefits that make every journey more comfortable and rewarding</p>
+        </div>
+        
+        <div class="benefits-grid">
+            <div class="benefit-card">
+                <div class="benefit-icon">
+                    <i class="fas fa-couch"></i>
+                </div>
+                <h3>Airport Lounge Access</h3>
+                <p>Unlimited access to 1,300+ airport lounges worldwide including Priority Pass, Plaza Premium, and Escape Lounges</p>
+            </div>
+            
+            <div class="benefit-card">
+                <div class="benefit-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h3>Travel Insurance</h3>
+                <p>Comprehensive travel insurance including trip cancellation, trip delay, baggage delay, and travel accident coverage</p>
+            </div>
+            
+            <div class="benefit-card">
+                <div class="benefit-icon">
+                    <i class="fas fa-concierge-bell"></i>
+                </div>
+                <h3>24/7 Concierge</h3>
+                <p>Personal concierge service to help with travel planning, restaurant reservations, event tickets, and more</p>
+            </div>
+            
+            <div class="benefit-card">
+                <div class="benefit-icon">
+                    <i class="fas fa-gift"></i>
+                </div>
+                <h3>Bonus Miles</h3>
+                <p>Earn bonus miles on travel, dining, and everyday purchases. Miles never expire as long as account is active</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- ====== POINTS CALCULATOR ====== -->
+    <div class="calculator-section">
+        <h2>Travel Miles Calculator</h2>
+        <p>Calculate how many miles you can earn based on your spending habits</p>
+        
+        <div class="calculator-container">
+            <div class="calculator-inputs">
+                <div class="calc-group">
+                    <label for="cardType">Select Card Type</label>
+                    <select id="cardType">
+                        <option value="explorer">Musab Explorer (2X miles)</option>
+                        <option value="freedom">Musab Freedom (1.5X miles)</option>
+                        <option value="business">Business Traveler (3X miles)</option>
+                    </select>
+                </div>
+                
+                <div class="calc-group">
+                    <label for="monthlySpend">Monthly Spending ($)</label>
+                    <input type="number" id="monthlySpend" placeholder="e.g., 2,500" min="100" max="50000" value="2500">
+                </div>
+                
+                <div class="calc-group">
+                    <label for="travelSpend">Travel Spending (%)</label>
+                    <input type="number" id="travelSpend" placeholder="e.g., 30" min="0" max="100" value="30">
+                </div>
+            </div>
+            
+            <div class="calc-result" id="calcResult">
+                <h4>Estimated Annual Miles Earned</h4>
+                <div class="result-item">
+                    <span class="result-label">Total Annual Miles:</span>
+                    <span class="result-value" id="totalMiles">36,000 miles</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">Equivalent Value:</span>
+                    <span class="result-value" id="mileValue">$360 - $720</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">Possible Flights:</span>
+                    <span class="result-value" id="flights">2-3 domestic flights</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- ====== TRAVEL PARTNERS ====== -->
+    <div class="section-header">
+        <h2>Travel & Airline Partners</h2>
+        <p>Redeem your miles with our extensive network of travel partners</p>
+    </div>
+    
+    <div class="partners-section">
+        <div class="partners-grid">
+            <div class="partner-card">
+                <i class="fas fa-plane-departure"></i>
+                <h4>Airlines</h4>
+                <p>Transfer miles to 50+ airline partners including Emirates, Qatar Airways, and Singapore Airlines</p>
+            </div>
+            
+            <div class="partner-card">
+                <i class="fas fa-hotel"></i>
+                <h4>Hotels</h4>
+                <p>Redeem points at major hotel chains like Marriott, Hilton, Hyatt, and IHG</p>
+            </div>
+            
+            <div class="partner-card">
+                <i class="fas fa-car"></i>
+                <h4>Car Rentals</h4>
+                <p>Get discounts and upgrades with Hertz, Avis, Enterprise, and Budget</p>
+            </div>
+            
+            <div class="partner-card">
+                <i class="fas fa-umbrella-beach"></i>
+                <h4>Vacation Packages</h4>
+                <p>Book complete vacation packages through our travel portal at 25% extra value</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- ====== FAQ SECTION ====== -->
+    <div class="section-header">
+        <h2>Frequently Asked Questions</h2>
+        <p>Find answers to common questions about our travel cards and rewards program</p>
+    </div>
+    
+    <div class="faq-grid">
+        <div class="faq-item">
+            <h4><i class="fas fa-question-circle"></i> How do I earn miles?</h4>
+            <p>Earn miles on every purchase made with your travel card. Different cards offer different earning rates on categories like travel, dining, and everyday purchases.</p>
+        </div>
+        
+        <div class="faq-item">
+            <h4><i class="fas fa-question-circle"></i> Do miles expire?</h4>
+            <p>No, your miles do not expire as long as your account remains open and in good standing. There's no limit to how many miles you can accumulate.</p>
+        </div>
+        
+        <div class="faq-item">
+            <h4><i class="fas fa-question-circle"></i> How do I redeem miles?</h4>
+            <p>Redeem miles through our travel portal for flights, hotels, car rentals, or transfer them to airline and hotel partners for potentially greater value.</p>
+        </div>
+        
+        <div class="faq-item">
+            <h4><i class="fas fa-question-circle"></i> Are there blackout dates?</h4>
+            <p>No blackout dates when booking through our travel portal. For partner airline redemptions, availability is subject to the partner's award seat availability.</p>
+        </div>
+    </div>
+    
+    <!-- ====== INFO SECTION ====== -->
+    <div class="info-section">
+        <h3>Ready to Start Earning Travel Rewards?</h3>
+        <p>Our travel specialists can help you choose the right card for your travel habits and spending patterns. Contact us for personalized advice.</p>
+        
+        <div class="contact-info" style="display: flex; justify-content: center; gap: 40px; flex-wrap: wrap; margin-top: 30px;">
+            <div style="text-align: center;">
+                <i class="fas fa-phone-alt" style="color: var(--chase-blue); font-size: 1.5rem; margin-bottom: 10px;"></i>
+                <div style="font-weight: 600; color: var(--chase-black);">Call Us</div>
+                <div style="color: var(--chase-gray);">806-577-8739</div>
+            </div>
+            <div style="text-align: center;">
+                <i class="fas fa-envelope" style="color: var(--chase-blue); font-size: 1.5rem; margin-bottom: 10px;"></i>
+                <div style="font-weight: 600; color: var(--chase-black);">Email Us</div>
+                <div style="color: var(--chase-gray);">travelcards@musabbank.com</div>
+            </div>
+            <div style="text-align: center;">
+                <i class="fas fa-clock" style="color: var(--chase-blue); font-size: 1.5rem; margin-bottom: 10px;"></i>
+                <div style="font-weight: 600; color: var(--chase-black);">Travel Support</div>
+                <div style="color: var(--chase-gray);">24/7 Emergency Assistance</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Travel Miles Calculator Functionality
+function calculateMiles() {
+    const cardType = document.getElementById('cardType').value;
+    const monthlySpend = parseFloat(document.getElementById('monthlySpend').value) || 2500;
+    const travelPercent = parseFloat(document.getElementById('travelSpend').value) || 30;
+    
+    // Define earning rates based on card type
+    const rates = {
+        'explorer': { travel: 2, other: 1 },
+        'freedom': { travel: 1.5, other: 1.5 },
+        'business': { travel: 3, other: 1 }
+    };
+    
+    const rate = rates[cardType];
+    const travelSpend = monthlySpend * (travelPercent / 100);
+    const otherSpend = monthlySpend - travelSpend;
+    
+    // Calculate annual miles
+    const annualTravelMiles = travelSpend * rate.travel * 12;
+    const annualOtherMiles = otherSpend * rate.other * 12;
+    const totalMiles = Math.round(annualTravelMiles + annualOtherMiles);
+    
+    // Calculate values
+    const minValue = totalMiles * 0.01; // 1 cent per mile minimum
+    const maxValue = totalMiles * 0.02; // 2 cents per mile maximum
+    
+    // Estimate flights
+    let flights = '';
+    if (totalMiles >= 50000) {
+        flights = '2-3 international flights';
+    } else if (totalMiles >= 25000) {
+        flights = '1-2 international flights';
+    } else if (totalMiles >= 10000) {
+        flights = '2-3 domestic flights';
+    } else {
+        flights = '1 domestic flight';
+    }
+    
+    // Update display
+    document.getElementById('totalMiles').textContent = totalMiles.toLocaleString() + ' miles';
+    document.getElementById('mileValue').textContent = `$${minValue.toFixed(0)} - $${maxValue.toFixed(0)}`;
+    document.getElementById('flights').textContent = flights;
+}
+
+// Add event listeners to inputs
+document.getElementById('cardType').addEventListener('change', calculateMiles);
+document.getElementById('monthlySpend').addEventListener('input', calculateMiles);
+document.getElementById('travelSpend').addEventListener('input', calculateMiles);
+
+// Initial calculation
+calculateMiles();
+</script>
+
+{% endblock %}

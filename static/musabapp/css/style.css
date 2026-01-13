@@ -1,0 +1,127 @@
+/* ===== BODY & CONTAINER ===== */
+body {
+    font-family: 'Arial', sans-serif;
+    background: #f0f2f5; /* خلفية هادئة */
+    color: #333;
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 30px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+/* ===== HEADER ===== */
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 32px;
+    color: #1f2937;
+}
+
+header p {
+    color: #6b7280;
+    font-size: 16px;
+}
+
+/* ===== BUTTONS ===== */
+.btn {
+    display: inline-block;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+/* Primary Button */
+.btn-primary {
+    background: #4f46e5; /* أزرق بنفسجي عصري */
+    color: #fff;
+    border: none;
+}
+
+.btn-primary:hover {
+    background: #4338ca;
+}
+
+/* Secondary Button */
+.btn-secondary {
+    background: #e5e7eb; /* رمادي فاتح */
+    color: #1f2937;
+}
+
+.btn-secondary:hover {
+    background: #d1d5db;
+}
+
+/* ===== MESSAGES ===== */
+.messages {
+    list-style: none;
+    padding: 0;
+    margin: 20px 0;
+}
+
+.msg {
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    font-size: 15px;
+}
+
+.msg.success {
+    background: #d1fae5;
+    color: #065f46;
+}
+
+.msg.error {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+/* ===== TRANSACTIONS ===== */
+.transactions {
+    list-style: none;
+    padding: 0;
+    margin: 20px 0;
+}
+
+.transactions li {
+    padding: 12px 0;
+    border-bottom: 1px solid #e5e7eb;
+    font-size: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* ===== NAVBAR (اختياري بسيط) ===== */
+.navbar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px 0;
+    background: transparent; /* بدون شريط أزرق */
+}
+
+.navbar a {
+    color: #4f46e5;
+    text-decoration: none;
+    margin: 0 12px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.navbar a:hover {
+    color: #4338ca;
+}

@@ -1,0 +1,824 @@
+{% extends 'musabapp/base.html' %}
+{% load static %}
+{% block title %}Loans & Financing | Musab Bank{% endblock %}
+
+{% block content %}
+
+<style>
+:root {
+    /* Chase Bank Professional Color Scheme */
+    --chase-blue: #005EB8;
+    --chase-blue-dark: #004A93;
+    --chase-blue-light: #117ACA;
+    --chase-black: #141414;
+    --chase-gray-dark: #211E1E;
+    --chase-gray: #333333;
+    --chase-gray-light: #F5F7FA;
+    --chase-white: #FFFFFF;
+    --chase-accent: #F0B429;
+    --chase-accent-dark: #D19B22;
+    --shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    --shadow-hover: 0 12px 35px rgba(0, 0, 0, 0.12);
+    --border-radius: 20px;
+    --transition: all 0.3s ease;
+}
+
+body {
+    font-family: 'Montserrat', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--chase-gray-light);
+    color: var(--chase-black);
+    line-height: 1.6;
+}
+
+/* ====== LOANS HERO ====== */
+.loans-hero {
+    background: linear-gradient(135deg, rgba(0, 94, 184, 0.93) 0%, rgba(17, 122, 202, 0.95) 100%), 
+                url('{% static "images/loans-hero.jpg" %}') center/cover;
+    padding: 140px 20px;
+    text-align: center;
+    color: var(--chase-white);
+    position: relative;
+    overflow: hidden;
+}
+
+.loans-hero h1 {
+    font-size: 3.5rem;
+    font-weight: 800;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 15px rgba(0, 0, 0, 0.2);
+}
+
+.loans-hero p {
+    font-size: 1.4rem;
+    color: rgba(255, 255, 255, 0.95);
+    max-width: 700px;
+    margin: 0 auto 40px;
+    font-weight: 500;
+}
+
+/* ====== LOANS CONTAINER ====== */
+.loans-container {
+    max-width: 1300px;
+    margin: 80px auto;
+    padding: 0 25px;
+}
+
+/* ====== SECTION HEADER ====== */
+.section-header {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.section-header h2 {
+    font-size: 2.8rem;
+    color: var(--chase-black);
+    margin-bottom: 20px;
+    font-weight: 800;
+}
+
+.section-header p {
+    color: var(--chase-gray);
+    font-size: 1.2rem;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+/* ====== LOAN TYPES ====== */
+.loan-types {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 40px;
+    margin-bottom: 80px;
+}
+
+.loan-card {
+    background: var(--chase-white);
+    border-radius: var(--border-radius);
+    padding: 50px 40px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    border: 1px solid #eee;
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+}
+
+.loan-card:hover {
+    transform: translateY(-12px);
+    box-shadow: var(--shadow-hover);
+    border-color: var(--chase-blue-light);
+}
+
+.loan-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background: linear-gradient(90deg, var(--chase-blue), var(--chase-accent));
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+}
+
+.loan-card:hover::before {
+    transform: scaleX(1);
+}
+
+.loan-icon {
+    width: 100px;
+    height: 100px;
+    background: var(--chase-gray-light);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 30px;
+    color: var(--chase-blue);
+    font-size: 2.5rem;
+    transition: var(--transition);
+}
+
+.loan-card:hover .loan-icon {
+    background: var(--chase-blue);
+    color: var(--chase-white);
+    transform: scale(1.1);
+}
+
+.loan-card h3 {
+    font-size: 1.8rem;
+    color: var(--chase-black);
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+
+.loan-card .interest-rate {
+    font-size: 2.5rem;
+    color: var(--chase-blue);
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+.loan-card .rate-period {
+    color: var(--chase-gray);
+    font-size: 1rem;
+    margin-bottom: 25px;
+}
+
+.loan-features {
+    list-style: none;
+    margin-bottom: 40px;
+    text-align: left;
+}
+
+.loan-features li {
+    padding: 12px 0;
+    border-bottom: 1px solid #f0f0f0;
+    color: var(--chase-gray);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.loan-features li i {
+    color: var(--chase-blue);
+    font-size: 1rem;
+}
+
+.loan-card .note {
+    color: var(--chase-gray);
+    font-size: 0.9rem;
+    font-style: italic;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+}
+
+/* ====== LOAN COMPARISON ====== */
+.comparison-section {
+    background: linear-gradient(135deg, #f8fafc 0%, #ffffff 100%);
+    border-radius: var(--border-radius);
+    padding: 80px 40px;
+    margin-bottom: 80px;
+}
+
+.comparison-table {
+    overflow-x: auto;
+    margin-top: 50px;
+}
+
+.comparison-table table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 800px;
+}
+
+.comparison-table th {
+    background: var(--chase-blue);
+    color: var(--chase-white);
+    padding: 25px 20px;
+    text-align: center;
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+.comparison-table td {
+    padding: 20px;
+    text-align: center;
+    border-bottom: 1px solid #eee;
+    color: var(--chase-gray);
+}
+
+.comparison-table tr:nth-child(even) {
+    background: var(--chase-gray-light);
+}
+
+.comparison-table .highlight {
+    color: var(--chase-blue);
+    font-weight: 700;
+}
+
+/* ====== ELIGIBILITY & REQUIREMENTS ====== */
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+    margin-bottom: 80px;
+}
+
+.info-card {
+    background: var(--chase-white);
+    border-radius: var(--border-radius);
+    padding: 50px 40px;
+    box-shadow: var(--shadow);
+    border: 1px solid #eee;
+}
+
+.info-card h3 {
+    font-size: 1.8rem;
+    color: var(--chase-black);
+    margin-bottom: 30px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.info-card h3 i {
+    color: var(--chase-blue);
+    font-size: 1.6rem;
+}
+
+.info-list {
+    list-style: none;
+}
+
+.info-list li {
+    padding: 18px 0;
+    border-bottom: 1px solid #f0f0f0;
+    color: var(--chase-gray);
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+}
+
+.info-list li i {
+    color: var(--chase-blue);
+    font-size: 1.2rem;
+    margin-top: 3px;
+}
+
+.info-card .disclaimer {
+    background: #fff8e1;
+    border-left: 4px solid var(--chase-accent);
+    padding: 20px;
+    border-radius: 8px;
+    margin-top: 30px;
+    font-size: 0.95rem;
+    color: var(--chase-gray);
+}
+
+/* ====== CALCULATOR SECTION ====== */
+.calculator-section {
+    background: linear-gradient(135deg, var(--chase-blue) 0%, var(--chase-blue-dark) 100%);
+    border-radius: var(--border-radius);
+    padding: 80px 40px;
+    text-align: center;
+    color: var(--chase-white);
+    margin-bottom: 80px;
+}
+
+.calculator-section h2 {
+    font-size: 2.8rem;
+    margin-bottom: 20px;
+    font-weight: 800;
+}
+
+.calculator-container {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: var(--border-radius);
+    padding: 50px 40px;
+    max-width: 800px;
+    margin: 50px auto 0;
+}
+
+.calculator-inputs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    margin-bottom: 40px;
+}
+
+.calc-group {
+    text-align: left;
+}
+
+.calc-group label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: 600;
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.calc-group input {
+    width: 100%;
+    padding: 16px 20px;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--chase-white);
+    font-size: 1.1rem;
+    font-family: 'Montserrat', sans-serif;
+    transition: var(--transition);
+}
+
+.calc-group input:focus {
+    outline: none;
+    border-color: var(--chase-accent);
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.calc-group input::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.calc-result {
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: var(--border-radius);
+    padding: 40px;
+    margin-top: 40px;
+    text-align: center;
+}
+
+.calc-result h4 {
+    font-size: 1.3rem;
+    margin-bottom: 25px;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.result-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.result-label {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 1rem;
+}
+
+.result-value {
+    color: var(--chase-accent);
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+/* ====== FAQ SECTION ====== */
+.faq-section {
+    margin-bottom: 80px;
+}
+
+.faq-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 30px;
+    margin-top: 50px;
+}
+
+.faq-item {
+    background: var(--chase-white);
+    border-radius: var(--border-radius);
+    padding: 35px 30px;
+    box-shadow: var(--shadow);
+    border: 1px solid #eee;
+    transition: var(--transition);
+}
+
+.faq-item:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-hover);
+}
+
+.faq-item h4 {
+    font-size: 1.3rem;
+    color: var(--chase-black);
+    margin-bottom: 15px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.faq-item h4 i {
+    color: var(--chase-blue);
+    font-size: 1.2rem;
+}
+
+.faq-item p {
+    color: var(--chase-gray);
+    line-height: 1.7;
+}
+
+/* ====== INFO SECTION ====== */
+.info-section {
+    background: linear-gradient(135deg, #f0f7ff 0%, #ffffff 100%);
+    border-radius: var(--border-radius);
+    padding: 80px 40px;
+    text-align: center;
+}
+
+.info-section h3 {
+    font-size: 1.8rem;
+    color: var(--chase-black);
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+
+.info-section p {
+    color: var(--chase-gray);
+    max-width: 800px;
+    margin: 0 auto 40px;
+    font-size: 1.1rem;
+    line-height: 1.7;
+}
+
+/* ====== RESPONSIVE ====== */
+@media (max-width: 1024px) {
+    .loan-types {
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+    }
+    
+    .comparison-section {
+        padding: 60px 30px;
+    }
+}
+
+@media (max-width: 768px) {
+    .loans-hero {
+        padding: 100px 20px;
+    }
+    
+    .loans-hero h1 {
+        font-size: 2.8rem;
+    }
+    
+    .section-header h2 {
+        font-size: 2.2rem;
+    }
+    
+    .calculator-section {
+        padding: 60px 25px;
+    }
+    
+    .calculator-section h2 {
+        font-size: 2.2rem;
+    }
+    
+    .faq-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .loans-hero h1 {
+        font-size: 2.2rem;
+    }
+    
+    .loan-types {
+        grid-template-columns: 1fr;
+    }
+    
+    .info-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .calculator-inputs {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+
+<!-- ====== LOANS HERO ====== -->
+<section class="loans-hero">
+    <h1>Loans & Financing Solutions</h1>
+    <p>Flexible loan options with competitive rates to help you achieve your financial goals</p>
+</section>
+
+<div class="loans-container">
+    
+    <!-- ====== LOAN TYPES ====== -->
+    <div class="section-header">
+        <h2>Comprehensive Loan Options</h2>
+        <p>Choose from our diverse range of loan products designed for different needs and circumstances</p>
+    </div>
+    
+    <div class="loan-types">
+        <!-- Personal Loan -->
+        <div class="loan-card">
+            <div class="loan-icon">
+                <i class="fas fa-user-tie"></i>
+            </div>
+            <h3>Personal Loans</h3>
+            <div class="interest-rate">5.9% - 12.9%</div>
+            <div class="rate-period">Annual Percentage Rate (APR)</div>
+            
+            <ul class="loan-features">
+                <li><i class="fas fa-check"></i> Loan amounts: $1,000 - $50,000</li>
+                <li><i class="fas fa-check"></i> Repayment terms: 1-5 years</li>
+                <li><i class="fas fa-check"></i> No collateral required</li>
+                <li><i class="fas fa-check"></i> Fast approval within 24 hours</li>
+                <li><i class="fas fa-check"></i> Fixed monthly payments</li>
+            </ul>
+            
+            <div class="note">
+                Ideal for debt consolidation, home improvements, medical expenses, or major purchases
+            </div>
+        </div>
+        
+        <!-- Home Loan -->
+        <div class="loan-card">
+            <div class="loan-icon">
+                <i class="fas fa-home"></i>
+            </div>
+            <h3>Home Loans</h3>
+            <div class="interest-rate">3.99% - 5.5%</div>
+            <div class="rate-period">Fixed Rate Mortgage</div>
+            
+            <ul class="loan-features">
+                <li><i class="fas fa-check"></i> Loan amounts: Up to $2 million</li>
+                <li><i class="fas fa-check"></i> Repayment terms: 15-30 years</li>
+                <li><i class="fas fa-check"></i> Low down payment options</li>
+                <li><i class="fas fa-check"></i> No prepayment penalties</li>
+                <li><i class="fas fa-check"></i> Flexible rate lock options</li>
+            </ul>
+            
+            <div class="note">
+                Perfect for first-time homebuyers, refinancing, or purchasing investment properties
+            </div>
+        </div>
+        
+        <!-- Auto Loan -->
+        <div class="loan-card">
+            <div class="loan-icon">
+                <i class="fas fa-car"></i>
+            </div>
+            <h3>Auto Loans</h3>
+            <div class="interest-rate">3.5% - 7.9%</div>
+            <div class="rate-period">New & Used Vehicles</div>
+            
+            <ul class="loan-features">
+                <li><i class="fas fa-check"></i> Loan amounts: $5,000 - $100,000</li>
+                <li><i class="fas fa-check"></i> Repayment terms: 1-7 years</li>
+                <li><i class="fas fa-check"></i> New & used vehicles</li>
+                <li><i class="fas fa-check"></i> Pre-approval available</li>
+                <li><i class="fas fa-check"></i> Gap insurance options</li>
+            </ul>
+            
+            <div class="note">
+                Competitive rates for new cars, used cars, motorcycles, and recreational vehicles
+            </div>
+        </div>
+    </div>
+    
+    <!-- ====== LOAN COMPARISON ====== -->
+    <div class="comparison-section">
+        <div class="section-header">
+            <h2>Loan Comparison</h2>
+            <p>Compare our loan products to find the perfect fit for your financial needs</p>
+        </div>
+        
+        <div class="comparison-table">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Loan Type</th>
+                        <th>Interest Rate</th>
+                        <th>Loan Amount</th>
+                        <th>Term Length</th>
+                        <th>Processing Time</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Personal Loan</strong></td>
+                        <td class="highlight">5.9% - 12.9% APR</td>
+                        <td>$1,000 - $50,000</td>
+                        <td>1-5 years</td>
+                        <td>24-48 hours</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Home Loan</strong></td>
+                        <td class="highlight">3.99% - 5.5% APR</td>
+                        <td>Up to $2 million</td>
+                        <td>15-30 years</td>
+                        <td>2-3 weeks</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Auto Loan</strong></td>
+                        <td class="highlight">3.5% - 7.9% APR</td>
+                        <td>$5,000 - $100,000</td>
+                        <td>1-7 years</td>
+                        <td>1-3 days</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Business Loan</strong></td>
+                        <td class="highlight">6.5% - 15% APR</td>
+                        <td>$10,000 - $500,000</td>
+                        <td>1-10 years</td>
+                        <td>3-7 days</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Education Loan</strong></td>
+                        <td class="highlight">4.5% - 9.9% APR</td>
+                        <td>$1,000 - $100,000</td>
+                        <td>5-15 years</td>
+                        <td>1-2 weeks</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    <!-- ====== ELIGIBILITY & REQUIREMENTS ====== -->
+    <div class="info-grid">
+        <div class="info-card">
+            <h3><i class="fas fa-clipboard-check"></i> Eligibility Criteria</h3>
+            <ul class="info-list">
+                <li><i class="fas fa-user-check"></i> Minimum age: 21 years</li>
+                <li><i class="fas fa-money-check-alt"></i> Minimum income: $25,000 annually</li>
+                <li><i class="fas fa-star"></i> Credit score: 650+ for best rates</li>
+                <li><i class="fas fa-briefcase"></i> Stable employment: 2+ years preferred</li>
+                <li><i class="fas fa-file-contract"></i> Valid government ID required</li>
+                <li><i class="fas fa-home"></i> Proof of residence (utility bills, lease)</li>
+                <li><i class="fas fa-history"></i> Positive banking history with us</li>
+            </ul>
+        </div>
+        
+        <div class="info-card">
+            <h3><i class="fas fa-file-alt"></i> Required Documents</h3>
+            <ul class="info-list">
+                <li><i class="fas fa-id-card"></i> Valid government-issued photo ID</li>
+                <li><i class="fas fa-file-invoice-dollar"></i> Latest 3 months bank statements</li>
+                <li><i class="fas fa-receipt"></i> Proof of income (pay stubs, tax returns)</li>
+                <li><i class="fas fa-home"></i> Proof of residence</li>
+                <li><i class="fas fa-briefcase"></i> Employment verification letter</li>
+                <li><i class="fas fa-chart-line"></i> Credit report authorization</li>
+                <li><i class="fas fa-clipboard-list"></i> Completed loan application form</li>
+            </ul>
+            
+            <div class="disclaimer">
+                <strong>Note:</strong> Additional documents may be required based on loan type and amount. All documents must be current and verifiable.
+            </div>
+        </div>
+    </div>
+    
+    <!-- ====== LOAN CALCULATOR ====== -->
+    <div class="calculator-section">
+        <h2>Loan Payment Calculator</h2>
+        <p>Estimate your monthly payments based on loan amount, interest rate, and term</p>
+        
+        <div class="calculator-container">
+            <div class="calculator-inputs">
+                <div class="calc-group">
+                    <label for="loanAmount">Loan Amount ($)</label>
+                    <input type="number" id="loanAmount" placeholder="e.g., 25,000" min="1000" max="1000000" value="25000">
+                </div>
+                
+                <div class="calc-group">
+                    <label for="interestRate">Interest Rate (%)</label>
+                    <input type="number" id="interestRate" placeholder="e.g., 5.9" min="1" max="20" step="0.1" value="5.9">
+                </div>
+                
+                <div class="calc-group">
+                    <label for="loanTerm">Loan Term (Years)</label>
+                    <input type="number" id="loanTerm" placeholder="e.g., 5" min="1" max="30" value="5">
+                </div>
+            </div>
+            
+            <div class="calc-result" id="calcResult">
+                <h4>Estimated Monthly Payment</h4>
+                <div class="result-item">
+                    <span class="result-label">Monthly Payment:</span>
+                    <span class="result-value" id="monthlyPayment">$481.20</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">Total Interest:</span>
+                    <span class="result-value" id="totalInterest">$3,872.00</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">Total Payment:</span>
+                    <span class="result-value" id="totalPayment">$28,872.00</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- ====== FAQ SECTION ====== -->
+    <div class="section-header">
+        <h2>Frequently Asked Questions</h2>
+        <p>Find answers to common questions about our loan products and application process</p>
+    </div>
+    
+    <div class="faq-grid">
+        <div class="faq-item">
+            <h4><i class="fas fa-question-circle"></i> How long does loan approval take?</h4>
+            <p>Personal and auto loans are typically approved within 24-48 hours. Home loans require 2-3 weeks for processing. Business loans take 3-7 days depending on documentation.</p>
+        </div>
+        
+        <div class="faq-item">
+            <h4><i class="fas fa-question-circle"></i> Can I pay off my loan early?</h4>
+            <p>Yes, all our loans allow early repayment without any prepayment penalties. You can make additional payments or pay off the entire loan at any time.</p>
+        </div>
+        
+        <div class="faq-item">
+            <h4><i class="fas fa-question-circle"></i> What credit score do I need?</h4>
+            <p>While we consider applicants with various credit profiles, a score of 650+ typically qualifies for our best rates. We offer options for those with lower scores at adjusted rates.</p>
+        </div>
+        
+        <div class="faq-item">
+            <h4><i class="fas fa-question-circle"></i> Are there any hidden fees?</h4>
+            <p>No hidden fees. All charges are clearly disclosed during the application process. Standard fees include processing fees (0.5-1% of loan amount) and late payment fees if applicable.</p>
+        </div>
+    </div>
+    
+    <!-- ====== INFO SECTION ====== -->
+    <div class="info-section">
+        <h3>Need More Information?</h3>
+        <p>Our loan specialists are available to answer your questions and help you choose the right loan product for your needs. Contact us for personalized assistance.</p>
+        
+        <div class="contact-info" style="display: flex; justify-content: center; gap: 40px; flex-wrap: wrap; margin-top: 30px;">
+            <div style="text-align: center;">
+                <i class="fas fa-phone-alt" style="color: var(--chase-blue); font-size: 1.5rem; margin-bottom: 10px;"></i>
+                <div style="font-weight: 600; color: var(--chase-black);">Call Us</div>
+                <div style="color: var(--chase-gray);">806-577-8739</div>
+            </div>
+            <div style="text-align: center;">
+                <i class="fas fa-envelope" style="color: var(--chase-blue); font-size: 1.5rem; margin-bottom: 10px;"></i>
+                <div style="font-weight: 600; color: var(--chase-black);">Email Us</div>
+                <div style="color: var(--chase-gray);">loans@musabbank.com</div>
+            </div>
+            <div style="text-align: center;">
+                <i class="fas fa-clock" style="color: var(--chase-blue); font-size: 1.5rem; margin-bottom: 10px;"></i>
+                <div style="font-weight: 600; color: var(--chase-black);">Hours</div>
+                <div style="color: var(--chase-gray);">Mon-Fri: 9AM-6PM</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Loan Calculator Functionality
+function calculateLoan() {
+    const amount = parseFloat(document.getElementById('loanAmount').value) || 25000;
+    const rate = parseFloat(document.getElementById('interestRate').value) || 5.9;
+    const years = parseInt(document.getElementById('loanTerm').value) || 5;
+    
+    // Calculate monthly interest rate
+    const monthlyRate = (rate / 100) / 12;
+    const months = years * 12;
+    
+    // Calculate monthly payment using the formula: P = (r * PV) / (1 - (1 + r)^-n)
+    const monthlyPayment = (amount * monthlyRate) / (1 - Math.pow(1 + monthlyRate, -months));
+    const totalPayment = monthlyPayment * months;
+    const totalInterest = totalPayment - amount;
+    
+    // Update display
+    document.getElementById('monthlyPayment').textContent = `$${monthlyPayment.toFixed(2)}`;
+    document.getElementById('totalInterest').textContent = `$${totalInterest.toFixed(2)}`;
+    document.getElementById('totalPayment').textContent = `$${totalPayment.toFixed(2)}`;
+}
+
+// Add event listeners to inputs
+document.getElementById('loanAmount').addEventListener('input', calculateLoan);
+document.getElementById('interestRate').addEventListener('input', calculateLoan);
+document.getElementById('loanTerm').addEventListener('input', calculateLoan);
+
+// Initial calculation
+calculateLoan();
+</script>
+
+{% endblock %}
